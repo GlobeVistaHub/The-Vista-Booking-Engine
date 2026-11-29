@@ -36,6 +36,9 @@ import { GoodBrainsHookEN } from "./commercial/GoodBrainsHook_EN";
 import { GoodBrainsCommercialVerticalEN, GB_VERTICAL_EN_DURATION } from "./commercial/GoodBrainsCommercial_Vertical_EN";
 import { CharacterConsistencyReel, CHARACTER_CONSISTENCY_REEL_DURATION } from "./youtube/CharacterConsistencyReel";
 import { CharacterConsistencyReelEn, CHARACTER_CONSISTENCY_REEL_EN_DURATION } from "./youtube/CharacterConsistencyReelEn";
+import { ProceduralStylesComposition, PROCEDURAL_STYLES_DURATION } from "./styles_reel/ProceduralStylesComposition";
+import { WalkCinematicTest, WALK3D_TEST_DURATION } from "./walk3d/WalkCinematicTest";
+import { Walk10Styles, WALK10_DURATION } from "./walk3d/Walk10Styles";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -355,6 +358,51 @@ export const RemotionRoot: React.FC = () => {
         id="CharacterConsistencyReelEn"
         component={CharacterConsistencyReelEn}
         durationInFrames={CHARACTER_CONSISTENCY_REEL_EN_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{}}
+      />
+      {/* --- REAL 3D MOCAP WALK: ALL 10 STYLES - ENGLISH MASTER (VERTICAL 9:16) --- */}
+      <Composition
+        id="Walk10Styles"
+        component={Walk10Styles}
+        durationInFrames={WALK10_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          audioSrc: "audio/walk10_master_en.wav",
+        }}
+      />
+      {/* --- REAL 3D MOCAP WALK: ALL 10 STYLES - ARABIC MASTER (VERTICAL 9:16) --- */}
+      <Composition
+        id="Walk10StylesAr"
+        component={Walk10Styles}
+        durationInFrames={WALK10_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          audioSrc: "audio/walk10_master_ar.wav",
+          isArabic: true,
+        }}
+      />
+      {/* --- REAL 3D MOCAP WALK: STYLE 10 CINEMATIC TEST (VERTICAL 9:16) --- */}
+      <Composition
+        id="WalkCinematicTest"
+        component={WalkCinematicTest}
+        durationInFrames={WALK3D_TEST_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{}}
+      />
+      {/* --- PROCEDURAL 10-STYLE CHARACTER WALK CYCLE (VERTICAL 9:16) --- */}
+      <Composition
+        id="ProceduralStylesReel"
+        component={ProceduralStylesComposition}
+        durationInFrames={PROCEDURAL_STYLES_DURATION}
         fps={30}
         width={1080}
         height={1920}
