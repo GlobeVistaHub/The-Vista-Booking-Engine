@@ -3774,7 +3774,7 @@ export function StudioClient() {
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Blender 5.2 + Three.js</span>
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">SciPy Vocal DSP</span>
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">3-Camera Grammar</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Harfein W Laken</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Harfen W Laken</span>
                 </div>
               </div>
 
