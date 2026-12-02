@@ -28,6 +28,8 @@ import { Episode4OutroTail } from "./youtube/Episode4/Episode4OutroTail";
 import { Episode5Scene1 } from "./youtube/Episode5/Scene1";
 import { Episode5Scene1Vertical } from "./youtube/Episode5/Scene1Vertical";
 import { Teaser2Horizontal } from "./youtube/Episode5/Teaser2Horizontal";
+import { Episode5CombatTeaserVertical, EPISODE5_TEASER_DURATION } from "./youtube/Episode5/Episode5CombatTeaserVertical";
+import { Episode5CombatTeaserVerticalEN, EPISODE5_TEASER_EN_DURATION } from "./youtube/Episode5/Episode5CombatTeaserVerticalEN";
 import { GoodBrainsCommercial, GB_COMMERCIAL_DURATION } from "./commercial/GoodBrainsCommercial";
 import { GoodBrainsCommercialVertical, GB_VERTICAL_DURATION } from "./commercial/GoodBrainsCommercial_Vertical";
 import { GoodBrainsHook } from "./commercial/GoodBrainsHook";
@@ -39,6 +41,7 @@ import { CharacterConsistencyReelEn, CHARACTER_CONSISTENCY_REEL_EN_DURATION } fr
 import { ProceduralStylesComposition, PROCEDURAL_STYLES_DURATION } from "./styles_reel/ProceduralStylesComposition";
 import { WalkCinematicTest, WALK3D_TEST_DURATION } from "./walk3d/WalkCinematicTest";
 import { Walk10Styles, WALK10_DURATION } from "./walk3d/Walk10Styles";
+import { FaaFlowAuraPreview, FAAFLOW_AURA_PREVIEW_DURATION } from "./vfx/FaaFlowLiquidAuraShader";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -403,6 +406,36 @@ export const RemotionRoot: React.FC = () => {
         id="ProceduralStylesReel"
         component={ProceduralStylesComposition}
         durationInFrames={PROCEDURAL_STYLES_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{}}
+      />
+      {/* --- EPISODE 5 COMBAT & CHIP SNATCH 30S TEASER (VERTICAL 9:16) --- */}
+      <Composition
+        id="Episode5CombatTeaserVertical"
+        component={Episode5CombatTeaserVertical}
+        durationInFrames={EPISODE5_TEASER_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{}}
+      />
+      {/* --- EPISODE 5 ENGLISH EDITION 35S TEASER (GOODBRAINS PRO 9:16) --- */}
+      <Composition
+        id="Episode5CombatTeaserVerticalEN"
+        component={Episode5CombatTeaserVerticalEN}
+        durationInFrames={EPISODE5_TEASER_EN_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{}}
+      />
+      {/* --- REUSABLE FAAFLOW CENTER LIQUID SMEAR-MORPH SHADER PREVIEW --- */}
+      <Composition
+        id="FaaFlowAuraPreview"
+        component={FaaFlowAuraPreview}
+        durationInFrames={FAAFLOW_AURA_PREVIEW_DURATION}
         fps={30}
         width={1080}
         height={1920}

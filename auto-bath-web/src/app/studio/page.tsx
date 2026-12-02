@@ -149,6 +149,36 @@ const jsonLd = {
       "publisher": {
         "@id": "https://www.goodbrains.pro/#organization"
       }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.goodbrains.pro/studio/#video-walk10-styles",
+      "name": "10 Styles. 0 Manual Frames — Pure Code 3D Walk Engine",
+      "description": "Procedural Three.js and GLSL shader transformation showcase rendering 10 distinct 3D visual styles over a single skeletal walk cycle with zero manual keyframes.",
+      "thumbnailUrl": [
+        "https://www.goodbrains.pro/images/studio/walk10_styles_en_poster.jpg"
+      ],
+      "uploadDate": "2026-11-30T00:00:00+00:00",
+      "duration": "PT12S",
+      "contentUrl": "https://www.goodbrains.pro/walk10_styles_en_master.mp4",
+      "publisher": {
+        "@id": "https://www.goodbrains.pro/#organization"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.goodbrains.pro/studio/#video-ep5-out-of-scope",
+      "name": "Out of Scope (Episode 05) — Autonomous AI Investigative Teaser",
+      "description": "35-second True 4K programmatic 3D documentary teaser engineered with Blender 5.2, Three.js 2048px shadows, 3-camera optical grammar, and 10ms SciPy DSP vocal-locked subtitles.",
+      "thumbnailUrl": [
+        "https://www.goodbrains.pro/images/studio/ep5_teaser_en_poster.jpg"
+      ],
+      "uploadDate": "2026-12-02T00:00:00+00:00",
+      "duration": "PT35S",
+      "contentUrl": "https://www.goodbrains.pro/ep5_teaser_en_master.mp4",
+      "publisher": {
+        "@id": "https://www.goodbrains.pro/#organization"
+      }
     }
   ]
 };

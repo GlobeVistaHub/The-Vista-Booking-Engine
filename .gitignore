@@ -71,6 +71,8 @@ src_old/
 !auto-bath-web/public/akkari_*.mp4
 !auto-bath-web/public/clay_*.mp4
 !auto-bath-web/public/clay-review/videos/*.mp4
+!auto-bath-web/public/walk10_*.mp4
+!auto-bath-web/public/ep5_*.mp4
 !public/harfen_master_*.mp4
 !video-editor-reel/harfen_master_*.mp4
 
@@ -108,6 +110,9 @@ crop_*.png
 *.m4a
 *.jpg
 *.jpeg
+!auto-bath-web/public/walk10_*.mp4
+!auto-bath-web/public/ep5_*.mp4
+!auto-bath-web/public/images/studio/*.jpg
 
 
 
