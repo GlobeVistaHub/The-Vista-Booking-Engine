@@ -2615,6 +2615,13 @@ export function StudioClient() {
     const handleNativePlay = (e: Event) => {
       const currentAudio = audioRef.current;
       if (currentAudio && e.target !== currentAudio) {
+        if (e.target instanceof HTMLVideoElement) {
+          document.querySelectorAll('video').forEach((v) => {
+            if (v !== e.target && !v.paused) {
+              v.pause();
+            }
+          });
+        }
         pauseForVideo();
       }
     };
@@ -2622,7 +2629,12 @@ export function StudioClient() {
     const handleNativePause = (e: Event) => {
       const currentAudio = audioRef.current;
       if (currentAudio && e.target !== currentAudio) {
-        resumeAfterVideo();
+        const anyVideoPlaying = Array.from(document.querySelectorAll('video')).some(
+          (v) => v !== e.target && !v.paused && !v.ended
+        );
+        if (!anyVideoPlaying) {
+          resumeAfterVideo();
+        }
       }
     };
 
@@ -3497,14 +3509,11 @@ export function StudioClient() {
             <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-center">
               
               {/* Vertical Mobile Player Container */}
-              <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
+              <div className="w-full lg:w-5/12 flex justify-center">
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-emerald-500/30 bg-black shadow-[0_0_50px_rgba(16,185,129,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
                     <video 
                       controls 
-                      autoPlay 
-                      muted 
-                      loop 
                       playsInline 
                       preload="metadata" 
                       className="absolute inset-0 w-full h-full object-cover"
@@ -3597,14 +3606,11 @@ export function StudioClient() {
             <div className="flex flex-col lg:flex-row-reverse gap-6 sm:gap-10 items-center">
               
               {/* Vertical Mobile Player Container */}
-              <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
+              <div className="w-full lg:w-5/12 flex justify-center">
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-cyan-500/30 bg-black shadow-[0_0_50px_rgba(0,194,212,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
                     <video 
                       controls 
-                      autoPlay 
-                      muted 
-                      loop 
                       playsInline 
                       preload="metadata"
                       poster="/images/studio/walk10_styles_en_poster.jpg"
@@ -3697,14 +3703,11 @@ export function StudioClient() {
             <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-center">
               
               {/* Vertical Mobile Player Container */}
-              <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
+              <div className="w-full lg:w-5/12 flex justify-center">
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-500/30 bg-black shadow-[0_0_50px_rgba(245,158,11,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
                     <video 
                       controls 
-                      autoPlay 
-                      muted 
-                      loop 
                       playsInline 
                       preload="metadata"
                       poster="/images/studio/ep5_teaser_en_poster.jpg"
