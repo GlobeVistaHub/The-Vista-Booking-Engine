@@ -3655,12 +3655,20 @@ export function StudioClient() {
                   </div>
                 </div>
 
-                {/* Direct Action Link */}
+                {/* Direct Action Links */}
                 <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <a 
+                    href="https://youtube.com/shorts/DSky4XCgPy8" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00C2D4] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00C2D4]/90 transition-all shadow-[0_0_20px_rgba(0,194,212,0.4)]"
+                  >
+                    Watch on YouTube Shorts <ExternalLink size={13} />
+                  </a>
                   <a 
                     href="/walk10_styles_en_master.mp4" 
                     download="walk10_styles_en_master.mp4"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00C2D4] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00C2D4]/90 transition-all shadow-[0_0_20px_rgba(0,194,212,0.4)]"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
                   >
                     Download Master MP4 <ExternalLink size={13} />
                   </a>

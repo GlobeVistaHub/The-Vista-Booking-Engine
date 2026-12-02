@@ -161,6 +161,8 @@ const jsonLd = {
       "uploadDate": "2026-11-30T00:00:00+00:00",
       "duration": "PT12S",
       "contentUrl": "https://www.goodbrains.pro/walk10_styles_en_master.mp4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/DSky4XCgPy8",
+      "sameAs": "https://youtube.com/shorts/DSky4XCgPy8",
       "publisher": {
         "@id": "https://www.goodbrains.pro/#organization"
       }
