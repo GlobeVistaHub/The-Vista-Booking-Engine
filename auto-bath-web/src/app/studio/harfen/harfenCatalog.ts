@@ -1,0 +1,139 @@
+export interface HarfenVideoItem {
+  id: string;
+  badgeAr: string;
+  badgeEn: string;
+  titleAr: string;
+  titleEn: string;
+  taglineAr: string;
+  taglineEn: string;
+  poster: string;
+  /** Paste YouTube video/Shorts ID here (e.g. "DSky4XCgPy8") to play inline inside the portal */
+  youtubeId?: string;
+  /** External fallback URL when embedded player is closed or opened on YouTube/IG */
+  watchUrl: string;
+  duration: string;
+  accent: string;
+  tags: string[];
+}
+
+export interface HarfenPortalUpdate {
+  version: string;
+  date: string;
+  titleAr: string;
+  titleEn: string;
+  detailAr: string;
+  detailEn: string;
+  status: "live" | "next";
+}
+
+/**
+ * SINGLE CONFIG FILE FOR ALL HARFEN W LAKEN LINKS & YOUTUBE EMBEDS
+ * When migrating to a fresh Harfen W Laken YouTube channel, update `youtubeChannelUrl`
+ * and each item's `youtubeId` / `watchUrl` right here — all components sync automatically.
+ */
+export const HARFEN_CHANNEL_CONFIG = {
+  brandNameAr: "حرفين ولكن",
+  brandNameEn: "Harfen W Laken",
+  youtubeChannelUrl: "https://www.youtube.com/@HarfenWLaken",
+  instagramUrl: "https://www.instagram.com/harfenwlaken/",
+  instagramDmUrl: "https://ig.me/m/harfenwlaken",
+  upworkUrl: "https://www.upwork.com/freelancers/~01c65e863ec5fb99c7",
+  /** Optional WhatsApp link (e.g. "https://wa.me/201XXXXXXXXX") — hidden cleanly until set */
+  whatsappUrl: "",
+} as const;
+
+export const HARFEN_VIDEOS: HarfenVideoItem[] = [
+  {
+    id: "reel-15",
+    badgeAr: "الهدية التفاعلية · #15",
+    badgeEn: "VIRAL 4TH-WALL HIT",
+    titleAr: "50 بوست و14 متابع بس؟! مازن حاول يغش",
+    titleEn: "50 Posts & Only 14 Followers?! Mazen Tried to Cheat",
+    taglineAr:
+      "كوميديا كسر الجدار الرابع بالكود: مازن بيمسح العداد، ماريا بتقفشه لايف، وأينشتاين مذهول مع سوبرنوفا 3D.",
+    taglineEn:
+      "Code-driven fourth-wall comedy: Genie Mazen scrubs the follower count live while Mariya & Clay Einstein break the UI frame.",
+    poster: "/images/harfen/reel_15_cover.jpg",
+    youtubeId: "veesqdCwsZ8",
+    watchUrl: "https://youtube.com/shorts/veesqdCwsZ8",
+    duration: "00:22",
+    accent: "#00C2D4",
+    tags: ["Remotion 4K", "SciPy 10ms RMS", "VP9 Alpha", "3D HUD"],
+  },
+  {
+    id: "walk10-styles",
+    badgeAr: "Three.js + GLSL Shaders",
+    badgeEn: "ZERO MANUAL KEYFRAMES",
+    titleAr: "10 ستايلات بصرية 3D.. صفر فريم يدوي",
+    titleEn: "10 Visual 3D Styles. Zero Manual Keyframes.",
+    taglineAr:
+      "محرك حركة واحدة بيتحول عبر 10 خامات وشادرز مبرمجة في ثواني من السيليكون للنيون والزجاج.",
+    taglineEn:
+      "Single procedural rig morphing cleanly across 10 shader materials in pure React Three Fiber & GLSL.",
+    poster: "/images/harfen/reel_walk10_cover.jpg",
+    youtubeId: "sQ77Ltw2WXY",
+    watchUrl: "https://youtube.com/shorts/sQ77Ltw2WXY",
+    duration: "00:12",
+    accent: "#FF2E93",
+    tags: ["Three.js", "GLSL", "10 Materials", "Code-to-Cinema"],
+  },
+  {
+    id: "ep5-out-of-scope",
+    badgeAr: "ملف 05 · خارج النطاق",
+    badgeEn: "EPISODE 05 TEASER",
+    titleAr: "ليه الوكيل الذكي فشل في اختبار الأمان؟",
+    titleEn: "Out of Scope — Autonomous AI Investigative Teaser",
+    taglineAr:
+      "قتال 3D مصمم بالكامل بالكود مع إضاءة ديناميكية في Blender وThree.js وتتبع صوتي دقيق.",
+    taglineEn:
+      "Deterministic 3D choreography rendered cleanly from Blender 5.2 blockers, Three.js lighting rigs & DSP foley.",
+    poster: "/images/harfen/reel_ep5_cover.jpg",
+    youtubeId: "O31PxDBo470",
+    watchUrl: "https://youtube.com/shorts/O31PxDBo470",
+    duration: "00:35",
+    accent: "#FFB400",
+    tags: ["Blender Python", "2048px Shadows", "DSP Foley", "True 4K"],
+  },
+  {
+    id: "alexandria-1953",
+    badgeAr: "ثبات الشخصيات · 1953",
+    badgeEn: "CHARACTER CONSISTENCY",
+    titleAr: "رجعنا بالإسكندرية سنة 1953 بنفس الشخصيات",
+    titleEn: "Time Travel to 1953 Alexandria — Zero Drift",
+    taglineAr:
+      "دمج مازن وماريا وأينشتاين جوه مشاهد سينمائية تاريخية مع الحفاظ على الملامح والروح.",
+    taglineEn:
+      "Consistent identity anchoring for Mazen, Mariya & Clay Einstein across multi-era lighting & camera shifts.",
+    poster: "/images/harfen/reel_time_cover.jpg",
+    youtubeId: "BbNSFCzl0sM",
+    watchUrl: "https://youtube.com/shorts/BbNSFCzl0sM",
+    duration: "00:28",
+    accent: "#10B981",
+    tags: ["Google Flow", "Seed Consistency", "Color Science", "AR Storytelling"],
+  },
+];
+
+export const HARFEN_PORTAL_UPDATES: HarfenPortalUpdate[] = [
+  {
+    version: "v1.0",
+    date: "Dec 2026",
+    titleAr: "إطلاق مهارة الـ 2D + 3D Spatial Reels + دليل التحويل للإنجليزية",
+    titleEn: "Released Harfen Spatial 2D+3D Reel Skill + AR-to-EN Guide",
+    detailAr:
+      "أول حزمة مفتوحة لمجتمع حرفين ولكن: المعمارية الكاملة + كود الصوت والـ Safe Zones + شروحات الاستخدام.",
+    detailEn:
+      "Includes complete SKILL.md, 5-act retention template, Arabic opacity fix, -14 LUFS DSP checklist & install steps.",
+    status: "live",
+  },
+  {
+    version: "v1.1",
+    date: "Coming Next",
+    titleAr: "تحديث بوابات الخدمات + دمج شخصيات 3D أصلية (Blender + Rodin MCP)",
+    titleEn: "Next Drop: Service Whiteboard Templates + Native 3D Rig Pipeline",
+    detailAr:
+      "هنحدث البوابة باستمرار بأمثلة عملية لأتمتة الذكاء الاصطناعي، صفحات الخدمات، ودمج مجسمات Blender 3D — ولو عندك أي سؤال ابعتلنا في أي وقت.",
+    detailEn:
+      "Continuous portal updates adding AI automation breakdowns, live service demos, and Rodin/Blender 3D rigs — direct Q&A open anytime.",
+    status: "next",
+  },
+];
