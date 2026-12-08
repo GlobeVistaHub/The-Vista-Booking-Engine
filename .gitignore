@@ -114,6 +114,14 @@ crop_*.png
 !auto-bath-web/public/ep5_*.mp4
 !auto-bath-web/public/images/studio/*.jpg
 
+# Explosion Studio heavy render frames, stills, and downloaded 3D assets
+explosion_studio/**/renders/
+explosion_studio/**/stills/
+explosion_studio/**/assets/
+explosion_studio/**/*.exr
+explosion_studio/**/*.blend
+
+
 
 
 
