@@ -181,6 +181,23 @@ const jsonLd = {
       "publisher": {
         "@id": "https://www.goodbrains.pro/#organization"
       }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.goodbrains.pro/studio/#video-harfen-4worlds",
+      "name": "4 Worlds. 1 Living Magazine — Pure Code 3D Showcase | Harfen W Laken",
+      "description": "67-second True 4K vertical 3D product commercial engineered 100% in code with Blender 5.2, Fritsch-Carlson PCHIP portal dives, trilingual Arabic/English/French sweeps, and -14 LUFS SciPy audio DSP.",
+      "thumbnailUrl": [
+        "https://www.goodbrains.pro/images/harfen/reel_4worlds_cover.jpg"
+      ],
+      "uploadDate": "2026-12-08T00:00:00+00:00",
+      "duration": "PT1M7S",
+      "contentUrl": "https://www.goodbrains.pro/harfen_master_4worlds_4k.mp4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/gYQjcvaSO-Y",
+      "sameAs": "https://youtube.com/shorts/gYQjcvaSO-Y",
+      "publisher": {
+        "@id": "https://www.goodbrains.pro/#organization"
+      }
     }
   ]
 };

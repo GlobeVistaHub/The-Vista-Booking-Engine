@@ -7,6 +7,8 @@ export interface HarfenVideoItem {
   taglineAr: string;
   taglineEn: string;
   poster: string;
+  /** Optional local 4K/HD MP4 path under /public for direct native video playback & download */
+  mp4Url?: string;
   /** Paste YouTube video/Shorts ID here (e.g. "DSky4XCgPy8") to play inline inside the portal */
   youtubeId?: string;
   /** External fallback URL when embedded player is closed or opened on YouTube/IG */
@@ -43,6 +45,24 @@ export const HARFEN_CHANNEL_CONFIG = {
 } as const;
 
 export const HARFEN_VIDEOS: HarfenVideoItem[] = [
+  {
+    id: "magazine-4worlds-4k",
+    badgeAr: "الأحدث · 4 عوالم 3D بالكود",
+    badgeEn: "NEW · 4K 3D MAGAZINE",
+    titleAr: "4 عوالم 3D جوه مجلة واحدة… بالكود",
+    titleEn: "4 Living 3D Worlds Inside 1 Magazine",
+    taglineAr:
+      "هودي، عطر عنبر عود، ساعة تيتانيوم بتتفكك على الإيقاع، وماكينة إسبريسو 9 بار — كلها مبنية 100% بالكود وبثلاث لغات (عربي · EN · FR).",
+    taglineEn:
+      "Streetwear, Amber Oud parfum, exploding Titanium chronograph, and 9-bar E61 espresso machine — 100% deterministic Blender/Python code in AR, EN & FR.",
+    poster: "/images/harfen/reel_4worlds_cover.jpg",
+    mp4Url: "/harfen_master_4worlds_4k.mp4",
+    youtubeId: "gYQjcvaSO-Y",
+    watchUrl: "https://youtube.com/shorts/gYQjcvaSO-Y",
+    duration: "01:07",
+    accent: "#FFB400",
+    tags: ["4K 2160×3840", "Blender 5.2", "Trilingual RTL", "Zero AI Video"],
+  },
   {
     id: "reel-15",
     badgeAr: "الهدية التفاعلية · #15",
@@ -115,7 +135,18 @@ export const HARFEN_VIDEOS: HarfenVideoItem[] = [
 
 export const HARFEN_PORTAL_UPDATES: HarfenPortalUpdate[] = [
   {
-    version: "v1.0",
+    version: "v1.2",
+    date: "Dec 2026",
+    titleAr: "فيلم المجلة الـ 3D (4 عوالم في 4K) + تقنية تقليب الصفحات والعدسات بالكود",
+    titleEn: "Released 4-Worlds 3D Magazine Showcase (True 4K + PCHIP Camera + AR/EN/FR)",
+    detailAr:
+      "إضافة أحدث عرض تجاري ثلاثي الأبعاد بالكامل بالكود (Blender 5.2 + Cycles + EEVEE + SciPy DSP) مع ملف الـ 4K المباشر ورابط يوتيوب شورتس.",
+    detailEn:
+      "Added the flagship 67s deterministic 3D product showcase (Blender 5.2, Fritsch-Carlson PCHIP camera paths, trilingual wipes, and -14 LUFS audio DSP).",
+    status: "live",
+  },
+  {
+    version: "v1.1",
     date: "Dec 2026",
     titleAr: "إطلاق مهارة الـ 2D + 3D Spatial Reels + دليل التحويل للإنجليزية",
     titleEn: "Released Harfen Spatial 2D+3D Reel Skill + AR-to-EN Guide",
@@ -126,7 +157,7 @@ export const HARFEN_PORTAL_UPDATES: HarfenPortalUpdate[] = [
     status: "live",
   },
   {
-    version: "v1.1",
+    version: "v1.3",
     date: "Coming Next",
     titleAr: "تحديث بوابات الخدمات + دمج شخصيات 3D أصلية (Blender + Rodin MCP)",
     titleEn: "Next Drop: Service Whiteboard Templates + Native 3D Rig Pipeline",

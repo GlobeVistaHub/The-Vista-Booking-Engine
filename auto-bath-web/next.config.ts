@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
         source: '/hybrid-motion',
         destination: '/hybrid-motion.html',
       },
+      {
+        source: '/harfen',
+        destination: '/studio/harfen',
+      },
     ];
   },
 };

@@ -66,6 +66,7 @@ export default function HarfenLabClient() {
   const [copiedSkill, setCopiedSkill] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState<string | null>(null);
   const [activeVideo, setActiveVideo] = useState<HarfenVideoItem | null>(null);
+  const [playerMode, setPlayerMode] = useState<"mp4" | "youtube">("mp4");
 
   const isAr = lang === "ar";
 
@@ -480,7 +481,7 @@ export default function HarfenLabClient() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {HARFEN_VIDEOS.map((item) => (
             <div
               key={item.id}
@@ -516,15 +517,18 @@ export default function HarfenLabClient() {
                     {isAr ? item.taglineAr : item.taglineEn}
                   </p>
 
-                  {item.youtubeId ? (
+                  {(item.mp4Url || item.youtubeId) ? (
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => setActiveVideo(item)}
+                        onClick={() => {
+                          setPlayerMode(item.mp4Url ? "mp4" : "youtube");
+                          setActiveVideo(item);
+                        }}
                         className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl text-[11px] font-mono font-bold bg-white text-black hover:bg-[#00C2D4] transition-all cursor-pointer whitespace-nowrap"
                       >
                         <Play size={13} fill="currentColor" />
-                        <span>{isAr ? "تشغيل هنا" : "Play Here"}</span>
+                        <span>{isAr ? (item.mp4Url ? "تشغيل 4K هنا" : "تشغيل هنا") : item.mp4Url ? "Play 4K Here" : "Play Here"}</span>
                       </button>
 
                       <a
@@ -649,8 +653,8 @@ export default function HarfenLabClient() {
         </div>
       </section>
 
-      {/* Inline YouTube Modal Player */}
-      {activeVideo?.youtubeId && (
+      {/* Inline 4K MP4 / YouTube Modal Player */}
+      {activeVideo && (activeVideo.mp4Url || activeVideo.youtubeId) && (
         <div
           className="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex items-center justify-center p-4"
           onClick={() => setActiveVideo(null)}
@@ -659,39 +663,86 @@ export default function HarfenLabClient() {
             className="relative w-full max-w-sm rounded-3xl border border-white/20 bg-[#080B12] overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 gap-2">
               <span className="text-xs font-bold text-white truncate">
                 {isAr ? activeVideo.titleAr : activeVideo.titleEn}
               </span>
               <button
                 type="button"
                 onClick={() => setActiveVideo(null)}
-                className="p-1.5 rounded-lg bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+                className="p-1.5 rounded-lg bg-white/10 text-white hover:bg-white/20 cursor-pointer shrink-0"
               >
                 <X size={16} />
               </button>
             </div>
+
+            {activeVideo.mp4Url && activeVideo.youtubeId && (
+              <div className="px-3 py-2 border-b border-white/10 bg-black/60 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPlayerMode("mp4")}
+                  className={`flex-1 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                    playerMode === "mp4" ? "bg-[#00C2D4] text-black" : "bg-white/5 text-[#A8B5C6] hover:text-white"
+                  }`}
+                >
+                  {isAr ? "ملف 4K المباشر" : "4K Master MP4"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPlayerMode("youtube")}
+                  className={`flex-1 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                    playerMode === "youtube" ? "bg-[#FF0000] text-white" : "bg-white/5 text-[#A8B5C6] hover:text-white"
+                  }`}
+                >
+                  YouTube Shorts
+                </button>
+              </div>
+            )}
+
             <div className="aspect-[9/16] w-full bg-black">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`}
-                title={activeVideo.titleEn}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full border-0"
-              />
+              {activeVideo.mp4Url && (playerMode === "mp4" || !activeVideo.youtubeId) ? (
+                <video
+                  key={activeVideo.mp4Url}
+                  src={activeVideo.mp4Url}
+                  poster={activeVideo.poster}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`}
+                  title={activeVideo.titleEn}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+              )}
             </div>
-            <div className="p-3 border-t border-white/10 bg-[#050505]">
+            <div className="p-3 border-t border-white/10 bg-[#050505] flex items-center gap-2">
+              {activeVideo.mp4Url && (
+                <a
+                  href={activeVideo.mp4Url}
+                  download
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-[11px] font-mono font-bold bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-all"
+                >
+                  <Download size={13} />
+                  <span>{isAr ? "تحميل 4K" : "Download 4K"}</span>
+                </a>
+              )}
               <a
                 href={activeVideo.watchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-mono font-bold bg-[#FF0000] text-white hover:bg-[#CC0000] transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-[11px] font-mono font-bold bg-[#FF0000] text-white hover:bg-[#CC0000] transition-all"
               >
-                <YouTubeBadgeIcon size={16} inverted />
+                <YouTubeBadgeIcon size={15} inverted />
                 <span>
-                  {isAr ? "شاهد واشترك على يوتيوب" : "Watch & Subscribe on YouTube"}
+                  {isAr ? "شاهد على يوتيوب" : "Watch on YouTube"}
                 </span>
-                <ExternalLink size={12} />
+                <ExternalLink size={11} />
               </a>
             </div>
           </div>

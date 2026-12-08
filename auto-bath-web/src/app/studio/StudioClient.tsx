@@ -3781,6 +3781,109 @@ export function StudioClient() {
             </div>
           </motion.div>
 
+          {/* ================= SPOT 08: HARFEN W LAKEN — 4 WORLDS IN 1 LIVING MAGAZINE (4K 3D SHOWCASE) ================= */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="bg-[#0A0A0A] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden mt-8 sm:mt-12"
+          >
+            <div className="flex flex-col lg:flex-row-reverse gap-6 sm:gap-10 items-center">
+
+              {/* Vertical Mobile Player Container */}
+              <div className="w-full lg:w-5/12 flex justify-center">
+                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-cyan-500/30 bg-black shadow-[0_0_50px_rgba(0,194,212,0.25)]">
+                  <div className="relative aspect-[9/16] w-full bg-[#050505]">
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster="/images/harfen/reel_4worlds_cover.jpg"
+                      className="absolute inset-0 w-full h-full object-cover"
+                    >
+                      <source src="/harfen_master_4worlds_4k.mp4" type="video/mp4" />
+                      Your browser does not support HTML5 video.
+                    </video>
+                  </div>
+
+                  <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
+                    <span className="flex items-center gap-1.5 sm:gap-2 text-[#00C2D4]">
+                      <Smartphone size={13} /> 9:16 4K 3D MAGAZINE
+                    </span>
+                    <span>67.3S // 4 WORLDS // 30 FPS</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Technical Pipeline Breakdown */}
+              <div className="w-full lg:w-7/12 space-y-4 sm:space-y-6">
+                <div>
+                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#00C2D4] font-bold block mb-1">
+                    Vertical Spot 08 // Deterministic 4K 3D Magazine &amp; Trilingual Showcase
+                  </span>
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
+                    "4 Worlds. 1 Living Magazine — Pure Code 3D Showcase"
+                  </h3>
+                </div>
+
+                <div className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/70">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                      <Cpu size={14} className="text-[#00C2D4]" /> Zero AI Video — 100% Programmatic 3D Worlds
+                    </h4>
+                    <p className="leading-relaxed">
+                      A candlelit cream-marble editorial magazine unfolds seamlessly into four bespoke 3D product commercials — sculpted Streetwear, Amber Oud Parfum, an exploding Grade-5 Titanium Chronograph, and a 9-Bar E61 Espresso Machine — unified with live trilingual (Arabic RTL, English, French) ink sweeps.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                      <Sliders size={14} className="text-[#FF6600]" /> Optical &amp; Audio Architecture (Blender 5.2, Cycles &amp; SciPy DSP)
+                    </h4>
+                    <p className="leading-relaxed">
+                      Engineered with Fritsch-Carlson monotone PCHIP camera curves, sub-pixel curved portal locking (&lt;0.03 px), 1.77 IOR sapphire AR optics, 4.3 Hz physical candle flicker shadows, and 3-layer Arabic spectral de-essing mastered to -14 LUFS.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Direct Action Links */}
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <a
+                    href="https://youtube.com/shorts/gYQjcvaSO-Y"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00C2D4] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00C2D4]/90 transition-all shadow-[0_0_20px_rgba(0,194,212,0.4)]"
+                  >
+                    Watch on YouTube Shorts <ExternalLink size={13} />
+                  </a>
+                  <a
+                    href="/harfen_master_4worlds_4k.mp4"
+                    download="harfen_master_4worlds_4k.mp4"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
+                  >
+                    Download 4K MP4 <ExternalLink size={13} />
+                  </a>
+                  <Link
+                    href="/studio/harfen"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#FFB400]/15 border border-[#FFB400]/40 text-[#FFB400] font-mono text-xs font-medium uppercase tracking-wider hover:bg-[#FFB400]/25 hover:text-white transition-all"
+                  >
+                    Arabic Harfen Lab <Sparkles size={13} />
+                  </Link>
+                </div>
+
+                <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">True 4K 2160×3840</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Blender 5.2 Cycles + EEVEE</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Trilingual RTL/LTR</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">PCHIP Portal Lock</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Harfen W Laken</span>
+                </div>
+              </div>
+
+            </div>
+          </motion.div>
+
 
         </section>
       )}
