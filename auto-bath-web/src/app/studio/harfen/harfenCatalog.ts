@@ -46,6 +46,23 @@ export const HARFEN_CHANNEL_CONFIG = {
 
 export const HARFEN_VIDEOS: HarfenVideoItem[] = [
   {
+    id: "waveb-5-plugins-4k",
+    badgeAr: "جديد · 5 إضافات AI بالكود",
+    badgeEn: "NEW · 4K 3D AI PLUGINS",
+    titleAr: "الـ AI بتاعك لسه أعمى؟! 5 إضافات مجانية",
+    titleEn: "Your AI Is Still Blind?! 5 Free AI Plugins",
+    taglineAr:
+      "5 إضافات مجانية بتدي الذكاء الاصطناعي عيون وإيدين (Agent Browser · Claude Security · Figma MCP · Context7 · CLI-Anything) في عرض 4K 3D ومزامنة شفايف برمجية.",
+    taglineEn:
+      "5 free plugins giving Claude Code Playwright eyes, 80+ security checks, 1:1 Figma tokens, live Context7 docs & desktop CLI control — 100% programmatic 4K 3D.",
+    poster: "/images/harfen/reel_waveb_ar_cover.jpg",
+    mp4Url: "/waveb_plugins_ar_4k.mp4",
+    watchUrl: "https://www.youtube.com/@HarfenWLaken",
+    duration: "00:53",
+    accent: "#00E5CC",
+    tags: ["4K 2160×3840", "Three.js + GLSL", "Clay Visemes", "Egyptian AR"],
+  },
+  {
     id: "magazine-4worlds-4k",
     badgeAr: "الأحدث · 4 عوالم 3D بالكود",
     badgeEn: "NEW · 4K 3D MAGAZINE",
@@ -134,6 +151,17 @@ export const HARFEN_VIDEOS: HarfenVideoItem[] = [
 ];
 
 export const HARFEN_PORTAL_UPDATES: HarfenPortalUpdate[] = [
+  {
+    version: "v1.3",
+    date: "Dec 2026",
+    titleAr: "حلقة الـ 5 إضافات مجانية لـ Claude Code بـ 4K + مزامنة شفايف أينشتاين بالكود",
+    titleEn: "Released 5 Free AI Plugins 4K 3D Reel (GLSL Aura + Viseme Lip-Sync)",
+    detailAr:
+      "إضافة أحدث عرض تعليمي 4K مع شخصيات أينشتاين الصلصال ثلاثية الأبعاد، بوابات Spider-Verse، وموسيقى متزامنة مع الموجات الصوتية بتقنية Remotion و Three.js.",
+    detailEn:
+      "Added the Arabic 4K 3D technical reel showcasing 5 free Claude Code / MCP plugins with beat-synced FaaFlow GLSL silk veins, 3D sculptures, and code-driven clay visemes.",
+    status: "live",
+  },
   {
     version: "v1.2",
     date: "Dec 2026",

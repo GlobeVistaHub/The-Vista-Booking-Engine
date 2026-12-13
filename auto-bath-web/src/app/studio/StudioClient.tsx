@@ -3781,6 +3781,95 @@ export function StudioClient() {
             </div>
           </motion.div>
 
+          {/* ================= SPOT 08: 5 FREE AI PLUGINS (4K 3D + CLAY VISEME EDITION) ================= */}
+          <motion.div 
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="bg-[#0A0A0A] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden mt-8 sm:mt-12"
+          >
+            <div className="flex flex-col lg:flex-row-reverse gap-6 sm:gap-10 items-center">
+              
+              {/* Vertical Mobile Player Container */}
+              <div className="w-full lg:w-5/12 flex justify-center">
+                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#00E5CC]/35 bg-black shadow-[0_0_50px_rgba(0,229,204,0.25)]">
+                  <div className="relative aspect-[9/16] w-full bg-[#050505]">
+                    <video 
+                      controls 
+                      playsInline 
+                      preload="metadata"
+                      poster="/images/studio/waveb_plugins_en_poster.jpg"
+                      className="absolute inset-0 w-full h-full object-cover"
+                    >
+                      <source src="/waveb_plugins_en_4k.mp4" type="video/mp4" />
+                      Your browser does not support HTML5 video.
+                    </video>
+                  </div>
+                  
+                  <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
+                    <span className="flex items-center gap-1.5 sm:gap-2 text-[#00E5CC]">
+                      <Smartphone size={13} /> 9:16 4K 3D ENGINE
+                    </span>
+                    <span>58.4S // 5 PLUGINS // 30 FPS</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Technical Engineering Breakdown */}
+              <div className="w-full lg:w-7/12 space-y-4 sm:space-y-6">
+                <div>
+                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#00E5CC] font-bold block mb-1">
+                    Vertical Spot 08 // Programmatic 3D Dev-Tools & Viseme Acting
+                  </span>
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
+                    "Your AI Is Still Blind?! — 5 Free Plugins With Eyes & Hands"
+                  </h3>
+                </div>
+
+                <div className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/70">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                      <Cpu size={14} className="text-[#00E5CC]" /> Practical Claude Code & MCP Engineering Breakdown
+                    </h4>
+                    <p className="leading-relaxed">
+                      Demonstrates 5 free plugins that upgrade AI coding workflows from blind guessing to verified execution: Agent Browser (live Playwright inspection), Claude Security (681 CVEs &amp; 80+ skills), Figma MCP (1:1 design tokens), Context7 MCP (real-time docs), and CLI-Anything (Blender/GIMP desktop automation).
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                      <Sliders size={14} className="text-[#FFB400]" /> Pure-Code Motion & DSP Stack (Remotion, Three.js & GLSL)
+                    </h4>
+                    <p className="leading-relaxed">
+                      Features Spider-Verse 3D Portal Pop-Out Einstein with RMS-locked 3-state mouth visemes &amp; eyelid blinks, 20–120 Hz kick-synced FaaFlow GLSL silk veins, flying 3D perspective camera cards, white-catch karaoke typography, and `-14.9 LUFS` ducked studio mastering rendered in true 4K (`2160×3840`).
+                    </p>
+                  </div>
+                </div>
+
+                {/* Direct Action Links */}
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <a 
+                    href="/waveb_plugins_en_4k.mp4" 
+                    download="waveb_plugins_en_4k.mp4"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00E5CC] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00E5CC]/90 transition-all shadow-[0_0_20px_rgba(0,229,204,0.4)]"
+                  >
+                    Download 4K Master MP4 <ExternalLink size={13} />
+                  </a>
+                </div>
+
+                <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">True 4K 2160×3840</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Remotion + Three.js</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">GLSL Kick-Sync</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Phoneme Lip-Sync</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Zero AI Video</span>
+                </div>
+              </div>
+
+            </div>
+          </motion.div>
+
 
         </section>
       )}
