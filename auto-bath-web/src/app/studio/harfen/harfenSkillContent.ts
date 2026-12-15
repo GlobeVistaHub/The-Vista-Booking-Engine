@@ -27,6 +27,50 @@ export const SKILL_README_META = {
     "Drop-in engineering skill turning any educational topic or client service into a deterministic 2D+3D spatial vertical reel (4K 9:16) combining Flow/3D characters, whiteboard camera motion, 10ms RMS voice sync, and broadcast -14 LUFS delivery.",
 } as const;
 
+export const FOUR_WORLDS_SKILL_AR_META = {
+  slug: "four-living-worlds-pipeline",
+  fileName: "four-living-worlds-pipeline-SKILL.md",
+  targetPath: ".agent/skills/four-living-worlds-pipeline/SKILL.md",
+  compatibility: "Blender 5.2 · Python SciPy · Three.js GLSL · Remotion 4.0",
+  summaryAr:
+    "المعمارية الحتمية الكاملة بدون كريدت AI Video: تقليب صفحات المجلة بمنحنيات PCHIP بدون اهتزاز، ريندر Blender Cycles بكريستال IOR 1.77، تروس صوتية كل 10ms، كاميرا 3D واحدة عبر 4 عوالم، وتصدير 4K Lanczos.",
+  summaryEn:
+    "Zero-credit deterministic 4-world 3D pipeline: PCHIP monotone page curls (0.00px drift), Blender Cycles IOR 1.77 sapphire optics, 10ms SciPy RMS gears, 4-portal EEVEE camera rack & Remotion 4K finishing.",
+} as const;
+
+export const FOUR_WORLDS_GUIDE_STEPS: SkillGuideStep[] = [
+  {
+    step: "01",
+    titleAr: "احفظ مهارة الـ 4 عوالم في مشروعك",
+    titleEn: "Save the 4-Worlds Skill into Your Project",
+    bodyAr:
+      "انسخ أو نزّل ملف four-living-worlds-pipeline-SKILL.md وضعه داخل .agent/skills/ أو .claude/skills/ لتفعيل البايبلاين فوراً.",
+    bodyEn:
+      "Copy or download four-living-worlds-pipeline-SKILL.md and place it under .agent/skills/ or .claude/skills/.",
+    snippet: ".agent/skills/four-living-worlds-pipeline/SKILL.md",
+  },
+  {
+    step: "02",
+    titleAr: "ولّد تقليب الصفحات + ريندر Blender Cycles/EEVEE",
+    titleEn: "Build PCHIP Page Curls + Blender Cycles/EEVEE Passes",
+    bodyAr:
+      "شغّل سكريبتات Python لتحريك الكاميرا على منحنيات PCHIP، وريندر الساعة التيتانيوم بكريستال IOR 1.77 مع مسار الكاميرا المتواصل.",
+    bodyEn:
+      "Use @four-living-worlds-pipeline to scaffold PCHIP splines, Cycles IOR 1.77 optics, and the 4-portal EEVEE camera rack.",
+    snippet: "blender -b --factory-startup --python scratch/render_stage3_3d_camera_rack.py",
+  },
+  {
+    step: "03",
+    titleAr: "ريندر 4K بكارت واحد + داون سكيل Lanczos",
+    titleEn: "Single-GPU 4K Capture + 2:1 Lanczos 1080p",
+    bodyAr:
+      "التزم بـ concurrency=1 مع Angle WebGL لتجنب تعليق الـ GLSL، ثم ضغط 1080p بفلتر Lanczos وموازنة صوت -14.7 LUFS.",
+    bodyEn:
+      "Serialize Remotion WebGL capture (--concurrency=1 --gl=angle), downsample 2:1 via Lanczos, and master audio to -14.7 LUFS.",
+    snippet: "npx remotion render remotion_studio/index.tsx EinsteinLabEp01AR out/AR_4K.mp4 --scale=2 --concurrency=1 --gl=angle",
+  },
+];
+
 export const SKILL_GUIDE_STEPS: SkillGuideStep[] = [
   {
     step: "01",

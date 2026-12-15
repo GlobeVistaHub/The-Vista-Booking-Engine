@@ -46,6 +46,23 @@ export const HARFEN_CHANNEL_CONFIG = {
 
 export const HARFEN_VIDEOS: HarfenVideoItem[] = [
   {
+    id: "einstein-lab-4worlds-ar",
+    badgeAr: "جديد · معمل أينشتاين 4K بالكود",
+    badgeEn: "NEW · EINSTEIN LAB 4K (AR)",
+    titleAr: "معمارية 4 عوالم 3D بالكود.. من Blender لـ Remotion ($0 AI)",
+    titleEn: "Blender 5.2 → Remotion 4.0: Zero-Credit 4-World Breakdown (AR)",
+    taglineAr:
+      "تفكيك هندسي كامل بالعربية: تقليب الصفحات بمنحنيات PCHIP، كريستال سافاير IOR 1.77، تروس صوتية 10ms، ومسار كاميرا 3D واحد عبر 4 عوالم حية في 4K.",
+    taglineEn:
+      "Full Cairo Arabic breakdown of our $0-credit deterministic pipeline: PCHIP page curls, Cycles IOR 1.77 sapphire optics, 10ms SciPy audio gears & 4-world camera rack.",
+    poster: "/images/harfen/reel_einstein_lab_ar_cover.jpg",
+    mp4Url: "/einstein_lab_4worlds_breakdown_ar.mp4",
+    watchUrl: "https://www.instagram.com/harfenwlaken/",
+    duration: "01:01",
+    accent: "#00E5CC",
+    tags: ["4K 2160×3840", "Blender 5.2", "Cycles IOR 1.77", "Egyptian AR"],
+  },
+  {
     id: "waveb-5-plugins-4k",
     badgeAr: "جديد · 5 إضافات AI بالكود",
     badgeEn: "NEW · 4K 3D AI PLUGINS",
@@ -152,6 +169,17 @@ export const HARFEN_VIDEOS: HarfenVideoItem[] = [
 ];
 
 export const HARFEN_PORTAL_UPDATES: HarfenPortalUpdate[] = [
+  {
+    version: "v1.4",
+    date: "Dec 2026",
+    titleAr: "حلقة معمل أينشتاين بالعربي (Blender → Remotion 4K) + مهارة الـ 4 عوالم الكاملة",
+    titleEn: "Released Arabic Einstein Lab 4-Worlds Breakdown (4K) + 4-Worlds Skill",
+    detailAr:
+      "إضافة التفكيك الهندسي الكامل بالعربية لمشروع الـ 4 عوالم (PCHIP + Cycles IOR 1.77 + كاميرا EEVEE المتواصلة + مزامنة شفايف أينشتاين) مع إتاحة مهارة four-living-worlds-pipeline مباشرة للنسخ والتحميل.",
+    detailEn:
+      "Published the Egyptian Arabic 4K breakdown of the 4-Living-Worlds Blender-to-Remotion pipeline and added direct access to four-living-worlds-pipeline SKILL.md inside the Harfen Lab hub.",
+    status: "live",
+  },
   {
     version: "v1.3",
     date: "Dec 2026",

@@ -28,13 +28,17 @@ import {
 } from "./harfenCatalog";
 import {
   AR_TO_EN_ADAPTATION,
+  FOUR_WORLDS_GUIDE_STEPS,
+  FOUR_WORLDS_SKILL_AR_META,
   SKILL_GUIDE_STEPS,
   SKILL_MARKDOWN_RAW,
   SKILL_README_META,
 } from "./harfenSkillContent";
+import { FOUR_WORLDS_SKILL_MARKDOWN_RAW } from "../fourWorldsSkillContent";
 
 type Lang = "ar" | "en";
 type SkillTab = "guide" | "skill" | "adapt";
+type SkillPackId = "harfen" | "fourWorlds";
 
 function YouTubeBadgeIcon({ size = 16, inverted = false }: { size?: number; inverted?: boolean }) {
   return (
@@ -61,6 +65,7 @@ function YouTubeBadgeIcon({ size = 16, inverted = false }: { size?: number; inve
  */
 export default function HarfenLabClient() {
   const [lang, setLang] = useState<Lang>("ar");
+  const [activeSkillPack, setActiveSkillPack] = useState<SkillPackId>("fourWorlds");
   const [activeTab, setActiveTab] = useState<SkillTab>("guide");
   const [adaptFocus, setAdaptFocus] = useState<"ar" | "en">("ar");
   const [copiedSkill, setCopiedSkill] = useState(false);
@@ -69,10 +74,16 @@ export default function HarfenLabClient() {
   const [playerMode, setPlayerMode] = useState<"mp4" | "youtube">("mp4");
 
   const isAr = lang === "ar";
+  const currentMeta =
+    activeSkillPack === "fourWorlds" ? FOUR_WORLDS_SKILL_AR_META : SKILL_README_META;
+  const currentSteps =
+    activeSkillPack === "fourWorlds" ? FOUR_WORLDS_GUIDE_STEPS : SKILL_GUIDE_STEPS;
+  const currentMarkdown =
+    activeSkillPack === "fourWorlds" ? FOUR_WORLDS_SKILL_MARKDOWN_RAW : SKILL_MARKDOWN_RAW;
 
   async function handleCopySkill() {
     try {
-      await navigator.clipboard.writeText(SKILL_MARKDOWN_RAW);
+      await navigator.clipboard.writeText(currentMarkdown);
       setCopiedSkill(true);
       setTimeout(() => setCopiedSkill(false), 2400);
     } catch {
@@ -81,11 +92,14 @@ export default function HarfenLabClient() {
   }
 
   function handleDownloadSkill() {
-    const blob = new Blob([SKILL_MARKDOWN_RAW], { type: "text/markdown;charset=utf-8" });
+    const blob = new Blob([currentMarkdown], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "harfen-spatial-reels-SKILL.md";
+    a.download =
+      activeSkillPack === "fourWorlds"
+        ? "four-living-worlds-pipeline-SKILL.md"
+        : "harfen-spatial-reels-SKILL.md";
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -202,14 +216,42 @@ export default function HarfenLabClient() {
           {/* Top Bar + Tabs */}
           <div className="border-b border-white/10 px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/[0.02]">
             <div>
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveSkillPack("fourWorlds")}
+                  className={`px-3 py-1 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
+                    activeSkillPack === "fourWorlds"
+                      ? "bg-[#00E5CC] text-black shadow-[0_0_14px_rgba(0,229,204,0.35)]"
+                      : "bg-white/5 border border-white/15 text-[#A8B5C6] hover:text-white"
+                  }`}
+                >
+                  {isAr ? "01 · بايبلاين 4 عوالم (الجديد)" : "01 · 4-Worlds Pipeline (New)"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveSkillPack("harfen")}
+                  className={`px-3 py-1 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
+                    activeSkillPack === "harfen"
+                      ? "bg-[#FFB400] text-black shadow-[0_0_14px_rgba(255,180,0,0.35)]"
+                      : "bg-white/5 border border-white/15 text-[#A8B5C6] hover:text-white"
+                  }`}
+                >
+                  {isAr ? "02 · ريلز 2D + 3D التفاعلية" : "02 · Harfen Spatial Reels"}
+                </button>
+              </div>
               <div className="flex items-center gap-2 text-xs font-mono text-[#FFB400]">
                 <Code2 size={15} />
-                <span dir="ltr">{SKILL_README_META.targetPath}</span>
+                <span dir="ltr">{currentMeta.targetPath}</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
-                {isAr
-                  ? "مهارة الـ 2D + 3D Spatial Reels (README + الشرح + الكود)"
-                  : "Harfen 2D + 3D Spatial Reels Skill (README + Guide + Source)"}
+                {activeSkillPack === "fourWorlds"
+                  ? isAr
+                    ? "مهارة الـ 4 عوالم 3D بالكود · Blender → Remotion"
+                    : "4 Living Worlds Pipeline Skill (Blender → Remotion)"
+                  : isAr
+                    ? "مهارة الـ 2D + 3D Spatial Reels (README + الشرح + الكود)"
+                    : "Harfen 2D + 3D Spatial Reels Skill (README + Guide + Source)"}
               </h2>
             </div>
 
@@ -294,16 +336,16 @@ export default function HarfenLabClient() {
                       {isAr ? "الوصف الكامل للمهارة · README" : "README & CAPABILITY OVERVIEW"}
                     </span>
                     <span dir="ltr" className="text-xs font-mono text-[#7B8794]">
-                      {SKILL_README_META.compatibility}
+                      {currentMeta.compatibility}
                     </span>
                   </div>
                   <p className="text-sm sm:text-base text-[#DCE4EE] leading-relaxed">
-                    {isAr ? SKILL_README_META.summaryAr : SKILL_README_META.summaryEn}
+                    {isAr ? currentMeta.summaryAr : currentMeta.summaryEn}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {SKILL_GUIDE_STEPS.map((item) => (
+                  {currentSteps.map((item) => (
                     <div
                       key={item.step}
                       className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col justify-between gap-4 hover:border-[#00C2D4]/40 transition-colors"
@@ -349,14 +391,14 @@ export default function HarfenLabClient() {
                       : "Full production SKILL.md — paste directly into your agent skills folder"}
                   </span>
                   <span dir="ltr" className="text-xs font-mono text-[#00C2D4]">
-                    {SKILL_MARKDOWN_RAW.split("\n").length} lines · Markdown YAML
+                    {currentMarkdown.split("\n").length} lines · Markdown YAML
                   </span>
                 </div>
                 <pre
                   dir="ltr"
                   className="rounded-2xl border border-white/15 bg-[#080B12] p-4 sm:p-6 overflow-x-auto text-xs sm:text-[13px] leading-relaxed font-mono text-[#E6EDF3] max-h-[520px]"
                 >
-                  <code>{SKILL_MARKDOWN_RAW}</code>
+                  <code>{currentMarkdown}</code>
                 </pre>
               </div>
             )}
