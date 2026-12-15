@@ -16,10 +16,10 @@ export const metadata: Metadata = {
     siteName: "Good Brains Studio",
     images: [
       {
-        url: "https://www.goodbrains.pro/images/harfen/reel_4worlds_cover.jpg",
+        url: "https://www.goodbrains.pro/images/harfen/reel_einstein_lab_ar_cover.jpg",
         width: 1080,
         height: 1920,
-        alt: "Harfen W Laken — 4 Living 3D Worlds Inside 1 Magazine (4K Showcase)",
+        alt: "Harfen W Laken — Blender to Remotion 4-Living-Worlds 3D Pipeline (4K AR)",
       },
     ],
     type: "website",
