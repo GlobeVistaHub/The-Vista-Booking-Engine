@@ -3208,7 +3208,7 @@ export function StudioClient() {
                       playsInline
                       preload="metadata"
                       poster="/images/studio/einstein_lab_4worlds_poster.jpg"
-                      className="absolute inset-0 w-full h-full object-cover"
+                      className="absolute inset-0 w-full h-full object-contain bg-black"
                     >
                       <source src="/einstein_lab_4worlds_breakdown.mp4" type="video/mp4" />
                       Your browser does not support HTML5 video.
@@ -3413,7 +3413,7 @@ export function StudioClient() {
                       playsInline 
                       preload="metadata"
                       poster="/images/studio/waveb_plugins_en_poster.jpg"
-                      className="absolute inset-0 w-full h-full object-cover"
+                      className="absolute inset-0 w-full h-full object-contain bg-black"
                     >
                       <source src="/waveb_plugins_en_4k.mp4" type="video/mp4" />
                       Your browser does not support HTML5 video.
@@ -3510,7 +3510,7 @@ export function StudioClient() {
                       playsInline 
                       preload="metadata"
                       poster="/images/studio/ep5_teaser_en_poster.jpg"
-                      className="absolute inset-0 w-full h-full object-cover"
+                      className="absolute inset-0 w-full h-full object-contain bg-black"
                     >
                       <source src="/ep5_teaser_en_master.mp4" type="video/mp4" />
                       Your browser does not support HTML5 video.
@@ -3599,7 +3599,7 @@ export function StudioClient() {
                       playsInline 
                       preload="metadata"
                       poster="/images/studio/walk10_styles_en_poster.jpg"
-                      className="absolute inset-0 w-full h-full object-cover"
+                      className="absolute inset-0 w-full h-full object-contain bg-black"
                     >
                       <source src="/walk10_styles_en_master.mp4" type="video/mp4" />
                       Your browser does not support HTML5 video.
@@ -3695,7 +3695,7 @@ export function StudioClient() {
                       controls 
                       playsInline 
                       preload="metadata" 
-                      className="absolute inset-0 w-full h-full object-cover"
+                      className="absolute inset-0 w-full h-full object-contain bg-black"
                     >
                       <source src="/clay_flagship_33s_masterpiece.mp4" type="video/mp4" />
                       <source src="/videos/clay_flagship_33s_masterpiece.mp4" type="video/mp4" />

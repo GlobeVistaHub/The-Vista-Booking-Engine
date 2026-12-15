@@ -709,7 +709,7 @@ export default function HarfenLabClient() {
                   autoPlay
                   playsInline
                   preload="metadata"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain bg-black"
                 />
               ) : (
                 <iframe
