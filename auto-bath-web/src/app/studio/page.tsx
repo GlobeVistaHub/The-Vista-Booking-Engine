@@ -193,6 +193,8 @@ const jsonLd = {
       "uploadDate": "2026-12-15T00:00:00+00:00",
       "duration": "PT58S",
       "contentUrl": "https://www.goodbrains.pro/einstein_lab_4worlds_breakdown.mp4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/I_LicT7JuMY",
+      "sameAs": "https://youtube.com/shorts/I_LicT7JuMY",
       "publisher": {
         "@id": "https://www.goodbrains.pro/#organization"
       }

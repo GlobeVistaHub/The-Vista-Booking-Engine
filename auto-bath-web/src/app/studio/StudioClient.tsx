@@ -3108,6 +3108,14 @@ export function StudioClient() {
                     Commission Similar Pipeline <ExternalLink size={13} />
                   </a>
                   <a
+                    href="https://youtube.com/shorts/I_LicT7JuMY"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00E5CC] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00E5CC]/90 transition-all shadow-[0_0_20px_rgba(0,229,204,0.35)]"
+                  >
+                    Watch on YouTube Shorts <ExternalLink size={13} />
+                  </a>
+                  <a
                     href="/einstein_lab_4worlds_breakdown.mp4"
                     download="Einstein_Lab_Breakdown_4Worlds_1080p.mp4"
                     className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
