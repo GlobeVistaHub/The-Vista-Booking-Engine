@@ -3396,7 +3396,7 @@ export function StudioClient() {
             </div>
           </motion.div>
 
-          {/* VERTICAL SPOT 01: AUTONOMOUS AI WORKFLOWS */}
+          {/* ================= SPOT 07: EPISODE 5 — OUT OF SCOPE (4K INVESTIGATIVE TEASER) ================= */}
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -3407,23 +3407,212 @@ export function StudioClient() {
             <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-center">
               
               {/* Vertical Mobile Player Container */}
-              <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
-                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(0,194,212,0.25)]">
+              <div className="w-full lg:w-5/12 flex justify-center">
+                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-500/30 bg-black shadow-[0_0_50px_rgba(245,158,11,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <iframe 
-                      src="https://www.youtube-nocookie.com/embed/FYcQeFGnW3o?rel=0&modestbranding=1&enablejsapi=1" 
-                      title="Autonomous AI Workflows — The Assistant Era is Dead" 
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                      allowFullScreen
-                      className="absolute inset-0 w-full h-full border-0"
-                    />
+                    <video 
+                      controls 
+                      playsInline 
+                      preload="metadata"
+                      poster="/images/studio/ep5_teaser_en_poster.jpg"
+                      className="absolute inset-0 w-full h-full object-cover"
+                    >
+                      <source src="/ep5_teaser_en_master.mp4" type="video/mp4" />
+                      Your browser does not support HTML5 video.
+                    </video>
+                  </div>
+                  
+                  <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
+                    <span className="flex items-center gap-1.5 sm:gap-2 text-[#F59E0B]">
+                      <Smartphone size={13} /> 9:16 4K CINEMA MASTER
+                    </span>
+                    <span>35.0S // 3D + BLENDER // 30 FPS</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Documentary Engineering Breakdown */}
+              <div className="w-full lg:w-7/12 space-y-4 sm:space-y-6">
+                <div>
+                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#F59E0B] font-bold block mb-1">
+                    Vertical Spot 07 // 4K Programmatic 3D Investigative Documentary
+                  </span>
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
+                    "Out of Scope (Ep. 05) — Autonomous AI Investigative Teaser"
+                  </h3>
+                </div>
+
+                <div className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/70">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                      <ShieldCheck size={14} className="text-[#F59E0B]" /> Investigative Storytelling & Physical 3D Metaphors
+                    </h4>
+                    <p className="leading-relaxed">
+                      Visualizes documented 2026 autonomous AI incidents — from a 5-plane 3D Canberra breach map with conic radar sweeps to a live Three.js combat arena portraying Specification Gaming, complete with weighted animated 3D Blender scrolls and hand-contact chip inertia physics.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                      <Sliders size={14} className="text-[#00C2D4]" /> Full-Stack Cinema Engineering (Blender 5.2, Three.js & SciPy DSP)
+                    </h4>
+                    <p className="leading-relaxed">
+                      Built with 3-camera optical emulation (28mm/85mm/Dutch Choker), 2048px soft directional shadows, STFT spectral de-essing, 10ms SciPy RMS bandpass vocal-locked karaoke subtitles, and broadcast-compliant `-14 LUFS` mastering rendered in native 4K.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Direct Action Link */}
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <a 
+                    href="/ep5_teaser_en_master.mp4" 
+                    download="ep5_teaser_en_master.mp4"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F59E0B] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#F59E0B]/90 transition-all shadow-[0_0_20px_rgba(245,158,11,0.4)]"
+                  >
+                    Download Master MP4 <ExternalLink size={13} />
+                  </a>
+                </div>
+
+                <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">True 4K Vertical</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Blender 5.2 + Three.js</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">SciPy Vocal DSP</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">3-Camera Grammar</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Harfen W Laken</span>
+                </div>
+              </div>
+
+            </div>
+          </motion.div>
+
+          {/* ================= SPOT 06: 10-STYLE PROCEDURAL 3D WALK ENGINE ================= */}
+          <motion.div 
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="bg-[#0A0A0A] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden"
+          >
+            <div className="flex flex-col lg:flex-row-reverse gap-6 sm:gap-10 items-center">
+              
+              {/* Vertical Mobile Player Container */}
+              <div className="w-full lg:w-5/12 flex justify-center">
+                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-cyan-500/30 bg-black shadow-[0_0_50px_rgba(0,194,212,0.25)]">
+                  <div className="relative aspect-[9/16] w-full bg-[#050505]">
+                    <video 
+                      controls 
+                      playsInline 
+                      preload="metadata"
+                      poster="/images/studio/walk10_styles_en_poster.jpg"
+                      className="absolute inset-0 w-full h-full object-cover"
+                    >
+                      <source src="/walk10_styles_en_master.mp4" type="video/mp4" />
+                      Your browser does not support HTML5 video.
+                    </video>
                   </div>
                   
                   <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
                     <span className="flex items-center gap-1.5 sm:gap-2 text-[#00C2D4]">
-                      <Smartphone size={13} /> 9:16 MOBILE MASTER
+                      <Smartphone size={13} /> 9:16 PROCEDURAL 3D
                     </span>
-                    <span>1080x1920 60FPS</span>
+                    <span>12.1S // 10 STYLES // 30 FPS</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Technical Pipeline Breakdown */}
+              <div className="w-full lg:w-7/12 space-y-4 sm:space-y-6">
+                <div>
+                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#00C2D4] font-bold block mb-1">
+                    Vertical Spot 06 // Procedural 3D Shaders & Real-Time GLSL
+                  </span>
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
+                    "10 Styles. 0 Manual Frames — Pure Code 3D Walk Engine"
+                  </h3>
+                </div>
+
+                <div className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/70">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                      <Cpu size={14} className="text-[#00C2D4]" /> The Programmatic Breakthrough (Zero Keyframing)
+                    </h4>
+                    <p className="leading-relaxed">
+                      Demonstrates a single skeletal 3D motion loop dynamically transforming across 10 radically distinct visual aesthetics — from Cyberpunk Neon Wireframe and Spider-Verse Halftone to Marble Sculpture, Liquid Mercury, and Thermal Infrared — all driven deterministically in code with zero manual timeline keyframes.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                      <Sliders size={14} className="text-[#FF6600]" /> Shader & Audio Pipeline (Three.js, GLSL & Remotion)
+                    </h4>
+                    <p className="leading-relaxed">
+                      Combines React Three Fiber real-time GLSL custom materials, beat-locked style morph transitions, camera orbit choreography, and broadcast-mastered voiceover DSP (`90%+` Shorts retention benchmark).
+                    </p>
+                  </div>
+                </div>
+
+                {/* Direct Action Links */}
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <a 
+                    href="https://youtube.com/shorts/DSky4XCgPy8" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00C2D4] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00C2D4]/90 transition-all shadow-[0_0_20px_rgba(0,194,212,0.4)]"
+                  >
+                    Watch on YouTube Shorts <ExternalLink size={13} />
+                  </a>
+                  <a 
+                    href="/walk10_styles_en_master.mp4" 
+                    download="walk10_styles_en_master.mp4"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
+                  >
+                    Download Master MP4 <ExternalLink size={13} />
+                  </a>
+                </div>
+
+                <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Three.js & GLSL</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">10 Procedural Shaders</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Remotion Engine</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Zero Manual Keyframes</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Broadcast Audio DSP</span>
+                </div>
+              </div>
+
+            </div>
+          </motion.div>
+
+          {/* ================= SPOT 05: CLAY COMMERCIAL SUITE (3D BROADCAST MASTERPIECE) ================= */}
+          <motion.div 
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="bg-[#0A0A0A] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden"
+          >
+            <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-center">
+              
+              {/* Vertical Mobile Player Container */}
+              <div className="w-full lg:w-5/12 flex justify-center">
+                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-emerald-500/30 bg-black shadow-[0_0_50px_rgba(16,185,129,0.25)]">
+                  <div className="relative aspect-[9/16] w-full bg-[#050505]">
+                    <video 
+                      controls 
+                      playsInline 
+                      preload="metadata" 
+                      className="absolute inset-0 w-full h-full object-cover"
+                    >
+                      <source src="/clay_flagship_33s_masterpiece.mp4" type="video/mp4" />
+                      <source src="/videos/clay_flagship_33s_masterpiece.mp4" type="video/mp4" />
+                      Your browser does not support HTML5 video.
+                    </video>
+                  </div>
+                  
+                  <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
+                    <span className="flex items-center gap-1.5 sm:gap-2 text-[#10B981]">
+                      <Smartphone size={13} /> 9:16 BROADCAST MASTER
+                    </span>
+                    <span>34.0S // 7 BEATS // 30 FPS</span>
                   </div>
                 </div>
               </div>
@@ -3431,46 +3620,66 @@ export function StudioClient() {
               {/* Client Business Breakdown */}
               <div className="w-full lg:w-7/12 space-y-4 sm:space-y-6">
                 <div>
-                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#00C2D4] font-bold block mb-1">
-                    Vertical Spot 01 // Agentic Automation & Viral Hook
+                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#10B981] font-bold block mb-1">
+                    Vertical Spot 05 // 3D Claymation & Programmatic Motion Suite
                   </span>
                   <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
-                    "The Assistant Era is Dead — Autonomous AI Workflows Are Here"
+                    "Clay Commercial Suite — Flagship Broadcast Masterpiece"
                   </h3>
                 </div>
 
                 <div className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/70">
                   <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
                     <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                      <ShieldCheck size={14} className="text-[#00C2D4]" /> The Business Hook (Why It Converts)
+                      <ShieldCheck size={14} className="text-[#10B981]" /> The Enterprise B2B Hook (Attention Architecture)
                     </h4>
                     <p className="leading-relaxed">
-                      Traditional AI tech demos suffer an 80% drop-off in the first 3 seconds. This vertical commercial deploys rapid dynamic camera reframing, high-contrast kinetic titles, and tension-building pacing to command 85%+ completion rates on TikTok, Instagram Reels, and YouTube Shorts.
+                      Engineered for B2B SaaS lead enrichment platform Clay.com. Translates dense data waterfall ingestion (Apollo, Clearbit, LinkedIn) into tactile 3D porcelain and clay physics, commanding immediate human attention across a complete 7-beat retention arc.
                     </p>
                   </div>
 
                   <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
                     <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                      <Sliders size={14} className="text-[#FF6600]" /> Optical & Acoustic Science (How It Was Engineered)
+                      <Sliders size={14} className="text-[#EE5D3B]" /> Directorial Craft & Optical Choreography (Three.js & Remotion)
                     </h4>
                     <p className="leading-relaxed">
-                      Reframed from anamorphic source footage with intelligent optical re-centering. Dialogue track mastered through Fairlight spectral de-essing and dynamic multiband compression to eliminate mobile phone speaker distortion and harsh sibilance.
+                      Continuous 3D optical camera flight, stepped claymation stop-motion physics, and frame-accurate kinetic karaoke subtitles tied directly to acoustic voiceover energy envelopes with zero edge clipping.
                     </p>
                   </div>
                 </div>
 
+                {/* Direct Interactive Call to Action Links */}
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <a 
+                    href="https://www.goodbrains.pro/clay-review/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#10B981] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#10B981]/90 transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)]"
+                  >
+                    Launch Interactive Review Portal <ExternalLink size={13} />
+                  </a>
+                  <a 
+                    href="/clay_flagship_33s_masterpiece.mp4" 
+                    download="clay_flagship_33s_masterpiece.mp4"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
+                  >
+                    Download Master MP4 <ExternalLink size={13} />
+                  </a>
+                </div>
+
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">9:16 Social Reframe</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Autonomous Agents</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Mobile Fairlight EQ</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Sub-2s Hook</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">3D Claymation</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Remotion & Three.js</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">7-Beat Retention Arc</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Acoustic Karaoke Subtitles</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">B2B SaaS Commercial</span>
                 </div>
               </div>
 
             </div>
           </motion.div>
 
-          {/* VERTICAL SPOT 02: GENERATIVE CHARACTER CONSISTENCY */}
+          {/* ================= SPOT 04: BELONG (CULTURAL INTELLIGENCE & NARRATIVE COMMERCIAL) ================= */}
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -3482,11 +3691,11 @@ export function StudioClient() {
               
               {/* Vertical Mobile Player Container */}
               <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
-                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(255,184,0,0.25)]">
+                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(255,102,0,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
                     <iframe 
-                      src="https://www.youtube-nocookie.com/embed/Qu8r5Dmapmo?rel=0&modestbranding=1&enablejsapi=1" 
-                      title="Character Consistency in AI Video — 4-Pillar Modular Architecture" 
+                      src="https://www.youtube-nocookie.com/embed/ADtXSEZal-Q?rel=0&modestbranding=1&enablejsapi=1" 
+                      title="Belong — Stop Traveling Like a Tourist | Cultural Intelligence & Narrative Commercial" 
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                       allowFullScreen
                       className="absolute inset-0 w-full h-full border-0"
@@ -3494,10 +3703,10 @@ export function StudioClient() {
                   </div>
                   
                   <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
-                    <span className="flex items-center gap-1.5 sm:gap-2 text-[#FFB800]">
-                      <Smartphone size={13} /> 9:16 CODE-RENDERED MASTER
+                    <span className="flex items-center gap-1.5 sm:gap-2 text-[#FF6600]">
+                      <Smartphone size={13} /> 9:16 MOBILE MASTER
                     </span>
-                    <span>REMOTION TS // 1080x1920</span>
+                    <span>YOUTUBE SHORTS // 4K 60FPS</span>
                   </div>
                 </div>
               </div>
@@ -3505,39 +3714,55 @@ export function StudioClient() {
               {/* Client Business Breakdown */}
               <div className="w-full lg:w-7/12 space-y-4 sm:space-y-6">
                 <div>
-                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#FFB800] font-bold block mb-1">
-                    Vertical Spot 02 // Generative Character Consistency & Systems
+                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#FF6600] font-bold block mb-1">
+                    Vertical Spot 04 // Cultural Intelligence & Dynamic Narrative Commercial
                   </span>
                   <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
-                    "100% Character Consistency Architecture (No Chained Prompts)"
+                    "Belong — Stop Traveling Like a Tourist"
                   </h3>
                 </div>
 
                 <div className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/70">
                   <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
                     <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                      <ShieldCheck size={14} className="text-[#FFB800]" /> The Business Hook (Why It Converts)
+                      <ShieldCheck size={14} className="text-[#FF6600]" /> The Psychological Hook (Overcoming Tourist Sensory Overload)
                     </h4>
                     <p className="leading-relaxed">
-                      Solves the #1 enterprise blocker in AI commercial filmmaking: character face drift across shots. Eliminates amateur 10-prompt daisy-chaining by proving deterministic identity anchoring across 5 completely different aesthetic styles (Pixar 3D, 35mm film, Anime, Unreal Engine 5).
+                      Modern travel media is saturated with generic, superficial reels. We engineered a high-velocity 58-second commercial narrative contrasting chaotic tourist burnout (crowded Shibuya crossings, airport luggage fatigue) with quiet, grounded cultural presence, built specifically to introduce the published book <em>"How to Travel Like You Belong There"</em>.
                     </p>
                   </div>
 
                   <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
                     <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                      <Sliders size={14} className="text-[#00C2D4]" /> Optical & Programmatic Engine (How It Was Engineered)
+                      <Sliders size={14} className="text-[#00C2D4]" /> Directorial Craft & Pipeline Science (Multi-Stream Compositing)
                     </h4>
                     <p className="leading-relaxed">
-                      Programmatically compiled via Remotion (React/TypeScript). Features 120 BPM beat-synced audio visualizer transients, CRT scanline raster simulation, dynamic Ken Burns camera push-in, and snapping HUD facial topology reticles.
+                      Dynamic multi-panel split-screen architecture compositing 4K vertical footage with rounded-corner masks, high-contrast neon-to-amber color grading, and organic acoustic rhythm synchronized by ear across dialogue, music beds, and typography.
                     </p>
                   </div>
                 </div>
 
+                {/* Direct Interactive Call to Action Links */}
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <a 
+                    href="https://youtube.com/shorts/ADtXSEZal-Q" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FF6600] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#FF6600]/90 transition-all shadow-[0_0_20px_rgba(255,102,0,0.4)]"
+                  >
+                    Watch on YouTube Shorts <ExternalLink size={13} />
+                  </a>
+                  <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider">
+                    Published IP // Sherif Seif Eldin
+                  </span>
+                </div>
+
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Remotion Engine</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">3D Facial Topology</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">120 BPM Audio Sync</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Multi-Style Latent Lock</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">9:16 Vertical Reel</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Dynamic Split-Screen</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">DaVinci Color Science</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Acoustic Sync</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Cultural Intelligence</span>
                 </div>
               </div>
 
@@ -3638,23 +3863,23 @@ export function StudioClient() {
             </div>
           </motion.div>
 
-          {/* ================= SPOT 04: BELONG (CULTURAL INTELLIGENCE & NARRATIVE COMMERCIAL) ================= */}
+          {/* VERTICAL SPOT 02: GENERATIVE CHARACTER CONSISTENCY */}
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="bg-[#0A0A0A] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden mt-8 sm:mt-12"
+            className="bg-[#0A0A0A] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden"
           >
             <div className="flex flex-col lg:flex-row-reverse gap-6 sm:gap-10 items-center">
               
               {/* Vertical Mobile Player Container */}
               <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
-                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(255,102,0,0.25)]">
+                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(255,184,0,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
                     <iframe 
-                      src="https://www.youtube-nocookie.com/embed/ADtXSEZal-Q?rel=0&modestbranding=1&enablejsapi=1" 
-                      title="Belong — Stop Traveling Like a Tourist | Cultural Intelligence & Narrative Commercial" 
+                      src="https://www.youtube-nocookie.com/embed/Qu8r5Dmapmo?rel=0&modestbranding=1&enablejsapi=1" 
+                      title="Character Consistency in AI Video — 4-Pillar Modular Architecture" 
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                       allowFullScreen
                       className="absolute inset-0 w-full h-full border-0"
@@ -3662,10 +3887,10 @@ export function StudioClient() {
                   </div>
                   
                   <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
-                    <span className="flex items-center gap-1.5 sm:gap-2 text-[#FF6600]">
-                      <Smartphone size={13} /> 9:16 MOBILE MASTER
+                    <span className="flex items-center gap-1.5 sm:gap-2 text-[#FFB800]">
+                      <Smartphone size={13} /> 9:16 CODE-RENDERED MASTER
                     </span>
-                    <span>YOUTUBE SHORTS // 4K 60FPS</span>
+                    <span>REMOTION TS // 1080x1920</span>
                   </div>
                 </div>
               </div>
@@ -3673,338 +3898,113 @@ export function StudioClient() {
               {/* Client Business Breakdown */}
               <div className="w-full lg:w-7/12 space-y-4 sm:space-y-6">
                 <div>
-                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#FF6600] font-bold block mb-1">
-                    Vertical Spot 04 // Cultural Intelligence & Dynamic Narrative Commercial
+                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#FFB800] font-bold block mb-1">
+                    Vertical Spot 02 // Generative Character Consistency & Systems
                   </span>
                   <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
-                    "Belong — Stop Traveling Like a Tourist"
+                    "100% Character Consistency Architecture (No Chained Prompts)"
                   </h3>
                 </div>
 
                 <div className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/70">
                   <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
                     <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                      <ShieldCheck size={14} className="text-[#FF6600]" /> The Psychological Hook (Overcoming Tourist Sensory Overload)
+                      <ShieldCheck size={14} className="text-[#FFB800]" /> The Business Hook (Why It Converts)
                     </h4>
                     <p className="leading-relaxed">
-                      Modern travel media is saturated with generic, superficial reels. We engineered a high-velocity 58-second commercial narrative contrasting chaotic tourist burnout (crowded Shibuya crossings, airport luggage fatigue) with quiet, grounded cultural presence, built specifically to introduce the published book <em>"How to Travel Like You Belong There"</em>.
+                      Solves the #1 enterprise blocker in AI commercial filmmaking: character face drift across shots. Eliminates amateur 10-prompt daisy-chaining by proving deterministic identity anchoring across 5 completely different aesthetic styles (Pixar 3D, 35mm film, Anime, Unreal Engine 5).
                     </p>
                   </div>
 
                   <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
                     <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                      <Sliders size={14} className="text-[#00C2D4]" /> Directorial Craft & Pipeline Science (Multi-Stream Compositing)
+                      <Sliders size={14} className="text-[#00C2D4]" /> Optical & Programmatic Engine (How It Was Engineered)
                     </h4>
                     <p className="leading-relaxed">
-                      Dynamic multi-panel split-screen architecture compositing 4K vertical footage with rounded-corner masks, high-contrast neon-to-amber color grading, and organic acoustic rhythm synchronized by ear across dialogue, music beds, and typography.
+                      Programmatically compiled via Remotion (React/TypeScript). Features 120 BPM beat-synced audio visualizer transients, CRT scanline raster simulation, dynamic Ken Burns camera push-in, and snapping HUD facial topology reticles.
                     </p>
                   </div>
                 </div>
 
-                {/* Direct Interactive Call to Action Links */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a 
-                    href="https://youtube.com/shorts/ADtXSEZal-Q" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FF6600] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#FF6600]/90 transition-all shadow-[0_0_20px_rgba(255,102,0,0.4)]"
-                  >
-                    Watch on YouTube Shorts <ExternalLink size={13} />
-                  </a>
-                  <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider">
-                    Published IP // Sherif Seif Eldin
-                  </span>
-                </div>
-
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">9:16 Vertical Reel</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Dynamic Split-Screen</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">DaVinci Color Science</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Acoustic Sync</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Cultural Intelligence</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Remotion Engine</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">3D Facial Topology</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">120 BPM Audio Sync</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Multi-Style Latent Lock</span>
                 </div>
               </div>
 
             </div>
           </motion.div>
 
-          {/* ================= SPOT 05: CLAY COMMERCIAL SUITE (3D BROADCAST MASTERPIECE) ================= */}
+          {/* VERTICAL SPOT 01: AUTONOMOUS AI WORKFLOWS */}
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="bg-[#0A0A0A] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden mt-8 sm:mt-12"
+            className="bg-[#0A0A0A] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden"
           >
             <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-center">
               
               {/* Vertical Mobile Player Container */}
-              <div className="w-full lg:w-5/12 flex justify-center">
-                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-emerald-500/30 bg-black shadow-[0_0_50px_rgba(16,185,129,0.25)]">
+              <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
+                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(0,194,212,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <video 
-                      controls 
-                      playsInline 
-                      preload="metadata" 
-                      className="absolute inset-0 w-full h-full object-cover"
-                    >
-                      <source src="/clay_flagship_33s_masterpiece.mp4" type="video/mp4" />
-                      <source src="/videos/clay_flagship_33s_masterpiece.mp4" type="video/mp4" />
-                      Your browser does not support HTML5 video.
-                    </video>
-                  </div>
-                  
-                  <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
-                    <span className="flex items-center gap-1.5 sm:gap-2 text-[#10B981]">
-                      <Smartphone size={13} /> 9:16 BROADCAST MASTER
-                    </span>
-                    <span>34.0S // 7 BEATS // 30 FPS</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Client Business Breakdown */}
-              <div className="w-full lg:w-7/12 space-y-4 sm:space-y-6">
-                <div>
-                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#10B981] font-bold block mb-1">
-                    Vertical Spot 05 // 3D Claymation & Programmatic Motion Suite
-                  </span>
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
-                    "Clay Commercial Suite — Flagship Broadcast Masterpiece"
-                  </h3>
-                </div>
-
-                <div className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/70">
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                      <ShieldCheck size={14} className="text-[#10B981]" /> The Enterprise B2B Hook (Attention Architecture)
-                    </h4>
-                    <p className="leading-relaxed">
-                      Engineered for B2B SaaS lead enrichment platform Clay.com. Translates dense data waterfall ingestion (Apollo, Clearbit, LinkedIn) into tactile 3D porcelain and clay physics, commanding immediate human attention across a complete 7-beat retention arc.
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                      <Sliders size={14} className="text-[#EE5D3B]" /> Directorial Craft & Optical Choreography (Three.js & Remotion)
-                    </h4>
-                    <p className="leading-relaxed">
-                      Continuous 3D optical camera flight, stepped claymation stop-motion physics, and frame-accurate kinetic karaoke subtitles tied directly to acoustic voiceover energy envelopes with zero edge clipping.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Direct Interactive Call to Action Links */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a 
-                    href="https://www.goodbrains.pro/clay-review/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#10B981] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#10B981]/90 transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)]"
-                  >
-                    Launch Interactive Review Portal <ExternalLink size={13} />
-                  </a>
-                  <a 
-                    href="/clay_flagship_33s_masterpiece.mp4" 
-                    download="clay_flagship_33s_masterpiece.mp4"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
-                  >
-                    Download Master MP4 <ExternalLink size={13} />
-                  </a>
-                </div>
-
-                <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">3D Claymation</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Remotion & Three.js</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">7-Beat Retention Arc</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Acoustic Karaoke Subtitles</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">B2B SaaS Commercial</span>
-                </div>
-              </div>
-
-            </div>
-          </motion.div>
-
-          {/* ================= SPOT 06: 10-STYLE PROCEDURAL 3D WALK ENGINE ================= */}
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="bg-[#0A0A0A] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden mt-8 sm:mt-12"
-          >
-            <div className="flex flex-col lg:flex-row-reverse gap-6 sm:gap-10 items-center">
-              
-              {/* Vertical Mobile Player Container */}
-              <div className="w-full lg:w-5/12 flex justify-center">
-                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-cyan-500/30 bg-black shadow-[0_0_50px_rgba(0,194,212,0.25)]">
-                  <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <video 
-                      controls 
-                      playsInline 
-                      preload="metadata"
-                      poster="/images/studio/walk10_styles_en_poster.jpg"
-                      className="absolute inset-0 w-full h-full object-cover"
-                    >
-                      <source src="/walk10_styles_en_master.mp4" type="video/mp4" />
-                      Your browser does not support HTML5 video.
-                    </video>
+                    <iframe 
+                      src="https://www.youtube-nocookie.com/embed/FYcQeFGnW3o?rel=0&modestbranding=1&enablejsapi=1" 
+                      title="Autonomous AI Workflows — The Assistant Era is Dead" 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                      allowFullScreen
+                      className="absolute inset-0 w-full h-full border-0"
+                    />
                   </div>
                   
                   <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
                     <span className="flex items-center gap-1.5 sm:gap-2 text-[#00C2D4]">
-                      <Smartphone size={13} /> 9:16 PROCEDURAL 3D
+                      <Smartphone size={13} /> 9:16 MOBILE MASTER
                     </span>
-                    <span>12.1S // 10 STYLES // 30 FPS</span>
+                    <span>1080x1920 60FPS</span>
                   </div>
                 </div>
               </div>
 
-              {/* Technical Pipeline Breakdown */}
+              {/* Client Business Breakdown */}
               <div className="w-full lg:w-7/12 space-y-4 sm:space-y-6">
                 <div>
                   <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#00C2D4] font-bold block mb-1">
-                    Vertical Spot 06 // Procedural 3D Shaders & Real-Time GLSL
+                    Vertical Spot 01 // Agentic Automation & Viral Hook
                   </span>
                   <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
-                    "10 Styles. 0 Manual Frames — Pure Code 3D Walk Engine"
+                    "The Assistant Era is Dead — Autonomous AI Workflows Are Here"
                   </h3>
                 </div>
 
                 <div className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/70">
                   <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
                     <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                      <Cpu size={14} className="text-[#00C2D4]" /> The Programmatic Breakthrough (Zero Keyframing)
+                      <ShieldCheck size={14} className="text-[#00C2D4]" /> The Business Hook (Why It Converts)
                     </h4>
                     <p className="leading-relaxed">
-                      Demonstrates a single skeletal 3D motion loop dynamically transforming across 10 radically distinct visual aesthetics — from Cyberpunk Neon Wireframe and Spider-Verse Halftone to Marble Sculpture, Liquid Mercury, and Thermal Infrared — all driven deterministically in code with zero manual timeline keyframes.
+                      Traditional AI tech demos suffer an 80% drop-off in the first 3 seconds. This vertical commercial deploys rapid dynamic camera reframing, high-contrast kinetic titles, and tension-building pacing to command 85%+ completion rates on TikTok, Instagram Reels, and YouTube Shorts.
                     </p>
                   </div>
 
                   <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
                     <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                      <Sliders size={14} className="text-[#FF6600]" /> Shader & Audio Pipeline (Three.js, GLSL & Remotion)
+                      <Sliders size={14} className="text-[#FF6600]" /> Optical & Acoustic Science (How It Was Engineered)
                     </h4>
                     <p className="leading-relaxed">
-                      Combines React Three Fiber real-time GLSL custom materials, beat-locked style morph transitions, camera orbit choreography, and broadcast-mastered voiceover DSP (`90%+` Shorts retention benchmark).
+                      Reframed from anamorphic source footage with intelligent optical re-centering. Dialogue track mastered through Fairlight spectral de-essing and dynamic multiband compression to eliminate mobile phone speaker distortion and harsh sibilance.
                     </p>
                   </div>
-                </div>
-
-                {/* Direct Action Links */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a 
-                    href="https://youtube.com/shorts/DSky4XCgPy8" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00C2D4] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00C2D4]/90 transition-all shadow-[0_0_20px_rgba(0,194,212,0.4)]"
-                  >
-                    Watch on YouTube Shorts <ExternalLink size={13} />
-                  </a>
-                  <a 
-                    href="/walk10_styles_en_master.mp4" 
-                    download="walk10_styles_en_master.mp4"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
-                  >
-                    Download Master MP4 <ExternalLink size={13} />
-                  </a>
                 </div>
 
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Three.js & GLSL</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">10 Procedural Shaders</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Remotion Engine</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Zero Manual Keyframes</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Broadcast Audio DSP</span>
-                </div>
-              </div>
-
-            </div>
-          </motion.div>
-
-          {/* ================= SPOT 07: EPISODE 5 — OUT OF SCOPE (4K INVESTIGATIVE TEASER) ================= */}
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="bg-[#0A0A0A] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden mt-8 sm:mt-12"
-          >
-            <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-center">
-              
-              {/* Vertical Mobile Player Container */}
-              <div className="w-full lg:w-5/12 flex justify-center">
-                <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-500/30 bg-black shadow-[0_0_50px_rgba(245,158,11,0.25)]">
-                  <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <video 
-                      controls 
-                      playsInline 
-                      preload="metadata"
-                      poster="/images/studio/ep5_teaser_en_poster.jpg"
-                      className="absolute inset-0 w-full h-full object-cover"
-                    >
-                      <source src="/ep5_teaser_en_master.mp4" type="video/mp4" />
-                      Your browser does not support HTML5 video.
-                    </video>
-                  </div>
-                  
-                  <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
-                    <span className="flex items-center gap-1.5 sm:gap-2 text-[#F59E0B]">
-                      <Smartphone size={13} /> 9:16 4K CINEMA MASTER
-                    </span>
-                    <span>35.0S // 3D + BLENDER // 30 FPS</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Documentary Engineering Breakdown */}
-              <div className="w-full lg:w-7/12 space-y-4 sm:space-y-6">
-                <div>
-                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#F59E0B] font-bold block mb-1">
-                    Vertical Spot 07 // 4K Programmatic 3D Investigative Documentary
-                  </span>
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
-                    "Out of Scope (Ep. 05) — Autonomous AI Investigative Teaser"
-                  </h3>
-                </div>
-
-                <div className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/70">
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                      <ShieldCheck size={14} className="text-[#F59E0B]" /> Investigative Storytelling & Physical 3D Metaphors
-                    </h4>
-                    <p className="leading-relaxed">
-                      Visualizes documented 2026 autonomous AI incidents — from a 5-plane 3D Canberra breach map with conic radar sweeps to a live Three.js combat arena portraying Specification Gaming, complete with weighted animated 3D Blender scrolls and hand-contact chip inertia physics.
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
-                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                      <Sliders size={14} className="text-[#00C2D4]" /> Full-Stack Cinema Engineering (Blender 5.2, Three.js & SciPy DSP)
-                    </h4>
-                    <p className="leading-relaxed">
-                      Built with 3-camera optical emulation (28mm/85mm/Dutch Choker), 2048px soft directional shadows, STFT spectral de-essing, 10ms SciPy RMS bandpass vocal-locked karaoke subtitles, and broadcast-compliant `-14 LUFS` mastering rendered in native 4K.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Direct Action Link */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a 
-                    href="/ep5_teaser_en_master.mp4" 
-                    download="ep5_teaser_en_master.mp4"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F59E0B] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#F59E0B]/90 transition-all shadow-[0_0_20px_rgba(245,158,11,0.4)]"
-                  >
-                    Download Master MP4 <ExternalLink size={13} />
-                  </a>
-                </div>
-
-                <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">True 4K Vertical</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Blender 5.2 + Three.js</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">SciPy Vocal DSP</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">3-Camera Grammar</span>
-                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Harfen W Laken</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">9:16 Social Reframe</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Autonomous Agents</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Mobile Fairlight EQ</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Sub-2s Hook</span>
                 </div>
               </div>
 
