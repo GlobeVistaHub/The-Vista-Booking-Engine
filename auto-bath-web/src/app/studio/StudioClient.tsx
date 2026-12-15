@@ -28,8 +28,18 @@ import {
   AlertTriangle,
   Radio,
   ArrowUp,
-  Smartphone
+  Smartphone,
+  Copy,
+  Download,
+  Terminal,
+  ChevronDown,
+  ChevronUp
 } from "lucide-react";
+import {
+  FOUR_WORLDS_SKILL_META,
+  FOUR_WORLDS_SKILL_STEPS,
+  FOUR_WORLDS_SKILL_MARKDOWN_RAW,
+} from "./fourWorldsSkillContent";
 
 interface NodeData {
   id: string;
@@ -2685,6 +2695,18 @@ export function StudioClient() {
   const [logoError, setLogoError] = useState(false);
   const [isSimulating, setIsSimulating] = useState(false);
   const [simProgress, setSimProgress] = useState(0);
+  const [show4WorldsSkill, setShow4WorldsSkill] = useState(false);
+  const [copied4WorldsSkill, setCopied4WorldsSkill] = useState(false);
+
+  const handleCopy4WorldsSkill = async () => {
+    try {
+      await navigator.clipboard.writeText(FOUR_WORLDS_SKILL_MARKDOWN_RAW);
+      setCopied4WorldsSkill(true);
+      setTimeout(() => setCopied4WorldsSkill(false), 2400);
+    } catch {
+      // Clipboard blocked in restricted context
+    }
+  };
 
   // Canvas auto-scroll reference
   const canvasScrollRef = useRef<HTMLDivElement>(null);
@@ -3277,6 +3299,15 @@ export function StudioClient() {
                   >
                     Watch on YouTube Shorts <ExternalLink size={13} />
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => setShow4WorldsSkill((prev) => !prev)}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#00E5CC]/15 border border-[#00E5CC]/40 text-[#00E5CC] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00E5CC]/25 transition-all"
+                  >
+                    <Terminal size={13} />
+                    {show4WorldsSkill ? "Hide Pipeline Skill" : "Load Pipeline Skill (SKILL.md)"}
+                    {show4WorldsSkill ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                  </button>
                   <a
                     href="/einstein_lab_4worlds_breakdown.mp4"
                     download="Einstein_Lab_Breakdown_4Worlds_1080p.mp4"
@@ -3285,6 +3316,70 @@ export function StudioClient() {
                     Download Master MP4 <ExternalLink size={13} />
                   </a>
                 </div>
+
+                {/* Expandable 4-Living-Worlds Agent Skill Package */}
+                <AnimatePresence initial={false}>
+                  {show4WorldsSkill && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.28 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-3 rounded-2xl bg-[#05080D] border border-[#00E5CC]/30 p-4 sm:p-5 space-y-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+                          <div>
+                            <div className="flex items-center gap-2 text-[11px] font-mono text-[#00E5CC] font-bold uppercase tracking-wider">
+                              <Terminal size={13} /> {FOUR_WORLDS_SKILL_META.targetPath}
+                            </div>
+                            <p className="text-[11px] font-mono text-white/50 mt-0.5">
+                              {FOUR_WORLDS_SKILL_META.compatibility}
+                            </p>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={handleCopy4WorldsSkill}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFB400] text-black font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-[#FFB400]/90 transition-all"
+                            >
+                              {copied4WorldsSkill ? <CheckCircle2 size={13} /> : <Copy size={13} />}
+                              {copied4WorldsSkill ? "Copied SKILL.md" : "Copy SKILL.md"}
+                            </button>
+                            <a
+                              href="/four-living-worlds-pipeline-SKILL.md"
+                              download={FOUR_WORLDS_SKILL_META.fileName}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-white/85 font-mono text-[11px] font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
+                            >
+                              <Download size={13} /> Download SKILL.md
+                            </a>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                          {FOUR_WORLDS_SKILL_STEPS.map((item) => (
+                            <div
+                              key={item.step}
+                              className="rounded-xl bg-white/[0.03] border border-white/10 p-3 space-y-1.5"
+                            >
+                              <div className="text-[10px] font-mono text-[#FFB400] font-bold uppercase tracking-widest">
+                                Step {item.step} // {item.title}
+                              </div>
+                              <p className="text-xs text-white/65 leading-relaxed">{item.body}</p>
+                              <code className="block text-[10px] font-mono text-[#00E5CC] bg-black/60 border border-white/10 rounded px-2 py-1 overflow-x-auto whitespace-nowrap">
+                                {item.snippet}
+                              </code>
+                            </div>
+                          ))}
+                        </div>
+
+                        <pre className="max-h-72 overflow-auto rounded-xl bg-black/80 border border-white/10 p-3.5 text-[11px] font-mono text-white/80 leading-relaxed whitespace-pre-wrap">
+                          {FOUR_WORLDS_SKILL_MARKDOWN_RAW}
+                        </pre>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Blender 5.2 BPY + EEVEE</span>
