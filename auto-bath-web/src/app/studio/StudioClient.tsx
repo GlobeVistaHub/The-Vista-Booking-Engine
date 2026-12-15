@@ -3961,7 +3961,7 @@ export function StudioClient() {
                       <Volume2 size={14} /> Stage 04 · WebGL Relit Clay Performer &amp; -14.7 LUFS Soundstage
                     </h4>
                     <p className="leading-relaxed">
-                      6 neutral-lit Einstein poses run custom Three.js GLSL silhouette Fresnel rim shaders with eye-band blink UV masking, <code className="text-white/90">15fps</code> Aardman de-chattered mouth visemes (<code className="text-white/90">ABA_bites = 0</code>), an <code className="text-white/90">IOR 1.77</code> optical darkroom cauldron shader, tactical camera-whip foley, and <code className="text-white/90">-14.7 LUFS / -1.3 dBTP</code> look-ahead ducking.
+                      5 expressive clay Einstein poses run custom Three.js GLSL silhouette Fresnel rim shaders with eye-band blink UV masking, <code className="text-white/90">30fps</code> syllable-synced 3-state mouth visemes, an <code className="text-white/90">IOR 1.77</code> optical darkroom cauldron shader, tactical camera-whip foley, and <code className="text-white/90">-14.7 LUFS / -1.3 dBTP</code> look-ahead ducking.
                     </p>
                   </div>
                 </div>
