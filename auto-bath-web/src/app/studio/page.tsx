@@ -181,6 +181,21 @@ const jsonLd = {
       "publisher": {
         "@id": "https://www.goodbrains.pro/#organization"
       }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.goodbrains.pro/studio/#video-einstein-lab-4worlds",
+      "name": "4 Living 3D Worlds in Pure Python — Blender 5.2 + Remotion 4.0 Architecture Breakdown",
+      "description": "57.6-second technical breakdown engineered with Blender 5.2 BPY geometry, Fritsch-Carlson PCHIP zero-overshoot camera splines, Cycles IOR 1.77 sapphire refraction, 10ms SciPy audio-driven gears, WebGL Normal-Map clay Einstein relighting, and -14.7 LUFS ducked mastering.",
+      "thumbnailUrl": [
+        "https://www.goodbrains.pro/images/studio/einstein_lab_4worlds_og.jpg"
+      ],
+      "uploadDate": "2026-12-15T00:00:00+00:00",
+      "duration": "PT58S",
+      "contentUrl": "https://www.goodbrains.pro/einstein_lab_4worlds_breakdown.mp4",
+      "publisher": {
+        "@id": "https://www.goodbrains.pro/#organization"
+      }
     }
   ]
 };

@@ -117,6 +117,7 @@ crop_*.png
 !auto-bath-web/public/images/harfen/reel_4worlds_cover.jpg
 !auto-bath-web/public/waveb_plugins_*.mp4
 !auto-bath-web/public/images/harfen/reel_waveb_ar_cover.jpg
+!auto-bath-web/public/einstein_lab_4worlds_breakdown.mp4
 
 # Explosion Studio heavy render frames, stills, and downloaded 3D assets
 explosion_studio/**/renders/

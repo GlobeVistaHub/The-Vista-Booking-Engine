@@ -3878,6 +3878,125 @@ export function StudioClient() {
             </div>
           </motion.div>
 
+          {/* ================= SPOT 09: 4 LIVING WORLDS — FULL TECHNICAL PIPELINE BREAKDOWN ================= */}
+          <motion.div
+            id="einstein-lab-4worlds"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="bg-[#0A0A0A] border border-[#00E5CC]/30 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden mt-8 sm:mt-12"
+          >
+            <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-start">
+
+              {/* Vertical 9:16 Video Player */}
+              <div className="w-full lg:w-5/12 flex justify-center lg:sticky lg:top-24">
+                <div className="relative w-full max-w-[320px] sm:max-w-[350px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#FFB400]/40 bg-black shadow-[0_0_55px_rgba(0,229,204,0.22)]">
+                  <div className="relative aspect-[9/16] w-full bg-[#050505]">
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster="/images/studio/einstein_lab_4worlds_poster.jpg"
+                      className="absolute inset-0 w-full h-full object-cover"
+                    >
+                      <source src="/einstein_lab_4worlds_breakdown.mp4" type="video/mp4" />
+                      Your browser does not support HTML5 video.
+                    </video>
+                  </div>
+
+                  <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
+                    <span className="flex items-center gap-1.5 sm:gap-2 text-[#FFB400]">
+                      <Smartphone size={13} /> 9:16 // BLENDER + REMOTION
+                    </span>
+                    <span>57.6S // -14.7 LUFS</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Complete 5-Layer Pipeline Architecture Breakdown */}
+              <div className="w-full lg:w-7/12 space-y-4 sm:space-y-5">
+                <div>
+                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#FFB400] font-bold block mb-1">
+                    Vertical Spot 09 // Complete Blender-to-Remotion Pipeline Breakdown
+                  </span>
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
+                    “20× AI Video Melts → 4 Living Worlds in $0 Python”
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-white/65 leading-relaxed">
+                    Full architectural breakdown of how our 4-product candlelit magazine &amp; watch commercial was built deterministically in code—with zero generative video distortion or API credits.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 text-xs sm:text-sm text-white/75">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#00E5CC]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#00E5CC] uppercase tracking-wider flex items-center gap-2">
+                      <Layers size={14} /> Stage 01 · Mathematical Page Curl &amp; PCHIP Spline
+                    </h4>
+                    <p className="leading-relaxed">
+                      Driven by procedural Bezier curl deformation (<code className="text-white/90">curl_page(u, bend=0.42)</code>) and Fritsch-Carlson monotone <code className="text-white/90">PCHIP</code> camera curves locking focal length interpolation (<code className="text-white/90">56mm → 66mm</code>, <code className="text-white/90">f/3.0</code> DoF) with <strong className="text-white">0.00px overshoot</strong>.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#38BDF8]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#38BDF8] uppercase tracking-wider flex items-center gap-2">
+                      <Cpu size={14} /> Stage 02 · Cycles IOR 1.77 Sapphire &amp; 10ms Audio Gears
+                    </h4>
+                    <p className="leading-relaxed">
+                      CAD X-Ray wireframe opens via single-pass laser curtain onto true Cycles PBR copper Qi inductive coils and <code className="text-white/90">IOR = 1.77</code> sapphire optics, while escapement gears spin proportionally to <code className="text-white/90">10ms</code> SciPy bandpass RMS transients before snapping closed into CAD blueprint for Stage 03.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#10B981]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#10B981] uppercase tracking-wider flex items-center gap-2">
+                      <Film size={14} /> Stage 03 · 460-Frame 3D Camera Rack &amp; Live 4-Portal Spread
+                    </h4>
+                    <p className="leading-relaxed">
+                      A real Blender 5.2 <code className="text-white/90">EEVEE</code> motion-control cinema rig rides a continuous emerald PCHIP rail past 4 live product portals—<strong className="text-white">Streetwear Hoodie, Amber Oud, Titanium Watch, and 9-Bar Espresso</strong>—landing seamlessly on the open candlelit magazine spread synced word-for-word to voice cues.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#FFB400]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#FFB400] uppercase tracking-wider flex items-center gap-2">
+                      <Volume2 size={14} /> Stage 04 · WebGL Relit Clay Performer &amp; -14.7 LUFS Soundstage
+                    </h4>
+                    <p className="leading-relaxed">
+                      6 neutral-lit Einstein poses run custom Three.js GLSL silhouette Fresnel rim shaders with eye-band blink UV masking, <code className="text-white/90">15fps</code> Aardman de-chattered mouth visemes (<code className="text-white/90">ABA_bites = 0</code>), an <code className="text-white/90">IOR 1.77</code> optical darkroom cauldron shader, tactical camera-whip foley, and <code className="text-white/90">-14.7 LUFS / -1.3 dBTP</code> look-ahead ducking.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Action Links */}
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <a
+                    href="https://www.upwork.com/freelancers/~01c65e863ec5fb99c7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FFB400] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#FFB400]/90 transition-all shadow-[0_0_20px_rgba(255,180,0,0.35)]"
+                  >
+                    Commission Similar Pipeline <ExternalLink size={13} />
+                  </a>
+                  <a
+                    href="/einstein_lab_4worlds_breakdown.mp4"
+                    download="Einstein_Lab_Breakdown_4Worlds_1080p.mp4"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
+                  >
+                    Download Master MP4 <ExternalLink size={13} />
+                  </a>
+                </div>
+
+                <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Blender 5.2 BPY + EEVEE</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Remotion 4.0 + Three.js</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">PCHIP Zero-Overshoot</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">SciPy 10ms DSP</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">-14.7 LUFS Master</span>
+                </div>
+              </div>
+
+            </div>
+          </motion.div>
+
 
         </section>
       )}
