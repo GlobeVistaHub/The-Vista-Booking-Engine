@@ -3045,6 +3045,7 @@ export function StudioClient() {
                       title="Real Estate Commercial - Stop Selling Barren Land" 
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                       allowFullScreen
+                      loading="lazy"
                       className="absolute inset-0 w-full h-full border-0"
                     />
                   </div>
@@ -3118,6 +3119,7 @@ export function StudioClient() {
                       title="Cinematic Sci-Fi Drama - Stop Lagging, Start Living" 
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                       allowFullScreen
+                      loading="lazy"
                       className="absolute inset-0 w-full h-full border-0"
                     />
                   </div>
@@ -3206,7 +3208,7 @@ export function StudioClient() {
                     <video
                       controls
                       playsInline
-                      preload="metadata"
+                      preload="none"
                       poster="/images/studio/einstein_lab_4worlds_poster.jpg"
                       className="absolute inset-0 w-full h-full object-contain bg-black"
                     >
@@ -3411,7 +3413,7 @@ export function StudioClient() {
                     <video 
                       controls 
                       playsInline 
-                      preload="metadata"
+                      preload="none"
                       poster="/images/studio/waveb_plugins_en_poster.jpg"
                       className="absolute inset-0 w-full h-full object-contain bg-black"
                     >
@@ -3508,7 +3510,7 @@ export function StudioClient() {
                     <video 
                       controls 
                       playsInline 
-                      preload="metadata"
+                      preload="none"
                       poster="/images/studio/ep5_teaser_en_poster.jpg"
                       className="absolute inset-0 w-full h-full object-contain bg-black"
                     >
@@ -3597,7 +3599,7 @@ export function StudioClient() {
                     <video 
                       controls 
                       playsInline 
-                      preload="metadata"
+                      preload="none"
                       poster="/images/studio/walk10_styles_en_poster.jpg"
                       className="absolute inset-0 w-full h-full object-contain bg-black"
                     >
@@ -3694,7 +3696,7 @@ export function StudioClient() {
                     <video 
                       controls 
                       playsInline 
-                      preload="metadata" 
+                      preload="none" 
                       className="absolute inset-0 w-full h-full object-contain bg-black"
                     >
                       <source src="/clay_flagship_33s_masterpiece.mp4" type="video/mp4" />
@@ -3793,6 +3795,7 @@ export function StudioClient() {
                       title="Belong — Stop Traveling Like a Tourist | Cultural Intelligence & Narrative Commercial" 
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                       allowFullScreen
+                      loading="lazy"
                       className="absolute inset-0 w-full h-full border-0"
                     />
                   </div>
@@ -3883,6 +3886,7 @@ export function StudioClient() {
                       title="Akkari Tiling — Transforming Luxury Architectural Surfaces | 4K Commercial Cinema Ad" 
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                       allowFullScreen
+                      loading="lazy"
                       className="absolute inset-0 w-full h-full border-0"
                     />
                   </div>
@@ -3977,6 +3981,7 @@ export function StudioClient() {
                       title="Character Consistency in AI Video — 4-Pillar Modular Architecture" 
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                       allowFullScreen
+                      loading="lazy"
                       className="absolute inset-0 w-full h-full border-0"
                     />
                   </div>
@@ -4051,6 +4056,7 @@ export function StudioClient() {
                       title="Autonomous AI Workflows — The Assistant Era is Dead" 
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                       allowFullScreen
+                      loading="lazy"
                       className="absolute inset-0 w-full h-full border-0"
                     />
                   </div>
