@@ -3294,7 +3294,7 @@ export function StudioClient() {
                     Commission Similar Pipeline <ExternalLink size={13} />
                   </a>
                   <a
-                    href="https://youtube.com/shorts/I_LicT7JuMY"
+                    href="https://youtube.com/shorts/c6iikkPvouE"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00E5CC] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00E5CC]/90 transition-all shadow-[0_0_20px_rgba(0,229,204,0.35)]"
