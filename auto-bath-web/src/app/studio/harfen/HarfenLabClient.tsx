@@ -71,6 +71,17 @@ export default function HarfenLabClient() {
   const [adaptFocus, setAdaptFocus] = useState<"ar" | "en">("ar");
   const [copiedSkill, setCopiedSkill] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState<string | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  async function handleContactEmailClick() {
+    try {
+      await navigator.clipboard.writeText(HARFEN_CHANNEL_CONFIG.contactEmail);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 3000);
+    } catch {
+      // Clipboard blocked in restricted browser contexts; mailto still triggers
+    }
+  }
   const [activeVideo, setActiveVideo] = useState<HarfenVideoItem | null>(null);
   const [playerMode, setPlayerMode] = useState<"mp4" | "youtube">("mp4");
 
@@ -685,10 +696,17 @@ export default function HarfenLabClient() {
 
             <a
               href={`mailto:${HARFEN_CHANNEL_CONFIG.contactEmail}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-[#FFB400]/15 border border-[#FFB400]/40 text-[#FFB400] hover:bg-[#FFB400] hover:text-black transition-all"
+              onClick={handleContactEmailClick}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-[#FFB400]/15 border border-[#FFB400]/40 text-[#FFB400] hover:bg-[#FFB400] hover:text-black transition-all cursor-pointer"
             >
-              <Mail size={15} />
-              <span dir="ltr">{HARFEN_CHANNEL_CONFIG.contactEmail}</span>
+              {copiedEmail ? <Check size={15} /> : <Mail size={15} />}
+              <span dir="ltr">
+                {copiedEmail
+                  ? isAr
+                    ? `تم نسخ الإيميل ✓ (${HARFEN_CHANNEL_CONFIG.contactEmail})`
+                    : `Copied ✓ ${HARFEN_CHANNEL_CONFIG.contactEmail}`
+                  : HARFEN_CHANNEL_CONFIG.contactEmail}
+              </span>
             </a>
 
             <a

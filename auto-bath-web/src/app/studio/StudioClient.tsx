@@ -2698,6 +2698,17 @@ export function StudioClient() {
   const [simProgress, setSimProgress] = useState(0);
   const [show4WorldsSkill, setShow4WorldsSkill] = useState(false);
   const [copied4WorldsSkill, setCopied4WorldsSkill] = useState(false);
+  const [copiedContactEmail, setCopiedContactEmail] = useState(false);
+
+  const handleContactEmailClick = async () => {
+    try {
+      await navigator.clipboard.writeText("sherif.seif@globevistahub.com");
+      setCopiedContactEmail(true);
+      setTimeout(() => setCopiedContactEmail(false), 3000);
+    } catch {
+      // Clipboard blocked in restricted context; mailto still triggers
+    }
+  };
 
   const handleCopy4WorldsSkill = async () => {
     try {
@@ -4452,8 +4463,12 @@ export function StudioClient() {
 
           <p className="text-white/60 text-xs sm:text-base md:text-lg max-w-2xl mx-auto font-sans leading-relaxed">
             Directly contract Sherif on Upwork, email{" "}
-            <a href="mailto:sherif.seif@globevistahub.com" className="text-[#00C2D4] underline decoration-[#00C2D4]/40 hover:text-white transition-colors font-mono">
-              sherif.seif@globevistahub.com
+            <a
+              href="mailto:sherif.seif@globevistahub.com"
+              onClick={handleContactEmailClick}
+              className="text-[#00C2D4] underline decoration-[#00C2D4]/40 hover:text-white transition-colors font-mono"
+            >
+              {copiedContactEmail ? "✓ Copied: sherif.seif@globevistahub.com" : "sherif.seif@globevistahub.com"}
             </a>{" "}
             for high-impact brand films, or explore the flagship Good Brains studio ecosystem.
           </p>
@@ -4483,14 +4498,15 @@ export function StudioClient() {
               Hire Sherif on Upwork <ArrowRight size={15} />
             </a>
 
-            {/* DIRECT EMAIL BUTTON */}
+            {/* DIRECT EMAIL BUTTON (COPY + MAILTO FALLBACK) */}
             <a
               href="mailto:sherif.seif@globevistahub.com"
+              onClick={handleContactEmailClick}
               onTouchStart={() => {}}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 sm:gap-3 bg-[#00C2D4]/10 border border-[#00C2D4]/40 text-[#00C2D4] hover:bg-[#00C2D4] hover:text-black px-7 sm:px-8 py-3.5 sm:py-4.5 rounded-full font-bold tracking-wider text-xs sm:text-sm transition-all duration-300 whitespace-nowrap min-h-[48px]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 sm:gap-3 bg-[#00C2D4]/10 border border-[#00C2D4]/40 text-[#00C2D4] hover:bg-[#00C2D4] hover:text-black px-7 sm:px-8 py-3.5 sm:py-4.5 rounded-full font-bold tracking-wider text-xs sm:text-sm transition-all duration-300 whitespace-nowrap min-h-[48px] cursor-pointer"
             >
-              <Mail size={15} />
-              <span>sherif.seif@globevistahub.com</span>
+              {copiedContactEmail ? <CheckCircle2 size={15} /> : <Mail size={15} />}
+              <span>{copiedContactEmail ? "Copied Email ✓" : "sherif.seif@globevistahub.com"}</span>
             </a>
 
             {/* HARFEN W LAKEN ARABIC VIRAL LAB & 2D+3D SKILLS PORTAL */}
