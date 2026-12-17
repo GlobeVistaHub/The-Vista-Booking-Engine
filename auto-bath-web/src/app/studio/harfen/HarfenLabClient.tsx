@@ -13,6 +13,7 @@ import {
   ExternalLink,
   Film,
   Languages,
+  Mail,
   MessageCircle,
   Play,
   Sparkles,
@@ -681,6 +682,14 @@ export default function HarfenLabClient() {
                 <span>{isAr ? "واتساب مباشر" : "WhatsApp Direct"}</span>
               </a>
             )}
+
+            <a
+              href={`mailto:${HARFEN_CHANNEL_CONFIG.contactEmail}`}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-[#FFB400]/15 border border-[#FFB400]/40 text-[#FFB400] hover:bg-[#FFB400] hover:text-black transition-all"
+            >
+              <Mail size={15} />
+              <span dir="ltr">{HARFEN_CHANNEL_CONFIG.contactEmail}</span>
+            </a>
 
             <a
               href={HARFEN_CHANNEL_CONFIG.upworkUrl}

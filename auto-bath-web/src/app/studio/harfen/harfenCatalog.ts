@@ -40,6 +40,7 @@ export const HARFEN_CHANNEL_CONFIG = {
   instagramUrl: "https://www.instagram.com/harfenwlaken/",
   instagramDmUrl: "https://ig.me/m/harfenwlaken",
   upworkUrl: "https://www.upwork.com/freelancers/~01c65e863ec5fb99c7",
+  contactEmail: "sherif.seif@globevistahub.com",
   /** Optional WhatsApp link (e.g. "https://wa.me/201XXXXXXXXX") — hidden cleanly until set */
   whatsappUrl: "",
 } as const;
