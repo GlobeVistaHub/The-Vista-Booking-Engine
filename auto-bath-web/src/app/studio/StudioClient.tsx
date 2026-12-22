@@ -3326,12 +3326,16 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center lg:sticky lg:top-24" onPointerDown={pauseForVideo}>
                 <div className="relative w-full max-w-[320px] sm:max-w-[350px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#FFB400]/45 bg-black shadow-[0_0_55px_rgba(255,180,0,0.22)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <LiteYouTubeEmbed
-                      videoId="NgFB_oY5odk"
-                      title="From Windmills to the Moon in 15 Seconds | Good Brains"
-                      aspect="vertical"
-                      posterSrc="/images/studio/gb_bridge_evolution_poster.jpg"
-                    />
+                    <video
+                      controls
+                      playsInline
+                      preload="none"
+                      poster="/images/studio/gb_bridge_evolution_poster.jpg"
+                      className="absolute inset-0 w-full h-full object-contain bg-black"
+                    >
+                      <source src="/gb_bridge_evolution_master.mp4" type="video/mp4" />
+                      Your browser does not support HTML5 video.
+                    </video>
                   </div>
 
                   <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
@@ -3404,6 +3408,8 @@ export function StudioClient() {
                 <StudioActionBar
                   commissionLabel="Commission Similar 3D Film"
                   youtubeUrl="https://youtube.com/shorts/NgFB_oY5odk"
+                  downloadHref="/gb_bridge_evolution_master.mp4"
+                  downloadName="GoodBrains_Evolution_Bridge_1080p.mp4"
                 />
               </div>
             </div>
