@@ -2093,59 +2093,56 @@ function FairlightAudioConsole() {
   );
 }
 
-interface LiteYouTubeEmbedProps {
-  videoId: string;
+interface StudioLocalPlayerProps {
+  src: string;
+  poster: string;
   title: string;
-  aspect?: "vertical" | "horizontal";
-  posterSrc?: string;
+  fallbackSrc?: string;
 }
 
-/** Zero-latency Lite YouTube Facade: renders crisp poster immediately (eliminates nested-iframe
- *  lazy-load stalls on Akkari/CharLock AND cuts ~5 MB of YouTube JS until user clicks Play). */
-function LiteYouTubeEmbed({ videoId, title, aspect = "vertical", posterSrc }: LiteYouTubeEmbedProps) {
-  const [activated, setActivated] = useState(false);
-  const initialThumb =
-    posterSrc ?? `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
-  const [src, setSrc] = useState(initialThumb);
+/** Unified on-site 9:16 HTML5 player across ALL 10 Vertical Spots:
+ *  - Before click: crisp local poster + classic centered Play button (0ms load, zero YouTube jump)
+ *  - After click: native HTML5 <video controls> with 3-dots menu, fullscreen square, volume & scrubber */
+function StudioLocalPlayer({ src, poster, title, fallbackSrc }: StudioLocalPlayerProps) {
+  const [started, setStarted] = useState(false);
 
-  const handleImgError = () => {
-    const hq = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-    if (src !== hq) setSrc(hq);
-  };
-
-  if (activated) {
+  if (!started) {
     return (
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`}
-        title={title}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-        className="absolute inset-0 w-full h-full border-0"
-      />
+      <button
+        type="button"
+        onClick={() => setStarted(true)}
+        aria-label={`Play ${title}`}
+        className="group absolute inset-0 w-full h-full bg-[#050505] overflow-hidden cursor-pointer focus:outline-none"
+      >
+        <img
+          src={poster}
+          alt={title}
+          decoding="async"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+        />
+        <div className="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-colors" />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="w-16 h-16 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white shadow-2xl group-hover:bg-black/80 group-hover:scale-105 transition-all duration-200">
+            <Play size={26} className="translate-x-0.5 fill-white" />
+          </span>
+        </div>
+      </button>
     );
   }
 
   return (
-    <button
-      type="button"
-      onClick={() => setActivated(true)}
-      aria-label={`Play ${title}`}
-      className="group absolute inset-0 w-full h-full bg-[#050505] overflow-hidden cursor-pointer focus:outline-none"
+    <video
+      controls
+      autoPlay
+      playsInline
+      preload="metadata"
+      poster={poster}
+      className="absolute inset-0 w-full h-full object-contain bg-black"
     >
-      <img
-        src={src}
-        alt={title}
-        decoding="async"
-        onError={handleImgError}
-        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/20 group-hover:via-black/10 transition-colors" />
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span className="w-16 h-16 rounded-full bg-[#050505]/80 border border-[#FFB400]/70 flex items-center justify-center text-[#FFB400] shadow-[0_0_32px_rgba(255,180,0,0.4)] group-hover:scale-110 group-hover:bg-[#FFB400] group-hover:text-black transition-all duration-300">
-          <Play size={26} className="translate-x-0.5 fill-current" />
-        </span>
-      </div>
-    </button>
+      <source src={src} type="video/mp4" />
+      {fallbackSrc && <source src={fallbackSrc} type="video/mp4" />}
+      Your browser does not support HTML5 video.
+    </video>
   );
 }
 
@@ -3167,10 +3164,13 @@ export function StudioClient() {
               <div className="w-full lg:w-7/12" onPointerDown={pauseForVideo}>
                 <div className="relative rounded-xl sm:rounded-2xl overflow-hidden border border-white/15 bg-black shadow-[0_0_40px_rgba(0,194,212,0.2)]">
                   <div className="relative aspect-video w-full">
-                    <LiteYouTubeEmbed
-                      videoId="f4dQBbeSF2I"
-                      title="Real Estate Commercial - Stop Selling Barren Land"
-                      aspect="horizontal"
+                    <iframe 
+                      src="https://www.youtube-nocookie.com/embed/f4dQBbeSF2I?rel=0&modestbranding=1&enablejsapi=1" 
+                      title="Real Estate Commercial - Stop Selling Barren Land" 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                      allowFullScreen
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full border-0"
                     />
                   </div>
                   
@@ -3238,10 +3238,13 @@ export function StudioClient() {
               <div className="w-full lg:w-7/12" onPointerDown={pauseForVideo}>
                 <div className="relative rounded-xl sm:rounded-2xl overflow-hidden border border-white/15 bg-black shadow-[0_0_40px_rgba(255,102,0,0.2)]">
                   <div className="relative aspect-video w-full">
-                    <LiteYouTubeEmbed
-                      videoId="34LMdZ_wU6A"
-                      title="Cinematic Sci-Fi Drama - Stop Lagging, Start Living"
-                      aspect="horizontal"
+                    <iframe 
+                      src="https://www.youtube-nocookie.com/embed/34LMdZ_wU6A?rel=0&modestbranding=1&enablejsapi=1" 
+                      title="Cinematic Sci-Fi Drama - Stop Lagging, Start Living" 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                      allowFullScreen
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full border-0"
                     />
                   </div>
                   
@@ -3326,16 +3329,11 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center lg:sticky lg:top-24" onPointerDown={pauseForVideo}>
                 <div className="relative w-full max-w-[320px] sm:max-w-[350px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#FFB400]/45 bg-black shadow-[0_0_55px_rgba(255,180,0,0.22)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <video
-                      controls
-                      playsInline
-                      preload="none"
+                    <StudioLocalPlayer
+                      src="/gb_bridge_evolution_master.mp4"
                       poster="/images/studio/gb_bridge_evolution_poster.jpg"
-                      className="absolute inset-0 w-full h-full object-contain bg-black"
-                    >
-                      <source src="/gb_bridge_evolution_master.mp4" type="video/mp4" />
-                      Your browser does not support HTML5 video.
-                    </video>
+                      title="From Windmills to the Moon in 15 Seconds | Good Brains"
+                    />
                   </div>
 
                   <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
@@ -3430,16 +3428,11 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center lg:sticky lg:top-24">
                 <div className="relative w-full max-w-[320px] sm:max-w-[350px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#FFB400]/40 bg-black shadow-[0_0_55px_rgba(0,229,204,0.22)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <video
-                      controls
-                      playsInline
-                      preload="none"
+                    <StudioLocalPlayer
+                      src="/einstein_lab_4worlds_breakdown.mp4"
                       poster="/images/studio/einstein_lab_4worlds_poster.jpg"
-                      className="absolute inset-0 w-full h-full object-contain bg-black"
-                    >
-                      <source src="/einstein_lab_4worlds_breakdown.mp4" type="video/mp4" />
-                      Your browser does not support HTML5 video.
-                    </video>
+                      title="4 Living Worlds — Full Technical Pipeline Breakdown"
+                    />
                   </div>
 
                   <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
@@ -3618,16 +3611,11 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center">
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#00E5CC]/35 bg-black shadow-[0_0_50px_rgba(0,229,204,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <video 
-                      controls 
-                      playsInline 
-                      preload="none"
+                    <StudioLocalPlayer
+                      src="/waveb_plugins_en_4k.mp4"
                       poster="/images/studio/waveb_plugins_en_poster.jpg"
-                      className="absolute inset-0 w-full h-full object-contain bg-black"
-                    >
-                      <source src="/waveb_plugins_en_4k.mp4" type="video/mp4" />
-                      Your browser does not support HTML5 video.
-                    </video>
+                      title="5 Free AI Plugins — 4K 3D + Clay Viseme Edition"
+                    />
                   </div>
                   
                   <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
@@ -3705,16 +3693,11 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center">
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-500/30 bg-black shadow-[0_0_50px_rgba(245,158,11,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <video 
-                      controls 
-                      playsInline 
-                      preload="none"
+                    <StudioLocalPlayer
+                      src="/ep5_teaser_en_master.mp4"
                       poster="/images/studio/ep5_teaser_en_poster.jpg"
-                      className="absolute inset-0 w-full h-full object-contain bg-black"
-                    >
-                      <source src="/ep5_teaser_en_master.mp4" type="video/mp4" />
-                      Your browser does not support HTML5 video.
-                    </video>
+                      title="Episode 5 — Out of Scope (4K Investigative Teaser)"
+                    />
                   </div>
                   
                   <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
@@ -3790,16 +3773,11 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center">
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-cyan-500/30 bg-black shadow-[0_0_50px_rgba(0,194,212,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <video 
-                      controls 
-                      playsInline 
-                      preload="none"
+                    <StudioLocalPlayer
+                      src="/walk10_styles_en_master.mp4"
                       poster="/images/studio/walk10_styles_en_poster.jpg"
-                      className="absolute inset-0 w-full h-full object-contain bg-black"
-                    >
-                      <source src="/walk10_styles_en_master.mp4" type="video/mp4" />
-                      Your browser does not support HTML5 video.
-                    </video>
+                      title="10-Style Procedural 3D Walk Engine"
+                    />
                   </div>
                   
                   <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
@@ -3876,17 +3854,12 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center">
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-emerald-500/30 bg-black shadow-[0_0_50px_rgba(16,185,129,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <video 
-                      controls 
-                      playsInline 
-                      preload="none" 
+                    <StudioLocalPlayer
+                      src="/clay_flagship_33s_masterpiece.mp4"
+                      fallbackSrc="/videos/clay_flagship_33s_masterpiece.mp4"
                       poster="/images/studio/clay_flagship_poster.jpg"
-                      className="absolute inset-0 w-full h-full object-contain bg-black"
-                    >
-                      <source src="/clay_flagship_33s_masterpiece.mp4" type="video/mp4" />
-                      <source src="/videos/clay_flagship_33s_masterpiece.mp4" type="video/mp4" />
-                      Your browser does not support HTML5 video.
-                    </video>
+                      title="Clay Commercial Suite — 3D Broadcast Masterpiece"
+                    />
                   </div>
                   
                   <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
@@ -3972,10 +3945,10 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(255,102,0,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <LiteYouTubeEmbed
-                      videoId="ADtXSEZal-Q"
+                    <StudioLocalPlayer
+                      src="/belong_commercial_master.mp4"
+                      poster="/images/studio/belong_poster.jpg"
                       title="Belong — Stop Traveling Like a Tourist | Cultural Intelligence & Narrative Commercial"
-                      aspect="vertical"
                     />
                   </div>
                   
@@ -4023,6 +3996,8 @@ export function StudioClient() {
                 <StudioActionBar
                   commissionLabel="Commission Similar"
                   youtubeUrl="https://youtube.com/shorts/ADtXSEZal-Q"
+                  downloadHref="/belong_commercial_master.mp4"
+                  downloadName="Belong_Commercial_Master.mp4"
                 />
 
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
@@ -4051,10 +4026,10 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(0,194,212,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <LiteYouTubeEmbed
-                      videoId="r2Sj6q4Mq_s"
+                    <StudioLocalPlayer
+                      src="/akkari_master_cinema.mp4"
+                      poster="/images/studio/akkari_poster.jpg"
                       title="Akkari Tiling — Transforming Luxury Architectural Surfaces | 4K Commercial Cinema Ad"
-                      aspect="vertical"
                     />
                   </div>
                   
@@ -4102,6 +4077,8 @@ export function StudioClient() {
                 <StudioActionBar
                   commissionLabel="Commission Similar"
                   youtubeUrl="https://youtube.com/shorts/r2Sj6q4Mq_s"
+                  downloadHref="/akkari_master_cinema.mp4"
+                  downloadName="Akkari_Master_Cinema.mp4"
                   extra={
                     <>
                       <a
@@ -4149,10 +4126,10 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(255,184,0,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <LiteYouTubeEmbed
-                      videoId="Qu8r5Dmapmo"
+                    <StudioLocalPlayer
+                      src="/char_consistency_master.mp4"
+                      poster="/images/studio/char_consistency_poster.jpg"
                       title="Character Consistency in AI Video — 4-Pillar Modular Architecture"
-                      aspect="vertical"
                     />
                   </div>
                   
@@ -4200,6 +4177,8 @@ export function StudioClient() {
                 <StudioActionBar
                   commissionLabel="Commission Similar"
                   youtubeUrl="https://youtube.com/shorts/Qu8r5Dmapmo"
+                  downloadHref="/char_consistency_master.mp4"
+                  downloadName="Character_Consistency_Master.mp4"
                 />
 
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
@@ -4227,10 +4206,10 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(0,194,212,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <LiteYouTubeEmbed
-                      videoId="FYcQeFGnW3o"
+                    <StudioLocalPlayer
+                      src="/autonomous_ai_master.mp4"
+                      poster="/images/studio/autonomous_ai_poster.jpg"
                       title="Autonomous AI Workflows — The Assistant Era is Dead"
-                      aspect="vertical"
                     />
                   </div>
                   
@@ -4278,6 +4257,8 @@ export function StudioClient() {
                 <StudioActionBar
                   commissionLabel="Commission Similar"
                   youtubeUrl="https://youtube.com/shorts/FYcQeFGnW3o"
+                  downloadHref="/autonomous_ai_master.mp4"
+                  downloadName="Autonomous_AI_Workflows_Master.mp4"
                 />
 
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
