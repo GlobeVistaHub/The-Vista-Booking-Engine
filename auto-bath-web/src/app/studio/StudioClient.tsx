@@ -3202,6 +3202,120 @@ export function StudioClient() {
             </p>
           </div>
 
+          {/* ================= SPOT 10 (FEATURED): GOOD BRAINS EVOLUTION BRIDGE — 6 WORLDS IN 15S ================= */}
+          <motion.div
+            id="evolution-bridge-6worlds"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="bg-[#0A0A0A] border border-[#FFB400]/35 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden"
+          >
+            <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-start">
+
+              {/* Vertical 9:16 YouTube Shorts Master Player */}
+              <div className="w-full lg:w-5/12 flex justify-center lg:sticky lg:top-24" onPointerDown={pauseForVideo}>
+                <div className="relative w-full max-w-[320px] sm:max-w-[350px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#FFB400]/45 bg-black shadow-[0_0_55px_rgba(255,180,0,0.22)]">
+                  <div className="relative aspect-[9/16] w-full bg-[#050505]">
+                    <iframe
+                      src="https://www.youtube-nocookie.com/embed/NgFB_oY5odk?rel=0&modestbranding=1&enablejsapi=1"
+                      title="From Windmills to the Moon in 15 Seconds | Good Brains"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full border-0"
+                    />
+                  </div>
+
+                  <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
+                    <span className="flex items-center gap-1.5 sm:gap-2 text-[#FFB400]">
+                      <Smartphone size={13} /> 9:16 // 4K STUDIO MASTER
+                    </span>
+                    <span>15.6S // -14.2 LUFS</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Complete 4-Stage Engineering Breakdown */}
+              <div className="w-full lg:w-7/12 space-y-4 sm:space-y-5">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span className="px-2 py-0.5 rounded bg-[#FFB400]/15 border border-[#FFB400]/40 text-[#FFB400] text-[10px] font-mono font-bold uppercase tracking-wider">
+                      Latest Studio Film
+                    </span>
+                    <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#00E5CC] font-bold">
+                      Vertical Spot 10 // Brand Evolution Anthology
+                    </span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
+                    &ldquo;From Windmills to the Moon in 15 Seconds&rdquo;
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-white/65 leading-relaxed">
+                    Six distinct 3D worlds chained in 15.6 seconds — zero AI video generators. Built deterministically across Blender 5.2 Cycles, Three.js GLSL, Remotion, Python, and FFmpeg, anchored by a bespoke Good Brains embossed PBR medallion slam dead-on the 12.20s climax peak.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 text-xs sm:text-sm text-white/75">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#FFB400]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#FFB400] uppercase tracking-wider flex items-center gap-2">
+                      <Layers size={14} /> Worlds 01–02 · Obsidian Windmill &amp; Storm Ocean Blueprint
+                    </h4>
+                    <p className="leading-relaxed">
+                      Opens in high-contrast gold noir before cutting into a full-hull <strong className="text-white">Blender Ocean Modifier</strong> vessel framed across dynamic storm swells, matched on angle and screen scale into the next CAD world.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#00E5CC]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#00E5CC] uppercase tracking-wider flex items-center gap-2">
+                      <Cpu size={14} /> World 03 · Bespoke Lamborghini Revuelto CAD Reveal Vault
+                    </h4>
+                    <p className="leading-relaxed">
+                      Custom curved cyclorama cove with basalt mirror turntable, dual cyan/amber LED halo rings, 36 radial CAD ticks, and true-axis mid-rear V12 disassembly — zero horizon seam across a 46&deg; orbiting sweep.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#38BDF8]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#38BDF8] uppercase tracking-wider flex items-center gap-2">
+                      <Film size={14} /> Worlds 04–05 · Exact-Nozzle F-22, Space Shuttle &amp; Mocap Moonwalk
+                    </h4>
+                    <p className="leading-relaxed">
+                      Probed vertex-exact afterburners on F-22 <code className="text-white/90">Object_107</code> and all three Space Shuttle SSME bells, linked by a <code className="text-white/90">+28&deg;</code> Mach speed-line blur kiss straight into an open-palm <code className="text-white/90">Walk_Loop</code> lunar strobe against photoreal NASA Z2 armor.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#10B981]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#10B981] uppercase tracking-wider flex items-center gap-2">
+                      <Volume2 size={14} /> Finale &amp; Soundstage · GLSL Vortex &amp; -14.2 LUFS Master
+                    </h4>
+                    <p className="leading-relaxed">
+                      Ear-verified CF-18 vertical climb afterburner, exponential pitch-whip synced to the speed lines, authentic Space Shuttle ignition roar, pure dry voiceover, and native <code className="text-white/90">2160&times;3840</code> Remotion 4K rendering with matte-obsidian royal-gold 3D medallion slam.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Action Links */}
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <a
+                    href="https://www.upwork.com/freelancers/~01c65e863ec5fb99c7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FFB400] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#FFB400]/90 transition-all shadow-[0_0_20px_rgba(255,180,0,0.35)]"
+                  >
+                    Commission Similar 3D Film <ExternalLink size={13} />
+                  </a>
+                  <a
+                    href="https://youtube.com/shorts/NgFB_oY5odk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00E5CC] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00E5CC]/90 transition-all shadow-[0_0_20px_rgba(0,229,204,0.35)]"
+                  >
+                    Watch on YouTube Shorts <ExternalLink size={13} />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
           {/* ================= SPOT 09 (FEATURED): 4 LIVING WORLDS — FULL TECHNICAL PIPELINE BREAKDOWN ================= */}
           <motion.div
             id="einstein-lab-4worlds"
