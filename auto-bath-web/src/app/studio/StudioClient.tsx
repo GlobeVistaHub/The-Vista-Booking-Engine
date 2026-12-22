@@ -2093,6 +2093,65 @@ function FairlightAudioConsole() {
   );
 }
 
+interface LiteYouTubeEmbedProps {
+  videoId: string;
+  title: string;
+  aspect?: "vertical" | "horizontal";
+  posterSrc?: string;
+}
+
+/** Zero-latency Lite YouTube Facade: renders crisp poster immediately (eliminates nested-iframe
+ *  lazy-load stalls on Akkari/CharLock AND cuts ~5 MB of YouTube JS until user clicks Play). */
+function LiteYouTubeEmbed({ videoId, title, aspect = "vertical", posterSrc }: LiteYouTubeEmbedProps) {
+  const [activated, setActivated] = useState(false);
+  const initialThumb =
+    posterSrc ??
+    (aspect === "vertical"
+      ? `https://i.ytimg.com/vi/${videoId}/oar2.jpg`
+      : `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`);
+  const [src, setSrc] = useState(initialThumb);
+
+  const handleImgError = () => {
+    const hq = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+    if (src !== hq) setSrc(hq);
+  };
+
+  if (activated) {
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`}
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        className="absolute inset-0 w-full h-full border-0"
+      />
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => setActivated(true)}
+      aria-label={`Play ${title}`}
+      className="group absolute inset-0 w-full h-full bg-[#050505] overflow-hidden cursor-pointer focus:outline-none"
+    >
+      <img
+        src={src}
+        alt={title}
+        decoding="async"
+        onError={handleImgError}
+        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/20 group-hover:via-black/10 transition-colors" />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <span className="w-16 h-16 rounded-full bg-[#050505]/80 border border-[#FFB400]/70 flex items-center justify-center text-[#FFB400] shadow-[0_0_32px_rgba(255,180,0,0.4)] group-hover:scale-110 group-hover:bg-[#FFB400] group-hover:text-black transition-all duration-300">
+          <Play size={26} className="translate-x-0.5 fill-current" />
+        </span>
+      </div>
+    </button>
+  );
+}
+
 const UPWORK_PROFILE_URL = "https://www.upwork.com/freelancers/~01c65e863ec5fb99c7";
 
 interface StudioActionBarProps {
@@ -3111,13 +3170,10 @@ export function StudioClient() {
               <div className="w-full lg:w-7/12" onPointerDown={pauseForVideo}>
                 <div className="relative rounded-xl sm:rounded-2xl overflow-hidden border border-white/15 bg-black shadow-[0_0_40px_rgba(0,194,212,0.2)]">
                   <div className="relative aspect-video w-full">
-                    <iframe 
-                      src="https://www.youtube-nocookie.com/embed/f4dQBbeSF2I?rel=0&modestbranding=1&enablejsapi=1" 
-                      title="Real Estate Commercial - Stop Selling Barren Land" 
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                      allowFullScreen
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full border-0"
+                    <LiteYouTubeEmbed
+                      videoId="f4dQBbeSF2I"
+                      title="Real Estate Commercial - Stop Selling Barren Land"
+                      aspect="horizontal"
                     />
                   </div>
                   
@@ -3185,13 +3241,10 @@ export function StudioClient() {
               <div className="w-full lg:w-7/12" onPointerDown={pauseForVideo}>
                 <div className="relative rounded-xl sm:rounded-2xl overflow-hidden border border-white/15 bg-black shadow-[0_0_40px_rgba(255,102,0,0.2)]">
                   <div className="relative aspect-video w-full">
-                    <iframe 
-                      src="https://www.youtube-nocookie.com/embed/34LMdZ_wU6A?rel=0&modestbranding=1&enablejsapi=1" 
-                      title="Cinematic Sci-Fi Drama - Stop Lagging, Start Living" 
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                      allowFullScreen
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full border-0"
+                    <LiteYouTubeEmbed
+                      videoId="34LMdZ_wU6A"
+                      title="Cinematic Sci-Fi Drama - Stop Lagging, Start Living"
+                      aspect="horizontal"
                     />
                   </div>
                   
@@ -3276,13 +3329,11 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center lg:sticky lg:top-24" onPointerDown={pauseForVideo}>
                 <div className="relative w-full max-w-[320px] sm:max-w-[350px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#FFB400]/45 bg-black shadow-[0_0_55px_rgba(255,180,0,0.22)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <iframe
-                      src="https://www.youtube-nocookie.com/embed/NgFB_oY5odk?rel=0&modestbranding=1&enablejsapi=1"
+                    <LiteYouTubeEmbed
+                      videoId="NgFB_oY5odk"
                       title="From Windmills to the Moon in 15 Seconds | Good Brains"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full border-0"
+                      aspect="vertical"
+                      posterSrc="/images/studio/gb_bridge_evolution_poster.jpg"
                     />
                   </div>
 
@@ -3918,13 +3969,10 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(255,102,0,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <iframe 
-                      src="https://www.youtube-nocookie.com/embed/ADtXSEZal-Q?rel=0&modestbranding=1&enablejsapi=1" 
-                      title="Belong — Stop Traveling Like a Tourist | Cultural Intelligence & Narrative Commercial" 
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                      allowFullScreen
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full border-0"
+                    <LiteYouTubeEmbed
+                      videoId="ADtXSEZal-Q"
+                      title="Belong — Stop Traveling Like a Tourist | Cultural Intelligence & Narrative Commercial"
+                      aspect="vertical"
                     />
                   </div>
                   
@@ -4000,13 +4048,10 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(0,194,212,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <iframe 
-                      src="https://www.youtube-nocookie.com/embed/r2Sj6q4Mq_s?rel=0&modestbranding=1&enablejsapi=1" 
-                      title="Akkari Tiling — Transforming Luxury Architectural Surfaces | 4K Commercial Cinema Ad" 
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                      allowFullScreen
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full border-0"
+                    <LiteYouTubeEmbed
+                      videoId="r2Sj6q4Mq_s"
+                      title="Akkari Tiling — Transforming Luxury Architectural Surfaces | 4K Commercial Cinema Ad"
+                      aspect="vertical"
                     />
                   </div>
                   
@@ -4101,13 +4146,10 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(255,184,0,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <iframe 
-                      src="https://www.youtube-nocookie.com/embed/Qu8r5Dmapmo?rel=0&modestbranding=1&enablejsapi=1" 
-                      title="Character Consistency in AI Video — 4-Pillar Modular Architecture" 
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                      allowFullScreen
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full border-0"
+                    <LiteYouTubeEmbed
+                      videoId="Qu8r5Dmapmo"
+                      title="Character Consistency in AI Video — 4-Pillar Modular Architecture"
+                      aspect="vertical"
                     />
                   </div>
                   
@@ -4182,13 +4224,10 @@ export function StudioClient() {
               <div className="w-full lg:w-5/12 flex justify-center" onPointerDown={pauseForVideo}>
                 <div className="relative w-full max-w-[320px] sm:max-w-[340px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 bg-black shadow-[0_0_50px_rgba(0,194,212,0.25)]">
                   <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <iframe 
-                      src="https://www.youtube-nocookie.com/embed/FYcQeFGnW3o?rel=0&modestbranding=1&enablejsapi=1" 
-                      title="Autonomous AI Workflows — The Assistant Era is Dead" 
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                      allowFullScreen
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full border-0"
+                    <LiteYouTubeEmbed
+                      videoId="FYcQeFGnW3o"
+                      title="Autonomous AI Workflows — The Assistant Era is Dead"
+                      aspect="vertical"
                     />
                   </div>
                   
