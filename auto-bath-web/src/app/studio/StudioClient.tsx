@@ -2105,10 +2105,7 @@ interface LiteYouTubeEmbedProps {
 function LiteYouTubeEmbed({ videoId, title, aspect = "vertical", posterSrc }: LiteYouTubeEmbedProps) {
   const [activated, setActivated] = useState(false);
   const initialThumb =
-    posterSrc ??
-    (aspect === "vertical"
-      ? `https://i.ytimg.com/vi/${videoId}/oar2.jpg`
-      : `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`);
+    posterSrc ?? `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
   const [src, setSrc] = useState(initialThumb);
 
   const handleImgError = () => {
