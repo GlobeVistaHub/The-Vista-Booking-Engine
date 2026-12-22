@@ -2093,6 +2093,65 @@ function FairlightAudioConsole() {
   );
 }
 
+const UPWORK_PROFILE_URL = "https://www.upwork.com/freelancers/~01c65e863ec5fb99c7";
+
+interface StudioActionBarProps {
+  commissionLabel?: string;
+  youtubeUrl?: string;
+  downloadHref?: string;
+  downloadName?: string;
+  downloadLabel?: string;
+  extra?: React.ReactNode;
+}
+
+/** Unified Good Brains signature action bar across all Studio Showcase spots:
+ *  1. Primary (ONE solid Royal Gold #FFB400) -> Upwork commission
+ *  2. Secondary (Outlined Electric Cyan #00E5CC) -> YouTube Shorts
+ *  3. Optional Extra -> interactive portal / SKILL.md toggle / PDF proposal
+ *  4. Tertiary (Subtle hairline + real Download icon) -> master MP4 download
+ */
+function StudioActionBar({
+  commissionLabel = "Commission Similar",
+  youtubeUrl,
+  downloadHref,
+  downloadName,
+  downloadLabel = "Download Master MP4",
+  extra,
+}: StudioActionBarProps) {
+  return (
+    <div className="flex flex-wrap items-center gap-2.5 pt-2">
+      <a
+        href={UPWORK_PROFILE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FFB400] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#FFC433] transition-all shadow-[0_0_20px_rgba(255,180,0,0.3)]"
+      >
+        {commissionLabel} <ExternalLink size={13} />
+      </a>
+      {youtubeUrl && (
+        <a
+          href={youtubeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#00E5CC]/10 border border-[#00E5CC]/45 text-[#00E5CC] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00E5CC]/20 hover:border-[#00E5CC]/70 transition-all"
+        >
+          <Play size={13} /> Watch on YouTube
+        </a>
+      )}
+      {extra}
+      {downloadHref && (
+        <a
+          href={downloadHref}
+          download={downloadName}
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/75 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/35 transition-all"
+        >
+          <Download size={13} /> {downloadLabel}
+        </a>
+      )}
+    </div>
+  );
+}
+
 export function StudioClient() {
   const [activeNode, setActiveNode] = useState<NodeData>(FUSION_NODES[4]); // SoftGlow
   const [isPlaying, setIsPlaying] = useState(false);
@@ -3293,25 +3352,11 @@ export function StudioClient() {
                   </div>
                 </div>
 
-                {/* Action Links */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a
-                    href="https://www.upwork.com/freelancers/~01c65e863ec5fb99c7"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FFB400] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#FFB400]/90 transition-all shadow-[0_0_20px_rgba(255,180,0,0.35)]"
-                  >
-                    Commission Similar 3D Film <ExternalLink size={13} />
-                  </a>
-                  <a
-                    href="https://youtube.com/shorts/NgFB_oY5odk"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00E5CC] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00E5CC]/90 transition-all shadow-[0_0_20px_rgba(0,229,204,0.35)]"
-                  >
-                    Watch on YouTube Shorts <ExternalLink size={13} />
-                  </a>
-                </div>
+                {/* Unified Studio Signature Actions */}
+                <StudioActionBar
+                  commissionLabel="Commission Similar 3D Film"
+                  youtubeUrl="https://youtube.com/shorts/NgFB_oY5odk"
+                />
               </div>
             </div>
           </motion.div>
@@ -3409,41 +3454,24 @@ export function StudioClient() {
                   </div>
                 </div>
 
-                {/* Action Links */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a
-                    href="https://www.upwork.com/freelancers/~01c65e863ec5fb99c7"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FFB400] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#FFB400]/90 transition-all shadow-[0_0_20px_rgba(255,180,0,0.35)]"
-                  >
-                    Commission Similar Pipeline <ExternalLink size={13} />
-                  </a>
-                  <a
-                    href="https://youtube.com/shorts/c6iikkPvouE"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00E5CC] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00E5CC]/90 transition-all shadow-[0_0_20px_rgba(0,229,204,0.35)]"
-                  >
-                    Watch on YouTube Shorts <ExternalLink size={13} />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setShow4WorldsSkill((prev) => !prev)}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#00E5CC]/15 border border-[#00E5CC]/40 text-[#00E5CC] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00E5CC]/25 transition-all"
-                  >
-                    <Terminal size={13} />
-                    {show4WorldsSkill ? "Hide Pipeline Skill" : "Load Pipeline Skill (SKILL.md)"}
-                    {show4WorldsSkill ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-                  </button>
-                  <a
-                    href="/einstein_lab_4worlds_breakdown.mp4"
-                    download="Einstein_Lab_Breakdown_4Worlds_1080p.mp4"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
-                  >
-                    Download Master MP4 <ExternalLink size={13} />
-                  </a>
-                </div>
+                {/* Unified Studio Signature Actions + Pipeline Skill Extra */}
+                <StudioActionBar
+                  commissionLabel="Commission Similar Pipeline"
+                  youtubeUrl="https://youtube.com/shorts/c6iikkPvouE"
+                  downloadHref="/einstein_lab_4worlds_breakdown.mp4"
+                  downloadName="Einstein_Lab_Breakdown_4Worlds_1080p.mp4"
+                  extra={
+                    <button
+                      type="button"
+                      onClick={() => setShow4WorldsSkill((prev) => !prev)}
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/8 border border-white/25 text-white font-mono text-xs font-bold uppercase tracking-wider hover:border-[#00E5CC]/60 hover:text-[#00E5CC] transition-all"
+                    >
+                      <Terminal size={13} />
+                      {show4WorldsSkill ? "Hide Pipeline Skill" : "Load Pipeline Skill"}
+                      {show4WorldsSkill ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                    </button>
+                  }
+                />
 
                 {/* Expandable 4-Living-Worlds Agent Skill Package */}
                 <AnimatePresence initial={false}>
@@ -3588,24 +3616,14 @@ export function StudioClient() {
                   </div>
                 </div>
 
-                {/* Direct Action Links */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a 
-                    href="https://youtube.com/shorts/Wz2ZrGJ5AUg" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00E5CC] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00E5CC]/90 transition-all shadow-[0_0_20px_rgba(0,229,204,0.4)]"
-                  >
-                    Watch on YouTube Shorts <ExternalLink size={13} />
-                  </a>
-                  <a 
-                    href="/waveb_plugins_en_4k.mp4" 
-                    download="waveb_plugins_en_4k.mp4"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
-                  >
-                    Download 4K Master MP4 <ExternalLink size={13} />
-                  </a>
-                </div>
+                {/* Unified Studio Signature Actions */}
+                <StudioActionBar
+                  commissionLabel="Commission Similar"
+                  youtubeUrl="https://youtube.com/shorts/Wz2ZrGJ5AUg"
+                  downloadHref="/waveb_plugins_en_4k.mp4"
+                  downloadName="waveb_plugins_en_4k.mp4"
+                  downloadLabel="Download 4K Master"
+                />
 
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">True 4K 2160×3840</span>
@@ -3685,16 +3703,12 @@ export function StudioClient() {
                   </div>
                 </div>
 
-                {/* Direct Action Link */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a 
-                    href="/ep5_teaser_en_master.mp4" 
-                    download="ep5_teaser_en_master.mp4"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F59E0B] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#F59E0B]/90 transition-all shadow-[0_0_20px_rgba(245,158,11,0.4)]"
-                  >
-                    Download Master MP4 <ExternalLink size={13} />
-                  </a>
-                </div>
+                {/* Unified Studio Signature Actions */}
+                <StudioActionBar
+                  commissionLabel="Commission Similar"
+                  downloadHref="/ep5_teaser_en_master.mp4"
+                  downloadName="ep5_teaser_en_master.mp4"
+                />
 
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">True 4K Vertical</span>
@@ -3774,24 +3788,13 @@ export function StudioClient() {
                   </div>
                 </div>
 
-                {/* Direct Action Links */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a 
-                    href="https://youtube.com/shorts/DSky4XCgPy8" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00C2D4] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00C2D4]/90 transition-all shadow-[0_0_20px_rgba(0,194,212,0.4)]"
-                  >
-                    Watch on YouTube Shorts <ExternalLink size={13} />
-                  </a>
-                  <a 
-                    href="/walk10_styles_en_master.mp4" 
-                    download="walk10_styles_en_master.mp4"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
-                  >
-                    Download Master MP4 <ExternalLink size={13} />
-                  </a>
-                </div>
+                {/* Unified Studio Signature Actions */}
+                <StudioActionBar
+                  commissionLabel="Commission Similar"
+                  youtubeUrl="https://youtube.com/shorts/DSky4XCgPy8"
+                  downloadHref="/walk10_styles_en_master.mp4"
+                  downloadName="walk10_styles_en_master.mp4"
+                />
 
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Three.js & GLSL</span>
@@ -3872,24 +3875,22 @@ export function StudioClient() {
                   </div>
                 </div>
 
-                {/* Direct Interactive Call to Action Links */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a 
-                    href="https://www.goodbrains.pro/clay-review/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#10B981] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#10B981]/90 transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)]"
-                  >
-                    Launch Interactive Review Portal <ExternalLink size={13} />
-                  </a>
-                  <a 
-                    href="/clay_flagship_33s_masterpiece.mp4" 
-                    download="clay_flagship_33s_masterpiece.mp4"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
-                  >
-                    Download Master MP4 <ExternalLink size={13} />
-                  </a>
-                </div>
+                {/* Unified Studio Signature Actions + Interactive Review Portal Extra */}
+                <StudioActionBar
+                  commissionLabel="Commission Similar"
+                  downloadHref="/clay_flagship_33s_masterpiece.mp4"
+                  downloadName="clay_flagship_33s_masterpiece.mp4"
+                  extra={
+                    <a
+                      href="https://www.goodbrains.pro/clay-review/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/8 border border-white/25 text-white font-mono text-xs font-bold uppercase tracking-wider hover:border-[#00E5CC]/60 hover:text-[#00E5CC] transition-all"
+                    >
+                      <Sparkles size={13} /> Interactive Review Portal
+                    </a>
+                  }
+                />
 
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">3D Claymation</span>
@@ -3967,20 +3968,11 @@ export function StudioClient() {
                   </div>
                 </div>
 
-                {/* Direct Interactive Call to Action Links */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a 
-                    href="https://youtube.com/shorts/ADtXSEZal-Q" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FF6600] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#FF6600]/90 transition-all shadow-[0_0_20px_rgba(255,102,0,0.4)]"
-                  >
-                    Watch on YouTube Shorts <ExternalLink size={13} />
-                  </a>
-                  <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider">
-                    Published IP // Sherif Seif Eldin
-                  </span>
-                </div>
+                {/* Unified Studio Signature Actions */}
+                <StudioActionBar
+                  commissionLabel="Commission Similar"
+                  youtubeUrl="https://youtube.com/shorts/ADtXSEZal-Q"
+                />
 
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">9:16 Vertical Reel</span>
@@ -4058,25 +4050,31 @@ export function StudioClient() {
                   </div>
                 </div>
 
-                {/* Direct Interactive Call to Action Links */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a 
-                    href="https://www.goodbrains.pro/akkari/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00C2D4] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#00C2D4]/90 transition-all shadow-[0_0_20px_rgba(0,194,212,0.4)]"
-                  >
-                    Launch Interactive Portal <ExternalLink size={13} />
-                  </a>
-                  <a 
-                    href="https://www.goodbrains.pro/wp-content/uploads/2026/11/Akkari_Tiling_Proposal_EN.pdf" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/80 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
-                  >
-                    View Executive Proposal (PDF) <ExternalLink size={13} />
-                  </a>
-                </div>
+                {/* Unified Studio Signature Actions + Interactive Portal & PDF Proposal Extras */}
+                <StudioActionBar
+                  commissionLabel="Commission Similar"
+                  youtubeUrl="https://youtube.com/shorts/r2Sj6q4Mq_s"
+                  extra={
+                    <>
+                      <a
+                        href="https://www.goodbrains.pro/akkari/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/8 border border-white/25 text-white font-mono text-xs font-bold uppercase tracking-wider hover:border-[#00E5CC]/60 hover:text-[#00E5CC] transition-all"
+                      >
+                        <Sparkles size={13} /> Interactive Portal
+                      </a>
+                      <a
+                        href="https://www.goodbrains.pro/wp-content/uploads/2026/11/Akkari_Tiling_Proposal_EN.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/5 border border-white/15 text-white/75 font-mono text-xs font-medium uppercase tracking-wider hover:text-white hover:border-white/35 transition-all"
+                      >
+                        <ExternalLink size={13} /> Proposal PDF
+                      </a>
+                    </>
+                  }
+                />
 
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">9:16 Vertical Reel</span>
@@ -4153,6 +4151,12 @@ export function StudioClient() {
                   </div>
                 </div>
 
+                {/* Unified Studio Signature Actions */}
+                <StudioActionBar
+                  commissionLabel="Commission Similar"
+                  youtubeUrl="https://youtube.com/shorts/Qu8r5Dmapmo"
+                />
+
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Remotion Engine</span>
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">3D Facial Topology</span>
@@ -4227,6 +4231,12 @@ export function StudioClient() {
                     </p>
                   </div>
                 </div>
+
+                {/* Unified Studio Signature Actions */}
+                <StudioActionBar
+                  commissionLabel="Commission Similar"
+                  youtubeUrl="https://youtube.com/shorts/FYcQeFGnW3o"
+                />
 
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">9:16 Social Reframe</span>
