@@ -2146,6 +2146,51 @@ function StudioLocalPlayer({ src, poster, title, fallbackSrc }: StudioLocalPlaye
   );
 }
 
+/** Unified on-site 16:9 YouTube poster player for horizontal showcase spots:
+ *  - Before click: crisp poster + classic red YouTube play button + silky hover zoom
+ *  - After click: loads live youtube-nocookie iframe with autoplay */
+function StudioYouTubePoster({ videoId, poster, title }: { videoId: string; poster: string; title: string }) {
+  const [started, setStarted] = useState(false);
+  const [imgSrc, setImgSrc] = useState(poster);
+
+  if (started) {
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&enablejsapi=1`}
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        className="absolute inset-0 w-full h-full border-0"
+      />
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => setStarted(true)}
+      aria-label={`Play ${title}`}
+      className="group absolute inset-0 w-full h-full bg-black overflow-hidden cursor-pointer focus:outline-none"
+    >
+      <img
+        src={imgSrc}
+        alt={title}
+        decoding="async"
+        onError={() => setImgSrc(`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`)}
+        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+      />
+      <div className="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-colors duration-300" />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <span className="w-[68px] h-[48px] rounded-[12px] bg-[#212121]/85 group-hover:bg-[#FF0000] flex items-center justify-center shadow-2xl group-hover:scale-105 transition-all duration-200">
+          <svg viewBox="0 0 24 24" className="w-7 h-7 fill-white translate-x-[1px]" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+      </div>
+    </button>
+  );
+}
+
 const UPWORK_PROFILE_URL = "https://www.upwork.com/freelancers/~01c65e863ec5fb99c7";
 
 interface StudioActionBarProps {
@@ -2810,7 +2855,6 @@ export function StudioClient() {
   const [simProgress, setSimProgress] = useState(0);
   const [show4WorldsSkill, setShow4WorldsSkill] = useState(false);
   const [showStatLockedPipeline, setShowStatLockedPipeline] = useState(false);
-  const [showStatLockedEmbed, setShowStatLockedEmbed] = useState(false);
   const [copied4WorldsSkill, setCopied4WorldsSkill] = useState(false);
   const [copiedContactEmail, setCopiedContactEmail] = useState(false);
 
@@ -3167,35 +3211,11 @@ export function StudioClient() {
               <div className="w-full lg:w-7/12" onPointerDown={pauseForVideo}>
                 <div className="relative rounded-xl sm:rounded-2xl overflow-hidden border border-[#00E5CC]/30 bg-black shadow-[0_0_40px_rgba(0,229,204,0.2)]">
                   <div className="relative aspect-video w-full">
-                    {showStatLockedEmbed ? (
-                      <iframe
-                        src="https://www.youtube-nocookie.com/embed/OXsRldIEIrg?autoplay=1&rel=0&modestbranding=1&enablejsapi=1"
-                        title="StatLocked Pilot 01 - What If Your Honesty Was Locked at 100%?"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        className="absolute inset-0 w-full h-full border-0"
-                      />
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setShowStatLockedEmbed(true)}
-                        aria-label="Play StatLocked Pilot 01"
-                        className="group absolute inset-0 w-full h-full bg-black overflow-hidden cursor-pointer focus:outline-none"
-                      >
-                        <img
-                          src="/images/studio/statlocked_pilot01_poster.jpg"
-                          alt="StatLocked Pilot 01 - What If Your Honesty Was Locked at 100%?"
-                          decoding="async"
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                        />
-                        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors" />
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black/70 backdrop-blur-sm border-2 border-[#00E5CC]/70 flex items-center justify-center text-[#00E5CC] shadow-[0_0_30px_rgba(0,229,204,0.45)] group-hover:scale-105 group-hover:bg-black/85 transition-all duration-200">
-                            <Play size={30} className="translate-x-0.5 fill-[#00E5CC]" />
-                          </span>
-                        </div>
-                      </button>
-                    )}
+                    <StudioYouTubePoster
+                      videoId="OXsRldIEIrg"
+                      poster="/images/studio/statlocked_pilot01_poster.jpg"
+                      title="StatLocked Pilot 01 - What If Your Honesty Was Locked at 100%?"
+                    />
                   </div>
 
                   <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
@@ -3345,19 +3365,16 @@ export function StudioClient() {
             transition={{ duration: 0.7 }}
             className="bg-[#0A0A0A] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden"
           >
-            <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-center">
+            <div className="flex flex-col lg:flex-row-reverse gap-6 sm:gap-10 items-center">
               
               {/* Cinema Player Container */}
               <div className="w-full lg:w-7/12" onPointerDown={pauseForVideo}>
                 <div className="relative rounded-xl sm:rounded-2xl overflow-hidden border border-white/15 bg-black shadow-[0_0_40px_rgba(0,194,212,0.2)]">
                   <div className="relative aspect-video w-full">
-                    <iframe 
-                      src="https://www.youtube-nocookie.com/embed/f4dQBbeSF2I?rel=0&modestbranding=1&enablejsapi=1" 
-                      title="Real Estate Commercial - Stop Selling Barren Land" 
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                      allowFullScreen
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full border-0"
+                    <StudioYouTubePoster
+                      videoId="f4dQBbeSF2I"
+                      poster="https://i.ytimg.com/vi/f4dQBbeSF2I/maxresdefault.jpg"
+                      title="Real Estate Commercial - Stop Selling Barren Land"
                     />
                   </div>
                   
@@ -3419,19 +3436,16 @@ export function StudioClient() {
             transition={{ duration: 0.7 }}
             className="bg-[#0A0A0A] border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden"
           >
-            <div className="flex flex-col lg:flex-row-reverse gap-6 sm:gap-10 items-center">
+            <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-center">
               
               {/* Cinema Player Container */}
               <div className="w-full lg:w-7/12" onPointerDown={pauseForVideo}>
                 <div className="relative rounded-xl sm:rounded-2xl overflow-hidden border border-white/15 bg-black shadow-[0_0_40px_rgba(255,102,0,0.2)]">
                   <div className="relative aspect-video w-full">
-                    <iframe 
-                      src="https://www.youtube-nocookie.com/embed/34LMdZ_wU6A?rel=0&modestbranding=1&enablejsapi=1" 
-                      title="Cinematic Sci-Fi Drama - Stop Lagging, Start Living" 
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                      allowFullScreen
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full border-0"
+                    <StudioYouTubePoster
+                      videoId="34LMdZ_wU6A"
+                      poster="https://i.ytimg.com/vi/34LMdZ_wU6A/maxresdefault.jpg"
+                      title="Cinematic Sci-Fi Drama - Stop Lagging, Start Living"
                     />
                   </div>
                   
