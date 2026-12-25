@@ -3524,7 +3524,7 @@ export function StudioClient() {
             transition={{ duration: 0.7 }}
             className="bg-[#0A0A0A] border border-[#FFB400]/35 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden"
           >
-            <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-start">
+            <div className="flex flex-col lg:flex-row-reverse gap-6 sm:gap-10 items-start">
 
               {/* Vertical 9:16 YouTube Shorts Master Player */}
               <div className="w-full lg:w-5/12 flex justify-center lg:sticky lg:top-24" onPointerDown={pauseForVideo}>
