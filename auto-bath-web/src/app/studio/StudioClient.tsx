@@ -2111,6 +2111,7 @@ function StudioLocalPlayer({ src, poster, title, fallbackSrc }: StudioLocalPlaye
       <button
         type="button"
         onClick={() => setStarted(true)}
+        onTouchStart={() => {}}
         aria-label={`Play ${title}`}
         className="group absolute inset-0 w-full h-full bg-[#050505] overflow-hidden cursor-pointer focus:outline-none"
       >
@@ -2118,11 +2119,11 @@ function StudioLocalPlayer({ src, poster, title, fallbackSrc }: StudioLocalPlaye
           src={poster}
           alt={title}
           decoding="async"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02] group-active:scale-[1.02]"
         />
-        <div className="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-colors" />
+        <div className="absolute inset-0 bg-black/15 group-hover:bg-black/5 group-active:bg-black/5 transition-colors" />
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="w-16 h-16 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white shadow-2xl group-hover:bg-black/80 group-hover:scale-105 transition-all duration-200">
+          <span className="w-16 h-16 rounded-full bg-black/65 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white shadow-2xl group-hover:bg-black/80 group-active:bg-black/80 group-hover:scale-105 group-active:scale-105 transition-all duration-200">
             <Play size={26} className="translate-x-0.5 fill-white" />
           </span>
         </div>
@@ -2147,11 +2148,12 @@ function StudioLocalPlayer({ src, poster, title, fallbackSrc }: StudioLocalPlaye
 }
 
 /** Unified on-site 16:9 YouTube poster player for horizontal showcase spots:
- *  - Before click: crisp poster + classic red YouTube play button + silky hover zoom
+ *  - Desktop hover + mobile touch listeners (iOS/Android instant red play button + zoom feedback)
  *  - After click: loads live youtube-nocookie iframe with autoplay */
 function StudioYouTubePoster({ videoId, poster, title }: { videoId: string; poster: string; title: string }) {
   const [started, setStarted] = useState(false);
   const [imgSrc, setImgSrc] = useState(poster);
+  const [isActive, setIsActive] = useState(false);
 
   if (started) {
     return (
@@ -2169,6 +2171,15 @@ function StudioYouTubePoster({ videoId, poster, title }: { videoId: string; post
     <button
       type="button"
       onClick={() => setStarted(true)}
+      onTouchStart={() => setIsActive(true)}
+      onTouchEnd={() => setIsActive(false)}
+      onTouchCancel={() => setIsActive(false)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") setIsActive(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") setIsActive(false);
+      }}
       aria-label={`Play ${title}`}
       className="group absolute inset-0 w-full h-full bg-black overflow-hidden cursor-pointer focus:outline-none"
     >
@@ -2177,11 +2188,23 @@ function StudioYouTubePoster({ videoId, poster, title }: { videoId: string; post
         alt={title}
         decoding="async"
         onError={() => setImgSrc(`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`)}
-        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] group-active:scale-[1.03] ${
+          isActive ? "scale-[1.03]" : "scale-100"
+        }`}
       />
-      <div className="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition-colors duration-300" />
+      <div
+        className={`absolute inset-0 transition-colors duration-300 group-hover:bg-black/5 group-active:bg-black/5 ${
+          isActive ? "bg-black/5" : "bg-black/15"
+        }`}
+      />
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="w-[68px] h-[48px] rounded-[12px] bg-[#212121]/85 group-hover:bg-[#FF0000] flex items-center justify-center shadow-2xl group-hover:scale-105 transition-all duration-200">
+        <span
+          className={`w-[68px] h-[48px] rounded-[12px] flex items-center justify-center transition-all duration-200 group-hover:bg-[#FF0000] group-active:bg-[#FF0000] group-hover:scale-105 group-active:scale-105 group-hover:shadow-[0_0_24px_rgba(255,0,0,0.55)] group-active:shadow-[0_0_24px_rgba(255,0,0,0.55)] ${
+            isActive
+              ? "bg-[#FF0000] scale-105 shadow-[0_0_24px_rgba(255,0,0,0.55)]"
+              : "bg-[#212121]/85 shadow-2xl"
+          }`}
+        >
           <svg viewBox="0 0 24 24" className="w-7 h-7 fill-white translate-x-[1px]" aria-hidden="true">
             <path d="M8 5v14l11-7z" />
           </svg>
