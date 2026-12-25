@@ -2809,6 +2809,7 @@ export function StudioClient() {
   const [isSimulating, setIsSimulating] = useState(false);
   const [simProgress, setSimProgress] = useState(0);
   const [show4WorldsSkill, setShow4WorldsSkill] = useState(false);
+  const [showStatLockedPipeline, setShowStatLockedPipeline] = useState(false);
   const [copied4WorldsSkill, setCopied4WorldsSkill] = useState(false);
   const [copiedContactEmail, setCopiedContactEmail] = useState(false);
 
@@ -3149,7 +3150,171 @@ export function StudioClient() {
       {/* ================= TAB 1: COMMERCIAL REEL ================= */}
       {activeTab === "reel" && (
         <section id="commercial-reels" className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-16 sm:space-y-24 relative z-10">
-          
+
+          {/* NEWEST — ORIGINAL IP SERIES 01: STATLOCKED (2D-IN-3D PILOT 01) */}
+          <motion.div
+            id="statlocked-pilot-01"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="bg-[#0A0A0A] border border-[#00E5CC]/25 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden"
+          >
+            <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-center">
+
+              {/* Cinema Player Container */}
+              <div className="w-full lg:w-7/12" onPointerDown={pauseForVideo}>
+                <div className="relative rounded-xl sm:rounded-2xl overflow-hidden border border-[#00E5CC]/30 bg-black shadow-[0_0_40px_rgba(0,229,204,0.2)]">
+                  <div className="relative aspect-video w-full">
+                    <iframe
+                      src="https://www.youtube-nocookie.com/embed/OXsRldIEIrg?rel=0&modestbranding=1&enablejsapi=1"
+                      title="StatLocked Pilot 01 - What If Your Honesty Was Locked at 100%?"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full border-0"
+                    />
+                  </div>
+
+                  <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
+                    <span className="flex items-center gap-1.5 sm:gap-2 text-[#00E5CC]">
+                      <MonitorPlay size={13} /> 4K 30FPS // PURE CODE MASTER
+                    </span>
+                    <span>ZERO AI VIDEO GENERATORS</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Series Breakdown */}
+              <div className="w-full lg:w-5/12 space-y-4 sm:space-y-6">
+                <div>
+                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#00E5CC] font-bold block mb-1">
+                    Original IP Series 01 // StatLocked (2D-in-3D) · Latest
+                  </span>
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
+                    "What If Your Honesty Was Locked at 100%?"
+                  </h3>
+                </div>
+
+                <div className="space-y-3 sm:space-y-4 text-xs sm:text-sm text-white/70">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                      <Sparkles size={14} className="text-[#00E5CC]" /> The Format (Interactive Storytelling)
+                    </h4>
+                    <p className="leading-relaxed">
+                      Our new original animated channel built around audience-voted thought experiments. Every episode traps Pip in one absurd locked rule and ends with an A vs. B dilemma — the top-voted comment decides Episode 1.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                    <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                      <Cpu size={14} className="text-[#FF6600]" /> Deterministic Pipeline (100% Code)
+                    </h4>
+                    <p className="leading-relaxed">
+                      Flat 2D illustrated character cards inside real Three.js 3D sets with custom bilinear InkPass outlines, grounded shadows, syllable-locked speech bubbles, 88 BPM Neo-Soul groove, and -14.2 LUFS Python DSP mastering.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2.5 pt-1">
+                  <a
+                    href="https://youtu.be/OXsRldIEIrg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00E5CC] text-black text-xs font-mono font-bold uppercase tracking-wider hover:brightness-110 transition"
+                  >
+                    <Play size={13} /> Watch &amp; Vote A/B
+                  </a>
+                  <a
+                    href="https://www.youtube.com/@StatLocked"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#00E5CC]/40 text-[#00E5CC] text-xs font-mono font-bold uppercase tracking-wider hover:bg-[#00E5CC]/10 transition"
+                  >
+                    @StatLocked <ExternalLink size={12} />
+                  </a>
+                </div>
+
+                <div className="pt-1 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Three.js + Remotion</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">2D-in-3D InkPass</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Python DSP (-14.2 LUFS)</span>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Collapsible Pipeline Breakdown: InkPass / NOINK / boxMats() / Pure-Uncut DSP */}
+            <div className="mt-6 pt-5 border-t border-white/10">
+              <button
+                type="button"
+                onClick={() => setShowStatLockedPipeline((v) => !v)}
+                aria-expanded={showStatLockedPipeline}
+                className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-[#00E5CC]/25 text-left transition cursor-pointer"
+              >
+                <span className="flex items-center gap-2.5 text-xs font-mono font-bold uppercase tracking-wider text-[#00E5CC]">
+                  <Terminal size={14} className="shrink-0" />
+                  Inspect Pipeline: InkPass · NOINK · boxMats() · Audio DSP
+                </span>
+                {showStatLockedPipeline ? (
+                  <ChevronUp size={16} className="text-[#00E5CC] shrink-0" />
+                ) : (
+                  <ChevronDown size={16} className="text-white/60 shrink-0" />
+                )}
+              </button>
+
+              <AnimatePresence initial={false}>
+                {showStatLockedPipeline && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 text-xs">
+                      <div className="p-4 rounded-xl bg-black/50 border border-white/10 space-y-1.5">
+                        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#00E5CC]">
+                          01 // InkPass AA Kernel
+                        </div>
+                        <p className="text-white/70 leading-relaxed">
+                          Replaced <code className="text-white/90">NearestFilter</code> with <code className="text-white/90">THREE.LinearFilter</code> + a tight <code className="text-white/90">±0.65px</code> bilinear composite kernel (<code className="text-white/90">#0A0712</code>) to kill stair-step edge crawl on camera moves.
+                        </p>
+                      </div>
+
+                      <div className="p-4 rounded-xl bg-black/50 border border-white/10 space-y-1.5">
+                        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FFB400]">
+                          02 // NOINK Layer Mask
+                        </div>
+                        <p className="text-white/70 leading-relaxed">
+                          Isolates rugs, soft plush props, grazing window mullions, and 16-segment ceramic mugs from screen-space edge detection — eliminating blotches, shimmer, and z-fighting flicker.
+                        </p>
+                      </div>
+
+                      <div className="p-4 rounded-xl bg-black/50 border border-white/10 space-y-1.5">
+                        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF6600]">
+                          03 // boxMats() Borders
+                        </div>
+                        <p className="text-white/70 leading-relaxed">
+                          Bakes aspect-exact <code className="text-white/90">#0A0712</code> borders per face onto laptops, marble bars, and counters with <code className="text-white/90">receiveShadow=false</code> for razor-sharp cartoon edges and zero shadow crawl.
+                        </p>
+                      </div>
+
+                      <div className="p-4 rounded-xl bg-black/50 border border-white/10 space-y-1.5">
+                        <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#22C55E]">
+                          04 // Pure-Uncut DSP Mix
+                        </div>
+                        <p className="text-white/70 leading-relaxed">
+                          Decodes raw narration whole (zero comb-filtering de-esser or chunk slicing), locks an 88 BPM Neo-Soul groove at <code className="text-white/90">-11 dB</code> mid-band with sidechain ducking + 23 synced SFX, mastered to <code className="text-white/90">-14.2 LUFS</code>.
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+
           {/* COMMERCIAL 1: REAL ESTATE */}
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
