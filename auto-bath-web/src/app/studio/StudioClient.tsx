@@ -2810,6 +2810,7 @@ export function StudioClient() {
   const [simProgress, setSimProgress] = useState(0);
   const [show4WorldsSkill, setShow4WorldsSkill] = useState(false);
   const [showStatLockedPipeline, setShowStatLockedPipeline] = useState(false);
+  const [showStatLockedEmbed, setShowStatLockedEmbed] = useState(false);
   const [copied4WorldsSkill, setCopied4WorldsSkill] = useState(false);
   const [copiedContactEmail, setCopiedContactEmail] = useState(false);
 
@@ -3166,14 +3167,35 @@ export function StudioClient() {
               <div className="w-full lg:w-7/12" onPointerDown={pauseForVideo}>
                 <div className="relative rounded-xl sm:rounded-2xl overflow-hidden border border-[#00E5CC]/30 bg-black shadow-[0_0_40px_rgba(0,229,204,0.2)]">
                   <div className="relative aspect-video w-full">
-                    <iframe
-                      src="https://www.youtube-nocookie.com/embed/OXsRldIEIrg?rel=0&modestbranding=1&enablejsapi=1"
-                      title="StatLocked Pilot 01 - What If Your Honesty Was Locked at 100%?"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full border-0"
-                    />
+                    {showStatLockedEmbed ? (
+                      <iframe
+                        src="https://www.youtube-nocookie.com/embed/OXsRldIEIrg?autoplay=1&rel=0&modestbranding=1&enablejsapi=1"
+                        title="StatLocked Pilot 01 - What If Your Honesty Was Locked at 100%?"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="absolute inset-0 w-full h-full border-0"
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setShowStatLockedEmbed(true)}
+                        aria-label="Play StatLocked Pilot 01"
+                        className="group absolute inset-0 w-full h-full bg-black overflow-hidden cursor-pointer focus:outline-none"
+                      >
+                        <img
+                          src="/images/studio/statlocked_pilot01_poster.jpg"
+                          alt="StatLocked Pilot 01 - What If Your Honesty Was Locked at 100%?"
+                          decoding="async"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors" />
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black/70 backdrop-blur-sm border-2 border-[#00E5CC]/70 flex items-center justify-center text-[#00E5CC] shadow-[0_0_30px_rgba(0,229,204,0.45)] group-hover:scale-105 group-hover:bg-black/85 transition-all duration-200">
+                            <Play size={30} className="translate-x-0.5 fill-[#00E5CC]" />
+                          </span>
+                        </div>
+                      </button>
+                    )}
                   </div>
 
                   <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/50">
