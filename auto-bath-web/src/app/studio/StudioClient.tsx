@@ -3606,21 +3606,48 @@ export function StudioClient() {
                   </p>
                 </div>
 
-                {/* Free Starter Guide PDF (English Only — Arabic edition lives at /studio/harfen) */}
-                <a
-                  href="/downloads/Code_Video_Starter_Guide_EN.pdf"
-                  download="Code_Video_Starter_Guide_EN.pdf"
-                  className="p-3.5 sm:p-4 rounded-xl bg-[#00E5CC]/10 border border-[#00E5CC]/35 hover:border-[#00E5CC] transition-all flex items-center justify-between gap-3 text-white"
-                >
-                  <div>
-                    <div className="font-mono text-[10px] text-[#00E5CC] font-bold uppercase tracking-wider">Free 2-Page PDF Guide</div>
-                    <div className="font-bold text-sm mt-0.5">Code-Video Starter Guide — 3 Steps + 5 Real Bugs + Claude Prompt</div>
+                {/* 4-Stage Engineering Breakdown (Exact Spot 09 Layout!) */}
+                <div className="grid grid-cols-1 gap-3 text-xs sm:text-sm text-white/75">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#00E5CC]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#00E5CC] uppercase tracking-wider flex items-center gap-2">
+                      <Layers size={14} /> Stage 01 · Zoomed Before/After Bug Proof (Pip Pilot 01)
+                    </h4>
+                    <p className="leading-relaxed">
+                      Side-by-side zoomed crops from our real <strong className="text-white">StatLocked Pilot 01</strong> render show a guard&apos;s sleeve clipping through a closed door (<code className="text-white/90">door &ge; 50%</code> fix) and YouTube&apos;s play bar crowding A/B buttons (<code className="text-white/90">58px &rarr; 132px</code> safe zone).
+                    </p>
                   </div>
-                  <Download size={18} className="text-[#00E5CC] shrink-0" />
-                </a>
 
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#38BDF8]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#38BDF8] uppercase tracking-wider flex items-center gap-2">
+                      <Cpu size={14} /> Stage 02 · Claude Plugins &rarr; Card Flow &amp; Clean Voice
+                    </h4>
+                    <p className="leading-relaxed">
+                      Shows beginners how <strong className="text-white">Playwright</strong>, <strong className="text-white">Context7</strong>, and <strong className="text-white">TS + FFmpeg QA</strong> plug straight into the <code className="text-white/90">Card &rarr; Plugins &rarr; Stills &rarr; 4K</code> loop alongside a clean uncut voice timeline.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#10B981]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#10B981] uppercase tracking-wider flex items-center gap-2">
+                      <Film size={14} /> Stage 03 · 3-Step Tonight Starter Roadmap
+                    </h4>
+                    <p className="leading-relaxed">
+                      Install Remotion with Claude Code (<code className="text-white/90">FREE</code>), pin cuts to a clean raw voice file (<code className="text-white/90">1 FILE</code>), and verify zoomed stills first (<code className="text-white/90">5 SEC</code> saves 6 hours of bad video) with word-locked step highlights.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#FFB400]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#FFB400] uppercase tracking-wider flex items-center gap-2">
+                      <Volume2 size={14} /> Stage 04 · Full-Bleed Oscilloscope &amp; House Audio v3
+                    </h4>
+                    <p className="leading-relaxed">
+                      Unboxed edge-to-edge <code className="text-white/90">10ms</code> voice oscilloscope, animated YouTube sonar play badge, Ep01-matched Einstein pose continuity (zero fake loupe pop-in), and <code className="text-white/90">-14.3 LUFS</code> broadcast mastering with zero synthetic ticks.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Unified Studio Signature Actions (Exact Spot 09 Order!) */}
                 <StudioActionBar
-                  commissionLabel="Commission Code-Video Reel"
+                  commissionLabel="Commission Similar Pipeline"
                   youtubeUrl="https://youtube.com/shorts/Elc04c9WG58"
                   downloadHref="/einstein_lab_ep02_en.mp4"
                   downloadName="Einstein_Lab_Ep02_DualStyle_EN_1080p.mp4"
@@ -3631,12 +3658,22 @@ export function StudioClient() {
                       className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/8 border border-white/25 text-white font-mono text-xs font-bold uppercase tracking-wider hover:border-[#00E5CC]/60 hover:text-[#00E5CC] transition-all"
                     >
                       <Terminal size={13} />
-                      {showEp02Resources ? "Hide Prompt & Skills" : "Starter Prompt & Skills"}
+                      {showEp02Resources ? "Hide Pipeline Skill" : "Load Pipeline Skill"}
                       {showEp02Resources ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
                     </button>
                   }
                 />
 
+                {/* Tech Pill Tags Row (Exact Spot 09 Style!) */}
+                <div className="flex flex-wrap gap-2 text-[10px] sm:text-xs font-mono text-white/60">
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Remotion 4.0 + Three.js</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Claude Plugins QA</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Unboxed 10ms OSC</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">House Audio v3</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">-14.3 LUFS Master</span>
+                </div>
+
+                {/* Expandable Pipeline Skill, Starter Prompt & Free EN PDF Drawer */}
                 <AnimatePresence initial={false}>
                   {showEp02Resources && (
                     <motion.div
@@ -3647,41 +3684,43 @@ export function StudioClient() {
                       className="overflow-hidden"
                     >
                       <div className="mt-3 rounded-2xl bg-[#05080D] border border-[#00E5CC]/30 p-4 sm:p-5 space-y-4">
-                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/10">
-                          <span className="text-[11px] font-mono text-[#FFB400] font-bold uppercase tracking-wider flex items-center gap-2">
-                            <Sparkles size={13} /> Copy-Paste Claude Code Starter Prompt
-                          </span>
-                          <button
-                            type="button"
-                            onClick={handleCopyStarterPrompt}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFB400] text-black font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-[#FFB400]/90 transition-all"
-                          >
-                            {copiedStarterPrompt ? <CheckCircle2 size={13} /> : <Copy size={13} />}
-                            {copiedStarterPrompt ? "Copied Prompt!" : "Copy Prompt"}
-                          </button>
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+                          <div>
+                            <div className="flex items-center gap-2 text-[11px] font-mono text-[#00E5CC] font-bold uppercase tracking-wider">
+                              <Terminal size={13} /> .agent/skills/einstein-lab-technical-breakdown/SKILL.md
+                            </div>
+                            <p className="text-[11px] font-mono text-white/50 mt-0.5">
+                              Claude Code &middot; Remotion 4.0 &middot; Three.js GLSL &middot; House Audio Engine v3
+                            </p>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={handleCopyStarterPrompt}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFB400] text-black font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-[#FFB400]/90 transition-all"
+                            >
+                              {copiedStarterPrompt ? <CheckCircle2 size={13} /> : <Copy size={13} />}
+                              {copiedStarterPrompt ? "Copied Prompt" : "Copy Prompt"}
+                            </button>
+                            <a
+                              href="/downloads/Code_Video_Starter_Guide_EN.pdf"
+                              download="Code_Video_Starter_Guide_EN.pdf"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#00E5CC]/15 border border-[#00E5CC]/45 text-[#00E5CC] font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-[#00E5CC]/25 transition-all"
+                            >
+                              <Download size={13} /> Free PDF Guide
+                            </a>
+                            <a
+                              href="/downloads/einstein-lab-technical-breakdown-SKILL.md"
+                              download="einstein-lab-technical-breakdown-SKILL.md"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-white/85 font-mono text-[11px] font-medium uppercase tracking-wider hover:text-white hover:border-white/30 transition-all"
+                            >
+                              <Download size={13} /> Download SKILL.md
+                            </a>
+                          </div>
                         </div>
-                        <pre className="rounded-xl bg-black/80 border border-white/10 p-3 text-[11px] font-mono text-[#E2E8F0] leading-relaxed whitespace-pre-wrap">
+                        <pre className="rounded-xl bg-black/80 border border-white/10 p-3.5 text-[11px] font-mono text-[#E2E8F0] leading-relaxed whitespace-pre-wrap">
                           {BEGINNER_STARTER_PROMPT}
                         </pre>
-
-                        <div className="pt-1">
-                          <div className="text-[11px] font-mono text-[#00E5CC] font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
-                            <Terminal size={13} /> Related Episode Skill (SKILL.md)
-                          </div>
-                          <a
-                            href="/downloads/einstein-lab-technical-breakdown-SKILL.md"
-                            download="einstein-lab-technical-breakdown-SKILL.md"
-                            className="rounded-xl bg-white/[0.03] border border-white/10 hover:border-[#00E5CC]/45 p-3.5 flex items-center justify-between gap-3 transition-all"
-                          >
-                            <div className="min-w-0">
-                              <div className="font-mono text-xs text-white font-bold">einstein-lab-technical-breakdown/SKILL.md</div>
-                              <div className="text-[11px] text-white/60 mt-0.5">
-                                GLSL clay performer · 30fps syllable lip-sync · full-bleed oscilloscope · House Audio Engine v3
-                              </div>
-                            </div>
-                            <Download size={16} className="text-[#00E5CC] shrink-0" />
-                          </a>
-                        </div>
                       </div>
                     </motion.div>
                   )}
