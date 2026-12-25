@@ -47,6 +47,24 @@ export const HARFEN_CHANNEL_CONFIG = {
 
 export const HARFEN_VIDEOS: HarfenVideoItem[] = [
   {
+    id: "einstein-lab-ep02-ar",
+    badgeAr: "جديد · دليل المبتدئين (PDF مجاني)",
+    badgeEn: "NEW · BEGINNER CODE-VIDEO GUIDE (AR)",
+    titleAr: "اعمل فيديوهات 4K بالكود في ٣ خطوات بسيطة (+ PDF مجاني)",
+    titleEn: "Make 4K Videos With Code — 3 Simple Steps (AR + Free PDF)",
+    taglineAr:
+      "بصفر كريدت فيديو AI: مقارنة حقيقية قبل/بعد لأخطاء كرتون Pip، شرح بلاجنز كلود جوه الكارت فلو، أوسيلوسكوب صوتي كامل، وماستر صوت House Engine v3 مع دليل PDF مجاني.",
+    taglineEn:
+      "Zero AI video credits: real StatLocked before/after bug crops, Claude Plugins → Card Flow diagram, full-bleed 10ms voice oscilloscope, and House Audio Engine v3 master with free Arabic PDF.",
+    poster: "/images/studio/einstein_lab_ep02_ar_poster.jpg",
+    mp4Url: "/einstein_lab_ep02_ar.mp4",
+    youtubeId: "TaDIZbGLgSg",
+    watchUrl: "https://youtube.com/shorts/TaDIZbGLgSg",
+    duration: "01:08",
+    accent: "#FFB400",
+    tags: ["1080×1920", "House Audio v3", "Claude Plugins", "Free PDF"],
+  },
+  {
     id: "einstein-lab-4worlds-ar",
     badgeAr: "جديد · معمل أينشتاين 4K بالكود",
     badgeEn: "NEW · EINSTEIN LAB 4K (AR)",
@@ -171,6 +189,17 @@ export const HARFEN_VIDEOS: HarfenVideoItem[] = [
 ];
 
 export const HARFEN_PORTAL_UPDATES: HarfenPortalUpdate[] = [
+  {
+    version: "v1.5",
+    date: "Dec 2026",
+    titleAr: "حلقة أينشتاين للمبتدئين بالكود (عربي) + دليل البداية المجاني PDF",
+    titleEn: "Released Arabic Beginner Code-Video Guide (Ep. 02) + Free Arabic PDF",
+    detailAr:
+      "أضفنا حلقة الـ 3 خطوات بالكود بصوت أينشتاين المصري (تزامن كامل مع فترات الصمت الحقيقية + قبل وبعد من كرتون Pip + شرح بلاجنز كلود) مع ملف دليل البداية المجاني PDF للتحميل المباشر.",
+    detailEn:
+      "Added EinsteinLab Ep. 02 (Arabic) with silence-locked phrase sync, real Pip before/after crops, Claude Plugins flow card, animated YouTube sonar badge & direct Arabic Starter Guide PDF download.",
+    status: "live",
+  },
   {
     version: "v1.4",
     date: "Dec 2026",

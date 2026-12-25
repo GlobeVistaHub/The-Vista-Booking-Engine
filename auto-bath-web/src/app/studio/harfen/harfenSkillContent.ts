@@ -176,3 +176,76 @@ Build scroll-stopping educational, comedic, and service-showcase vertical reels 
 - Use vertical whiteboard scrolling when showing Input -> Process -> Live Result pipelines, zoom-out architecture reveals, or interactive UI picks.
 - Bonus Proof Beat: Run a 3-second real working screen recording inside a tilted perspective(1200px) 3D glass device frame right after the Act 3 contrast flip with floating 3D metrics.
 `;
+
+export const EINSTEIN_EP02_SKILL_AR_META = {
+  slug: "einstein-lab-technical-breakdown",
+  fileName: "einstein-lab-technical-breakdown-SKILL.md",
+  targetPath: ".agent/skills/einstein-lab-technical-breakdown/SKILL.md",
+  compatibility: "Claude Code · Remotion 4.0 · Three.js GLSL · House Audio v3",
+  pdfHref: "/downloads/Code_Video_Starter_Guide_AR.pdf",
+  pdfName: "Code_Video_Starter_Guide_AR.pdf",
+  summaryAr:
+    "المهارة اللي بنينا بيها حلقة أينشتاين للمبتدئين (Ep. 02) بالكود: فحص أخطاء Pip قبل وبعد بالزووم، شرح بلاجنز كلود جوه الكارت فلو، أوسيلوسكوب صوتي كامل بدون كارت، تزامن عربي دقيق مع فترات الصمت الحقيقية، وماستر صوت House Audio Engine v3 مع دليل PDF عربي مجاني.",
+  summaryEn:
+    "Exact skill behind EinsteinLab Ep. 02: zoomed real Pip before/after crops, Claude Plugins → Card Flow diagram, unboxed full-bleed 10ms voice oscilloscope, silence-locked Cairo Arabic cues, House Audio Engine v3 (-14.5 LUFS), plus the free 2-page Arabic Starter Guide PDF.",
+} as const;
+
+export const EINSTEIN_EP02_GUIDE_STEPS: SkillGuideStep[] = [
+  {
+    step: "01",
+    titleAr: "سطّب Remotion + حمل دليل الـ PDF العربي",
+    titleEn: "Install Remotion & Grab the Free Arabic PDF",
+    bodyAr:
+      "اعمل فولدر مشروع نضيف وشغّل Remotion Studio محلياً، وحمّل ملف دليل البداية المجاني (صفحتين بالعربي + ٥ أخطاء حقيقية من Pip).",
+    bodyEn:
+      "Start a clean Remotion folder locally and download the free 2-page Arabic Starter Guide PDF covering 5 real Pilot 01 lessons.",
+    snippet: "npx create-video@latest my-first-reel && cd my-first-reel && npm run dev",
+  },
+  {
+    step: "02",
+    titleAr: "انسخ برومبت البداية الجاهز في Claude Code",
+    titleEn: "Paste the 15-Second Starter Prompt in Claude Code",
+    bodyAr:
+      "ابدأ بريل ١٥ ثانية بسيط (هوك + إثبات واحد + CTA) مع مراجعة ٣ صور ثابتة الأول قبل ما ترندر الفيديو كله.",
+    bodyEn:
+      "Run a focused 15-second vertical prototype first (Hook + Proof + CTA) and inspect 3 still frames before rendering full MP4.",
+    snippet:
+      "Build a 15-second vertical (1080x1920, 30fps) Remotion composition called MyFirstReel. Split into 3 beats: Hook (0-3s), Proof (3-11s), CTA (11-15s). Add 1.045x->1.00x punch-in frames 0-18. Keep text above y=1600px. Use spring physics, zero CSS transitions. Output 3 still commands first before full render.",
+  },
+  {
+    step: "03",
+    titleAr: "راجع صور ثابتة زووم + صوت House Engine v3",
+    titleEn: "Inspect Zoomed Stills & Master Clean Audio",
+    bodyAr:
+      "ما تقصّش الصوت الخام! حافظ على التوقيت الطبيعي للفواصل الصامتة، واتأكد من ثبات الشفايف والحواف قبل الرندر بكارت واحد.",
+    bodyEn:
+      "Never chop warm raw narration. Pin cuts directly inside real breath silences and render safely on single-GPU setups.",
+    snippet: "npx remotion render remotion_studio/index.tsx EinsteinLabEp02AR out/AR_1080p.mp4 --gl=angle --concurrency=1 --crf=16",
+  },
+];
+
+export const EINSTEIN_EP02_SKILL_MARKDOWN_RAW = `---
+name: einstein-lab-technical-breakdown
+description: Architect, script, render, and ship 9:16 1080p/4K programmatic pipeline-breakdown reels starring the GLSL normal-map relit clay Einstein performer—combining 30fps syllable lip-sync, eye-band isolated blinking, unboxed voice oscilloscope, Claude Plugins Card Flow, silence-locked Arabic sync, and House Audio Engine v3 (-14.5 LUFS).
+---
+
+# Einstein Lab Ep. 02 — Beginner Code-Video Breakdown (Arabic Hub)
+
+## 1. Visual & Pose Continuity Rules
+- Keep exact Ep01 pose continuity (NO fake-lens pop-ins): hook pose1->5, stage1 pose6->2, stage2 locked pose4->4 (loupe held cleanly), stage3 pose5->6, cta pose1->6.
+- Render the 10ms voice oscilloscope FULL-BLEED (x=0..1080, NO dark rectangle card) directly above the boosted brand bar (safe above y=1620px).
+- Eliminate text reveal jitter: zero fractional scale() on text cards or inline subtitle words; use integer translate3d + color/glow highlight + backfaceVisibility: "hidden".
+- Protect mixed Arabic/English phrases ("Claude Code", "Stat Locked") with NBSP + unicodeBidi: "isolate" + whiteSpace: "nowrap".
+
+## 2. Exact Silence-Locked Audio Sync (Arabic & English)
+- Never guess Arabic beat cuts via character-length heuristics. Extract exact spoken phrase timestamps from the raw WAV (e.g. Gemini 2.5 Flash audio pass) and lock beat cuts inside real silent breath gaps.
+- House Audio Engine v3 vocal chain: -38 dB downward expander -> surgical zero-phase biquad EQ (80Hz HPF, 262.5/420/522.5Hz notches, -2dB 11.5kHz shelf) -> dual-band STFT ratio de-esser -> FFmpeg broadcast EQ + 3:1 compressor -> 5% plate room -> spectral midrange sidechain ducking (260-3800Hz, -5.8dB, 35ms lookahead) -> -14.0 LUFS / -1.2 dBTP. Zero repeated synthetic zap/pop ticks.
+
+## 3. Free Starter Prompt (Copy-Paste into Claude Code)
+Build a 15-second vertical (1080x1920, 30fps) Remotion composition called MyFirstReel.
+1. Split into 3 clear beats: Hook (0-3s), One Proof Visual (3-11s), Simple CTA (11-15s).
+2. Add a subtle 1.045x to 1.00x punch-in during frames 0-18 so the opening grabs attention.
+3. Keep all important text and buttons above y=1600px (safe for Shorts/Reels UI).
+4. Use spring physics for card entrances and zero CSS transitions (frame-deterministic!).
+5. Do NOT render the full video yet — output commands to render 3 still frames for my review.
+`;

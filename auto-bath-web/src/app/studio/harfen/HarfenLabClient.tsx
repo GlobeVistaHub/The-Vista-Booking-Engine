@@ -29,6 +29,9 @@ import {
 } from "./harfenCatalog";
 import {
   AR_TO_EN_ADAPTATION,
+  EINSTEIN_EP02_GUIDE_STEPS,
+  EINSTEIN_EP02_SKILL_AR_META,
+  EINSTEIN_EP02_SKILL_MARKDOWN_RAW,
   FOUR_WORLDS_GUIDE_STEPS,
   FOUR_WORLDS_SKILL_AR_META,
   SKILL_GUIDE_STEPS,
@@ -39,7 +42,7 @@ import { FOUR_WORLDS_SKILL_MARKDOWN_RAW } from "../fourWorldsSkillContent";
 
 type Lang = "ar" | "en";
 type SkillTab = "guide" | "skill" | "adapt";
-type SkillPackId = "harfen" | "fourWorlds";
+type SkillPackId = "ep02" | "fourWorlds" | "harfen";
 
 function YouTubeBadgeIcon({ size = 16, inverted = false }: { size?: number; inverted?: boolean }) {
   return (
@@ -66,7 +69,7 @@ function YouTubeBadgeIcon({ size = 16, inverted = false }: { size?: number; inve
  */
 export default function HarfenLabClient() {
   const [lang, setLang] = useState<Lang>("ar");
-  const [activeSkillPack, setActiveSkillPack] = useState<SkillPackId>("fourWorlds");
+  const [activeSkillPack, setActiveSkillPack] = useState<SkillPackId>("ep02");
   const [activeTab, setActiveTab] = useState<SkillTab>("guide");
   const [adaptFocus, setAdaptFocus] = useState<"ar" | "en">("ar");
   const [copiedSkill, setCopiedSkill] = useState(false);
@@ -87,11 +90,23 @@ export default function HarfenLabClient() {
 
   const isAr = lang === "ar";
   const currentMeta =
-    activeSkillPack === "fourWorlds" ? FOUR_WORLDS_SKILL_AR_META : SKILL_README_META;
+    activeSkillPack === "ep02"
+      ? EINSTEIN_EP02_SKILL_AR_META
+      : activeSkillPack === "fourWorlds"
+      ? FOUR_WORLDS_SKILL_AR_META
+      : SKILL_README_META;
   const currentSteps =
-    activeSkillPack === "fourWorlds" ? FOUR_WORLDS_GUIDE_STEPS : SKILL_GUIDE_STEPS;
+    activeSkillPack === "ep02"
+      ? EINSTEIN_EP02_GUIDE_STEPS
+      : activeSkillPack === "fourWorlds"
+      ? FOUR_WORLDS_GUIDE_STEPS
+      : SKILL_GUIDE_STEPS;
   const currentMarkdown =
-    activeSkillPack === "fourWorlds" ? FOUR_WORLDS_SKILL_MARKDOWN_RAW : SKILL_MARKDOWN_RAW;
+    activeSkillPack === "ep02"
+      ? EINSTEIN_EP02_SKILL_MARKDOWN_RAW
+      : activeSkillPack === "fourWorlds"
+      ? FOUR_WORLDS_SKILL_MARKDOWN_RAW
+      : SKILL_MARKDOWN_RAW;
 
   async function handleCopySkill() {
     try {
@@ -109,7 +124,9 @@ export default function HarfenLabClient() {
     const a = document.createElement("a");
     a.href = url;
     a.download =
-      activeSkillPack === "fourWorlds"
+      activeSkillPack === "ep02"
+        ? "einstein-lab-technical-breakdown-SKILL.md"
+        : activeSkillPack === "fourWorlds"
         ? "four-living-worlds-pipeline-SKILL.md"
         : "harfen-spatial-reels-SKILL.md";
     document.body.appendChild(a);
@@ -231,6 +248,17 @@ export default function HarfenLabClient() {
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <button
                   type="button"
+                  onClick={() => setActiveSkillPack("ep02")}
+                  className={`px-3 py-1 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
+                    activeSkillPack === "ep02"
+                      ? "bg-[#FFB400] text-black shadow-[0_0_14px_rgba(255,180,0,0.35)]"
+                      : "bg-white/5 border border-white/15 text-[#A8B5C6] hover:text-white"
+                  }`}
+                >
+                  {isAr ? "01 · أينشتاين للمبتدئين + PDF (الجديد)" : "01 · Einstein Ep. 02 + PDF (New)"}
+                </button>
+                <button
+                  type="button"
                   onClick={() => setActiveSkillPack("fourWorlds")}
                   className={`px-3 py-1 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
                     activeSkillPack === "fourWorlds"
@@ -238,18 +266,18 @@ export default function HarfenLabClient() {
                       : "bg-white/5 border border-white/15 text-[#A8B5C6] hover:text-white"
                   }`}
                 >
-                  {isAr ? "01 · بايبلاين 4 عوالم (الجديد)" : "01 · 4-Worlds Pipeline (New)"}
+                  {isAr ? "02 · بايبلاين 4 عوالم" : "02 · 4-Worlds Pipeline"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveSkillPack("harfen")}
                   className={`px-3 py-1 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
                     activeSkillPack === "harfen"
-                      ? "bg-[#FFB400] text-black shadow-[0_0_14px_rgba(255,180,0,0.35)]"
+                      ? "bg-[#FF2E93] text-white shadow-[0_0_14px_rgba(255,46,147,0.35)]"
                       : "bg-white/5 border border-white/15 text-[#A8B5C6] hover:text-white"
                   }`}
                 >
-                  {isAr ? "02 · ريلز 2D + 3D التفاعلية" : "02 · Harfen Spatial Reels"}
+                  {isAr ? "03 · ريلز 2D + 3D التفاعلية" : "03 · Harfen Spatial Reels"}
                 </button>
               </div>
               <div className="flex items-center gap-2 text-xs font-mono text-[#FFB400]">
@@ -257,7 +285,11 @@ export default function HarfenLabClient() {
                 <span dir="ltr">{currentMeta.targetPath}</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
-                {activeSkillPack === "fourWorlds"
+                {activeSkillPack === "ep02"
+                  ? isAr
+                    ? "مهارة حلقة أينشتاين للمبتدئين بالكود (PDF عربي + البرومبت)"
+                    : "EinsteinLab Ep. 02 Skill (Arabic PDF + Starter Prompt)"
+                  : activeSkillPack === "fourWorlds"
                   ? isAr
                     ? "مهارة الـ 4 عوالم 3D بالكود · Blender → Remotion"
                     : "4 Living Worlds Pipeline Skill (Blender → Remotion)"
@@ -268,6 +300,16 @@ export default function HarfenLabClient() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {activeSkillPack === "ep02" && (
+                <a
+                  href={EINSTEIN_EP02_SKILL_AR_META.pdfHref}
+                  download={EINSTEIN_EP02_SKILL_AR_META.pdfName}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-[#FFB400] text-black hover:bg-white transition-all shadow-[0_0_16px_rgba(255,180,0,0.3)]"
+                >
+                  <Download size={14} />
+                  <span>{isAr ? "تحميل دليل PDF عربي" : "Download Arabic PDF"}</span>
+                </a>
+              )}
               <button
                 type="button"
                 onClick={handleCopySkill}

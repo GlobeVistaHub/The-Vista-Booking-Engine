@@ -3557,7 +3557,7 @@ export function StudioClient() {
             </p>
           </div>
 
-          {/* ================= SPOT 12 (NEWEST): EINSTEIN LAB EP. 02 — EN BEGINNER CODE-VIDEO GUIDE ================= */}
+          {/* ================= SPOT 11 (NEWEST): EINSTEIN LAB EP. 02 — BEGINNER CODE-VIDEO GUIDE ================= */}
           <motion.div
             id="einstein-lab-ep02-en"
             initial={{ opacity: 0, y: 40 }}
@@ -3566,7 +3566,7 @@ export function StudioClient() {
             transition={{ duration: 0.7 }}
             className="bg-[#0A0A0A] border border-[#00E5CC]/40 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden"
           >
-            <div className="flex flex-col lg:flex-row-reverse gap-6 sm:gap-10 items-start">
+            <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-start">
 
               {/* Vertical 9:16 On-Site HTML5 Player */}
               <div className="w-full lg:w-5/12 flex justify-center lg:sticky lg:top-24" onPointerDown={pauseForVideo}>
@@ -3592,10 +3592,10 @@ export function StudioClient() {
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-1.5">
                     <span className="px-2 py-0.5 rounded bg-[#00E5CC]/15 border border-[#00E5CC]/40 text-[#00E5CC] text-[10px] font-mono font-bold uppercase tracking-wider">
-                      New · Beginner Guide (EN)
+                      New · Beginner Guide
                     </span>
                     <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#FFB400] font-bold">
-                      Vertical Spot 12 // EinsteinLab Ep. 02
+                      Vertical Spot 11 // EinsteinLab Ep. 02
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
@@ -3606,35 +3606,22 @@ export function StudioClient() {
                   </p>
                 </div>
 
-                {/* Free Bilingual Starter Guide PDFs + Reusable Skills Quick Row */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-                  <a
-                    href="/downloads/Code_Video_Starter_Guide_EN.pdf"
-                    download="Code_Video_Starter_Guide_EN.pdf"
-                    className="p-3.5 rounded-xl bg-[#00E5CC]/10 border border-[#00E5CC]/35 hover:border-[#00E5CC] transition-all flex items-center justify-between gap-2 text-white"
-                  >
-                    <div>
-                      <div className="font-mono text-[10px] text-[#00E5CC] font-bold uppercase tracking-wider">Free 2-Page PDF (EN)</div>
-                      <div className="font-bold text-sm mt-0.5">Code-Video Starter Guide</div>
-                    </div>
-                    <Download size={16} className="text-[#00E5CC] shrink-0" />
-                  </a>
-                  <a
-                    href="/downloads/Code_Video_Starter_Guide_AR.pdf"
-                    download="Code_Video_Starter_Guide_AR.pdf"
-                    className="p-3.5 rounded-xl bg-[#FFB400]/10 border border-[#FFB400]/35 hover:border-[#FFB400] transition-all flex items-center justify-between gap-2 text-white"
-                  >
-                    <div>
-                      <div className="font-mono text-[10px] text-[#FFB400] font-bold uppercase tracking-wider">Free 2-Page PDF (AR)</div>
-                      <div className="font-bold text-sm mt-0.5">دليل البداية المجاني بالكود</div>
-                    </div>
-                    <Download size={16} className="text-[#FFB400] shrink-0" />
-                  </a>
-                </div>
+                {/* Free Starter Guide PDF (English Only — Arabic edition lives at /studio/harfen) */}
+                <a
+                  href="/downloads/Code_Video_Starter_Guide_EN.pdf"
+                  download="Code_Video_Starter_Guide_EN.pdf"
+                  className="p-3.5 sm:p-4 rounded-xl bg-[#00E5CC]/10 border border-[#00E5CC]/35 hover:border-[#00E5CC] transition-all flex items-center justify-between gap-3 text-white"
+                >
+                  <div>
+                    <div className="font-mono text-[10px] text-[#00E5CC] font-bold uppercase tracking-wider">Free 2-Page PDF Guide</div>
+                    <div className="font-bold text-sm mt-0.5">Code-Video Starter Guide — 3 Steps + 5 Real Bugs + Claude Prompt</div>
+                  </div>
+                  <Download size={18} className="text-[#00E5CC] shrink-0" />
+                </a>
 
                 <StudioActionBar
                   commissionLabel="Commission Code-Video Reel"
-                  youtubeUrl="https://youtu.be/OXsRldIEIrg"
+                  youtubeUrl="https://youtube.com/shorts/Elc04c9WG58"
                   downloadHref="/einstein_lab_ep02_en.mp4"
                   downloadName="Einstein_Lab_Ep02_DualStyle_EN_1080p.mp4"
                   extra={
@@ -3679,122 +3666,26 @@ export function StudioClient() {
 
                         <div className="pt-1">
                           <div className="text-[11px] font-mono text-[#00E5CC] font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
-                            <Terminal size={13} /> Reusable Studio Agent Skills (SKILL.md)
+                            <Terminal size={13} /> Related Episode Skill (SKILL.md)
                           </div>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            {[
-                              { name: "einstein-lab-technical-breakdown", desc: "GLSL clay performer + 30fps lip-sync + House Audio", href: "/downloads/einstein-lab-technical-breakdown-SKILL.md" },
-                              { name: "claude-animation-skill", desc: "2D bean-head cartoons in painted 3D worlds", href: "/downloads/claude-animation-skill-SKILL.md" },
-                              { name: "four-living-worlds-pipeline", desc: "Blender Cycles + EEVEE 4-world dive-through", href: "/downloads/four-living-worlds-pipeline-SKILL.md" },
-                              { name: "programmatic-3d-cinema", desc: "Zero-credit 3D cinema, match-cuts & DSP", href: "/downloads/programmatic-3d-cinema-SKILL.md" },
-                              { name: "harfen-spatial-reels", desc: "Infinite whiteboard spatial reels + Signal Conductor", href: "/downloads/harfen-spatial-reels-SKILL.md" },
-                            ].map((sk) => (
-                              <a
-                                key={sk.name}
-                                href={sk.href}
-                                download={`${sk.name}-SKILL.md`}
-                                className="rounded-xl bg-white/[0.03] border border-white/10 hover:border-[#00E5CC]/45 p-3 flex items-center justify-between gap-2 transition-all"
-                              >
-                                <div className="min-w-0">
-                                  <div className="font-mono text-[11px] text-white font-bold truncate">{sk.name}</div>
-                                  <div className="text-[11px] text-white/55 truncate">{sk.desc}</div>
-                                </div>
-                                <Download size={14} className="text-[#00E5CC] shrink-0" />
-                              </a>
-                            ))}
-                          </div>
+                          <a
+                            href="/downloads/einstein-lab-technical-breakdown-SKILL.md"
+                            download="einstein-lab-technical-breakdown-SKILL.md"
+                            className="rounded-xl bg-white/[0.03] border border-white/10 hover:border-[#00E5CC]/45 p-3.5 flex items-center justify-between gap-3 transition-all"
+                          >
+                            <div className="min-w-0">
+                              <div className="font-mono text-xs text-white font-bold">einstein-lab-technical-breakdown/SKILL.md</div>
+                              <div className="text-[11px] text-white/60 mt-0.5">
+                                GLSL clay performer · 30fps syllable lip-sync · full-bleed oscilloscope · House Audio Engine v3
+                              </div>
+                            </div>
+                            <Download size={16} className="text-[#00E5CC] shrink-0" />
+                          </a>
                         </div>
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* ================= SPOT 11 (NEW): EINSTEIN LAB EP. 02 — AR ARABIC EDITION ================= */}
-          <motion.div
-            id="einstein-lab-ep02-ar"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="bg-[#0A0A0A] border border-[#FFB400]/35 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden"
-          >
-            <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-start">
-
-              {/* Vertical 9:16 On-Site HTML5 Player (LEFT) */}
-              <div className="w-full lg:w-5/12 flex justify-center lg:sticky lg:top-24" onPointerDown={pauseForVideo}>
-                <div className="relative w-full max-w-[320px] sm:max-w-[350px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#FFB400]/50 bg-black shadow-[0_0_55px_rgba(255,180,0,0.20)]">
-                  <div className="relative aspect-[9/16] w-full bg-[#050505]">
-                    <StudioLocalPlayer
-                      src="/einstein_lab_ep02_ar.mp4"
-                      poster="/images/studio/einstein_lab_ep02_ar_poster.jpg"
-                      title="اعمل فيديوهات 4K بالكود في 3 خطوات (AR)"
-                    />
-                  </div>
-                  <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/55">
-                    <span className="flex items-center gap-1.5 text-[#FFB400]">
-                      <Smartphone size={13} /> 9:16 // ARABIC · ALGENIB
-                    </span>
-                    <span>68.0S // -14.6 LUFS</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Copy (RIGHT) */}
-              <div className="w-full lg:w-7/12 space-y-4 sm:space-y-5">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                    <span className="px-2 py-0.5 rounded bg-[#FFB400]/15 border border-[#FFB400]/40 text-[#FFB400] text-[10px] font-mono font-bold uppercase tracking-wider">
-                      New · Arabic Edition (AR)
-                    </span>
-                    <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#00E5CC] font-bold">
-                      Vertical Spot 11 // Harfen W Laken &times; EinsteinLab Ep. 02
-                    </span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white">
-                    <span dir="rtl" className="inline-block">اعمل فيديوهات 4K بالكود في ٣ خطوات بسيطة</span>
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-white/65 leading-relaxed">
-                    Native Cairo Egyptian narration (<strong className="text-white">Gemini 3.1 Flash TTS Algenib</strong>) with <strong className="text-white">silence-locked phrase alignment</strong> (<code className="text-white/90">0.025s</code> delta across <code className="text-white/90">68.0s</code>), NBSP-protected mixed Arabic/English typography, full <strong className="text-white">Claude Plugins &rarr; Card Flow</strong> diagram, animated YouTube sonar badge, and <strong className="text-white">House Audio Engine v3</strong> (<code className="text-white/90">-14.6 LUFS</code>).
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 gap-3 text-xs sm:text-sm text-white/75">
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#FFB400]/25 space-y-1">
-                    <h4 className="font-mono text-xs font-bold text-[#FFB400] uppercase tracking-wider flex items-center gap-2">
-                      <Layers size={14} /> Exact Real-Silence Sync &amp; Clean Ep01 Pose Continuity
-                    </h4>
-                    <p className="leading-relaxed">
-                      Eliminated the <code className="text-white/90">+3.24s</code> heuristic cut drift using verified phrase timestamps mapped inside real silent breath gaps — and matched Einstein&apos;s exact Ep01 pose transitions (<code className="text-white/90">pose1&rarr;5</code>, <code className="text-white/90">pose6&rarr;2</code>, locked <code className="text-white/90">pose4&rarr;4</code>, <code className="text-white/90">pose5&rarr;6</code>, <code className="text-white/90">pose1&rarr;6</code>) with zero loupe pop-in.
-                    </p>
-                  </div>
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#00E5CC]/25 space-y-1">
-                    <h4 className="font-mono text-xs font-bold text-[#00E5CC] uppercase tracking-wider flex items-center gap-2">
-                      <Volume2 size={14} /> First Live TikTok Signal · 240 Views &amp; 3 Saves in 20 Min
-                    </h4>
-                    <p className="leading-relaxed">
-                      Launched on Friday night prime window (<code className="text-white/90">10:28 PM Cairo</code>) with a bright frame-0 cartoon hook and simple <code className="text-white/90">&laquo;دليل&raquo;</code> PDF trigger — hitting <code className="text-white/90">100%</code> For You Page traffic out of the gate.
-                    </p>
-                  </div>
-                </div>
-
-                <StudioActionBar
-                  commissionLabel="Commission Arabic Tech Reel"
-                  youtubeUrl="https://youtu.be/OXsRldIEIrg"
-                  downloadHref="/einstein_lab_ep02_ar.mp4"
-                  downloadName="Einstein_Lab_Ep02_DualStyle_AR_1080p.mp4"
-                  extra={
-                    <a
-                      href="/downloads/Code_Video_Starter_Guide_AR.pdf"
-                      download="Code_Video_Starter_Guide_AR.pdf"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#FFB400]/15 border border-[#FFB400]/45 text-[#FFB400] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#FFB400]/25 transition-all"
-                    >
-                      <Download size={13} /> Arabic PDF Guide
-                    </a>
-                  }
-                />
               </div>
             </div>
           </motion.div>
@@ -5148,7 +5039,7 @@ export function StudioClient() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#FFB400]/15 hover:bg-[#FFB400]/25 active:bg-[#FFB400]/35 border border-[#FFB400]/45 text-[#FFB400] hover:text-white active:text-white px-7 sm:px-8 py-3.5 sm:py-4.5 rounded-full font-bold uppercase tracking-widest text-xs sm:text-sm hover:shadow-[0_0_35px_rgba(255,180,0,0.4)] active:scale-95 transition-all whitespace-nowrap min-h-[48px]"
             >
               <Sparkles size={15} className="text-[#FFB400]" />
-              <span>Harfen Lab · مهارات 2D+3D</span>
+              <span>Harfen Lab · Arabic Hub</span>
             </Link>
 
             {/* VIRAL HYBRID MOTION ENGINE SHOWCASE */}
