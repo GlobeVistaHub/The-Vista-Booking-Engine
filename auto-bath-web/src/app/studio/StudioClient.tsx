@@ -2879,9 +2879,28 @@ export function StudioClient() {
   const [show4WorldsSkill, setShow4WorldsSkill] = useState(false);
   const [showStatLockedPipeline, setShowStatLockedPipeline] = useState(false);
   const [showEp02Resources, setShowEp02Resources] = useState(false);
+  const [showWalk10Resources, setShowWalk10Resources] = useState(false);
   const [copiedStarterPrompt, setCopiedStarterPrompt] = useState(false);
+  const [copiedWalk10Prompt, setCopiedWalk10Prompt] = useState(false);
   const [copied4WorldsSkill, setCopied4WorldsSkill] = useState(false);
   const [copiedContactEmail, setCopiedContactEmail] = useState(false);
+
+  const WALK10_STARTER_PROMPT = `Build a 12-second vertical (1080x1920, 30fps, 360 frames) Remotion + React Three Fiber composition called Walk10Styles.
+1. Load a single skinned GLB walk cycle (Walk_Loop) deterministically with mixer.setTime(fr / fps) inside useLayoutEffect.
+2. Cycle through 10 distinct styles every 36 frames (1.2s): Blueprint CAD, Terminal ASCII, PS1/PS2 Retro, Spider-Verse 2.5D, Cyberpunk Neon, Chalkboard Sketch, Pop-Art Comic, Voxel Grid, Tactile Claymation, and Cinematic Studio 3D.
+3. Step ONLY the character time on stop-motion styles (15fps PS2, 12fps Spider-Verse/Chalk/Pop-Art, 8fps Clay) while keeping the 3-preset harmonic camera smooth at 30fps.
+4. Route every style through one EffectComposer + Uber GLSL ShaderPass (Sobel ink, ASCII atlas, Ben-Day halftones, 12-tap neon bloom, ACES filmic + horizontal anamorphic flare) with --concurrency=1 --gl=angle.
+5. Do NOT render the full video yet — output commands to inspect 1 still frame per style first.`;
+
+  const handleCopyWalk10Prompt = async () => {
+    try {
+      await navigator.clipboard.writeText(WALK10_STARTER_PROMPT);
+      setCopiedWalk10Prompt(true);
+      setTimeout(() => setCopiedWalk10Prompt(false), 2400);
+    } catch {
+      // Clipboard blocked
+    }
+  };
 
   const BEGINNER_STARTER_PROMPT = `Build a 15-second vertical (1080x1920, 30fps) Remotion composition called MyFirstReel.
 1. Split into 3 clear beats: Hook (0-3s), One Proof Visual (3-11s), Simple CTA (11-15s).
@@ -4175,7 +4194,8 @@ export function StudioClient() {
           </motion.div>
 
           {/* ================= SPOT 06: 10-STYLE PROCEDURAL 3D WALK ENGINE ================= */}
-          <motion.div 
+          <motion.div
+            id="video-walk10-styles"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -4221,7 +4241,7 @@ export function StudioClient() {
                       <Cpu size={14} className="text-[#00C2D4]" /> The Programmatic Breakthrough (Zero Keyframing)
                     </h4>
                     <p className="leading-relaxed">
-                      Demonstrates a single skeletal 3D motion loop dynamically transforming across 10 radically distinct visual aesthetics — from Cyberpunk Neon Wireframe and Spider-Verse Halftone to Marble Sculpture, Liquid Mercury, and Thermal Infrared — all driven deterministically in code with zero manual timeline keyframes.
+                      Demonstrates a single skinned 3D walk loop dynamically transforming across 10 distinct shader worlds — from Blueprint CAD, Terminal ASCII, and Spider-Verse 2.5D Halftone to Cyberpunk Neon, Pop-Art Comic, Voxel Grid, and Tactile Claymation — all driven deterministically in code with zero manual timeline keyframes.
                     </p>
                   </div>
 
@@ -4230,7 +4250,7 @@ export function StudioClient() {
                       <Sliders size={14} className="text-[#FF6600]" /> Shader & Audio Pipeline (Three.js, GLSL & Remotion)
                     </h4>
                     <p className="leading-relaxed">
-                      Combines React Three Fiber real-time GLSL custom materials, beat-locked style morph transitions, camera orbit choreography, and broadcast-mastered voiceover DSP (`90%+` Shorts retention benchmark).
+                      Combines React Three Fiber real-time GLSL custom materials, one Uber post-processing ShaderPass, variable stop-motion character stepping (8–15fps over a smooth 30fps camera), and beat-locked 120 BPM audio transitions.
                     </p>
                   </div>
                 </div>
@@ -4241,6 +4261,17 @@ export function StudioClient() {
                   youtubeUrl="https://youtube.com/shorts/DSky4XCgPy8"
                   downloadHref="/walk10_styles_en_master.mp4"
                   downloadName="walk10_styles_en_master.mp4"
+                  extra={
+                    <button
+                      type="button"
+                      onClick={() => setShowWalk10Resources((prev) => !prev)}
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/8 border border-white/25 text-white font-mono text-xs font-bold uppercase tracking-wider hover:border-[#00E5CC]/60 hover:text-[#00E5CC] transition-all"
+                    >
+                      <Terminal size={13} />
+                      {showWalk10Resources ? "Hide Pipeline Skill" : "Load Pipeline Skill"}
+                      {showWalk10Resources ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                    </button>
+                  }
                 />
 
                 <div className="pt-1 sm:pt-2 flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-white/50">
@@ -4250,6 +4281,52 @@ export function StudioClient() {
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Zero Manual Keyframes</span>
                   <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Broadcast Audio DSP</span>
                 </div>
+
+                {/* Expandable Pipeline Skill & Starter Prompt Drawer (Matches Spot 11 Exact Format) */}
+                <AnimatePresence initial={false}>
+                  {showWalk10Resources && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.28 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-3 rounded-2xl bg-[#05080D] border border-[#00E5CC]/30 p-4 sm:p-5 space-y-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+                          <div>
+                            <div className="flex items-center gap-2 text-[11px] font-mono text-[#00E5CC] font-bold uppercase tracking-wider">
+                              <Terminal size={13} /> .agent/skills/walk10-styles-engine/SKILL.md
+                            </div>
+                            <p className="text-[11px] font-mono text-white/50 mt-0.5">
+                              Remotion 4.0 &middot; React Three Fiber &middot; Uber GLSL ShaderPass &middot; 10 Styles in 12s
+                            </p>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={handleCopyWalk10Prompt}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFB400] text-black font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-[#FFB400]/90 transition-all"
+                            >
+                              {copiedWalk10Prompt ? <CheckCircle2 size={13} /> : <Copy size={13} />}
+                              {copiedWalk10Prompt ? "Copied Prompt" : "Copy Prompt"}
+                            </button>
+                            <a
+                              href="/downloads/walk10-styles-engine-SKILL.md"
+                              download="walk10-styles-engine-SKILL.md"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#00E5CC]/15 border border-[#00E5CC]/45 text-[#00E5CC] font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-[#00E5CC]/25 transition-all"
+                            >
+                              <Download size={13} /> Download SKILL.md
+                            </a>
+                          </div>
+                        </div>
+                        <pre className="rounded-xl bg-black/80 border border-white/10 p-3.5 text-[11px] font-mono text-[#E2E8F0] leading-relaxed whitespace-pre-wrap">
+                          {WALK10_STARTER_PROMPT}
+                        </pre>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
             </div>
