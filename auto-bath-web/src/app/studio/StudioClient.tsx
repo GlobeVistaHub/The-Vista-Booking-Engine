@@ -3659,17 +3659,7 @@ export function StudioClient() {
                   commissionLabel="Commission 3D Rig"
                   youtubeUrl="https://youtube.com/shorts/uzl092flyFY"
                   downloadHref="/goodbrains_pip_2d_to_3d.mp4"
-                  downloadName="GoodBrains_Pip_2Dto3D_Blender_Python_9x16.mp4"
-                  extra={
-                    <a
-                      href="https://www.youtube.com/@GoodBrains-Pro"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/8 border border-white/25 text-white font-mono text-xs font-bold uppercase tracking-wider hover:border-[#FFB400]/60 hover:text-[#FFB400] transition-all"
-                    >
-                      <ExternalLink size={13} /> @GoodBrains-Pro
-                    </a>
-                  }
+                  downloadName="GoodBrains_Pip_2Dto3D_Blender_Python_1080p.mp4"
                 />
 
                 <div className="flex flex-wrap gap-2 text-[10px] sm:text-xs font-mono text-white/60">
