@@ -198,6 +198,23 @@ const jsonLd = {
       "publisher": {
         "@id": "https://www.goodbrains.pro/#organization"
       }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.goodbrains.pro/studio/#video-pip-2d-to-3d",
+      "name": "2D to 3D in Pure Blender Python ($0, No AI Video) — GoodBrains × StatLocked",
+      "description": "11.2-second procedural 3D character rebuild engineered in Blender 5.2 Python (BPY) with symmetric 2-bone analytic IK, 3-band cel shading, Solidify ink outlines, and EEVEE Next rendering at 2.1s/frame on a Quadro K2200.",
+      "thumbnailUrl": [
+        "https://www.goodbrains.pro/images/studio/goodbrains_pip_2d_to_3d_og.jpg"
+      ],
+      "uploadDate": "2026-12-29T00:00:00+00:00",
+      "duration": "PT11S",
+      "contentUrl": "https://www.goodbrains.pro/goodbrains_pip_2d_to_3d.mp4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/uzl092flyFY",
+      "sameAs": "https://youtube.com/shorts/uzl092flyFY",
+      "publisher": {
+        "@id": "https://www.goodbrains.pro/#organization"
+      }
     }
   ]
 };

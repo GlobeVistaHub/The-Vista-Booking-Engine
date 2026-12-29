@@ -3576,6 +3576,113 @@ export function StudioClient() {
             </p>
           </div>
 
+          {/* ================= SPOT 12 (NEWEST): 2D -> 3D PIP IN PURE BLENDER PYTHON ================= */}
+          <motion.div
+            id="pip-2d-to-3d-blender"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="bg-[#0A0A0A] border border-[#FFB400]/45 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden"
+          >
+            <div className="flex flex-col lg:flex-row-reverse gap-6 sm:gap-10 items-start">
+
+              {/* Vertical 9:16 On-Site HTML5 Player */}
+              <div className="w-full lg:w-5/12 flex justify-center lg:sticky lg:top-24" onPointerDown={pauseForVideo}>
+                <div className="relative w-full max-w-[320px] sm:max-w-[350px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#FFB400]/55 bg-black shadow-[0_0_55px_rgba(255,180,0,0.22)]">
+                  <div className="relative aspect-[9/16] w-full bg-[#050505]">
+                    <StudioLocalPlayer
+                      src="/goodbrains_pip_2d_to_3d.mp4"
+                      poster="/images/studio/goodbrains_pip_2d_to_3d_poster.jpg"
+                      title="2D to 3D in Pure Blender Python — $0, No AI Video"
+                    />
+                  </div>
+                  <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/55">
+                    <span className="flex items-center gap-1.5 text-[#FFB400]">
+                      <Smartphone size={13} /> 9:16 // BLENDER 5.2 · BPY
+                    </span>
+                    <span>11.2S // 2.1S / FR</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Technical Breakdown & Cross-Channel Actions */}
+              <div className="w-full lg:w-7/12 space-y-4 sm:space-y-5">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span className="px-2 py-0.5 rounded bg-[#FFB400]/15 border border-[#FFB400]/45 text-[#FFB400] text-[10px] font-mono font-bold uppercase tracking-wider">
+                      New · Viral Breakout
+                    </span>
+                    <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#00E5CC] font-bold">
+                      Vertical Spot 12 // GoodBrains × StatLocked
+                    </span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
+                    &ldquo;2D &rarr; 3D in Pure Blender Python ($0, No AI Video)&rdquo;
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-white/65 leading-relaxed">
+                    When our 2D pilot stalled, we rebuilt <strong className="text-white">Pip</strong> completely in 3D via deterministic <strong className="text-white">Blender 5.2 Python (BPY)</strong> — zero AI video credits, zero render farms, rendered locally on a Quadro K2200 at <code className="text-white/90">~2.1s/frame</code>. Cross-launched on both channels: <strong className="text-white">1.1K views (160.6% APV)</strong> on GoodBrains and <strong className="text-white">935 views (202.1% APV)</strong> on StatLocked in the first 4 hours.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 text-xs sm:text-sm text-white/75">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#FFB400]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#FFB400] uppercase tracking-wider flex items-center gap-2">
+                      <Cpu size={14} /> Symmetric 2-Bone Analytic IK (Zero Foot Slip)
+                    </h4>
+                    <p className="leading-relaxed">
+                      Exact closed-form leg IK (<code className="text-white/90">THIGH/SHIN = 0.405m</code>, <code className="text-white/90">HIP_REST_Z = 0.867m</code>, <code className="text-white/90">STEP_LEN = 0.46m</code>) with mirror-locked stride offsets so both feet plant cleanly on every passing frame with zero limp or drift.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#00E5CC]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#00E5CC] uppercase tracking-wider flex items-center gap-2">
+                      <Layers size={14} /> 3-Band Cel Shading + Solidify Ink Outlines
+                    </h4>
+                    <p className="leading-relaxed">
+                      Crisp EEVEE Next toon palette, closed-manifold kangaroo pocket, independent 5-object face geometry (isolated blinks with zero brow/mouth deflection), and a glowing cyan padlock emblem — retaining authentic 2D charm inside full 3D camera orbits.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#38BDF8]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#38BDF8] uppercase tracking-wider flex items-center gap-2">
+                      <Sliders size={14} /> Gold 2D &harr; 3D Wipe &amp; Dual-Channel Launch
+                    </h4>
+                    <p className="leading-relaxed">
+                      Opens on an instant <code className="text-white/90">50/50</code> split hook, cuts cleanly across 4 native <code className="text-white/90">1080×1920</code> Blender camera angles, and closes with a beat-synced gold <code className="text-white/90">2D &harr; 3D</code> ping-pong wipe leading viewers from GoodBrains straight to StatLocked Ep. 01.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Unified Studio Signature Actions */}
+                <StudioActionBar
+                  commissionLabel="Commission 3D Rig"
+                  youtubeUrl="https://youtube.com/shorts/uzl092flyFY"
+                  downloadHref="/goodbrains_pip_2d_to_3d.mp4"
+                  downloadName="GoodBrains_Pip_2Dto3D_Blender_Python_9x16.mp4"
+                  extra={
+                    <a
+                      href="https://www.youtube.com/@GoodBrains-Pro"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/8 border border-white/25 text-white font-mono text-xs font-bold uppercase tracking-wider hover:border-[#FFB400]/60 hover:text-[#FFB400] transition-all"
+                    >
+                      <ExternalLink size={13} /> @GoodBrains-Pro
+                    </a>
+                  }
+                />
+
+                <div className="flex flex-wrap gap-2 text-[10px] sm:text-xs font-mono text-white/60">
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Blender 5.2 · BPY</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">2-Bone Analytic IK</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">3-Band Cel + Ink</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">2.1s / Frame Local</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">$0 · No AI Video</span>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
           {/* ================= SPOT 11 (NEWEST): EINSTEIN LAB EP. 02 — BEGINNER CODE-VIDEO GUIDE ================= */}
           <motion.div
             id="einstein-lab-ep02-en"
