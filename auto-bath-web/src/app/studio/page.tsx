@@ -215,6 +215,23 @@ const jsonLd = {
       "publisher": {
         "@id": "https://www.goodbrains.pro/#organization"
       }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.goodbrains.pro/studio/#video-statlocked-ep01-breakdown",
+      "name": "$100 vs $400M Heist — Built 100% in Pure Python + Blender 5.2 | GoodBrains × StatLocked",
+      "description": "28-second vertical pipeline breakdown showcasing StatLocked Episode 01 Chapter 1: pure Blender 5.2 BPY casino heist with 100+ procedural 3D guests, live 3D CCTV control room, ±0.35mm raycasted table contact, 4-frame monotonic V-fold bill animation, ElevenLabs v4 heist narration, and zero-phase NumPy FFT audio mastering (46.4% → 3.0% sub mud).",
+      "thumbnailUrl": [
+        "https://www.goodbrains.pro/images/studio/goodbrains_statlocked_ep01_og.jpg"
+      ],
+      "uploadDate": "2027-01-02T00:00:00+00:00",
+      "duration": "PT28S",
+      "contentUrl": "https://www.goodbrains.pro/goodbrains_statlocked_ep01_breakdown.mp4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/WRQIn2y8bos",
+      "sameAs": "https://youtube.com/shorts/WRQIn2y8bos",
+      "publisher": {
+        "@id": "https://www.goodbrains.pro/#organization"
+      }
     }
   ]
 };

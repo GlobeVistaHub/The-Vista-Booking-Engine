@@ -2878,6 +2878,7 @@ export function StudioClient() {
   const [simProgress, setSimProgress] = useState(0);
   const [show4WorldsSkill, setShow4WorldsSkill] = useState(false);
   const [showStatLockedPipeline, setShowStatLockedPipeline] = useState(false);
+  const [showEp01HeistBreakdown, setShowEp01HeistBreakdown] = useState(false);
   const [showEp02Resources, setShowEp02Resources] = useState(false);
   const [showWalk10Resources, setShowWalk10Resources] = useState(false);
   const [copiedStarterPrompt, setCopiedStarterPrompt] = useState(false);
@@ -3576,7 +3577,166 @@ export function StudioClient() {
             </p>
           </div>
 
-          {/* ================= SPOT 12 (NEWEST): 2D -> 3D PIP IN PURE BLENDER PYTHON ================= */}
+          {/* ================= SPOT 13 (NEWEST): $100 VS $400M PURE PYTHON HEIST BREAKDOWN ================= */}
+          <motion.div
+            id="statlocked-ep01-heist-breakdown"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="bg-[#0A0A0A] border border-[#00E5CC]/45 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-2xl relative overflow-hidden"
+          >
+            <div className="flex flex-col lg:flex-row gap-6 sm:gap-10 items-start">
+
+              {/* Vertical 9:16 On-Site HTML5 Player */}
+              <div className="w-full lg:w-5/12 flex justify-center lg:sticky lg:top-24" onPointerDown={pauseForVideo}>
+                <div className="relative w-full max-w-[320px] sm:max-w-[350px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#00E5CC]/55 bg-black shadow-[0_0_55px_rgba(0,229,204,0.22)]">
+                  <div className="relative aspect-[9/16] w-full bg-[#050505]">
+                    <StudioLocalPlayer
+                      src="/goodbrains_statlocked_ep01_breakdown.mp4"
+                      poster="/images/studio/goodbrains_statlocked_ep01_poster.jpg"
+                      title="$100 vs $400M Heist — Built 100% in Pure Python + Blender 5.2"
+                    />
+                  </div>
+                  <div className="px-3 sm:px-4 py-2 sm:py-2.5 bg-[#050505] border-t border-white/10 flex items-center justify-between text-[10px] sm:text-xs font-mono text-white/55">
+                    <span className="flex items-center gap-1.5 text-[#00E5CC]">
+                      <Smartphone size={13} /> 9:16 // BLENDER 5.2 · FFT DSP
+                    </span>
+                    <span>28.0S // 30 FPS</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Technical Breakdown & Studio Actions */}
+              <div className="w-full lg:w-7/12 space-y-4 sm:space-y-5">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span className="px-2 py-0.5 rounded bg-[#00E5CC]/15 border border-[#00E5CC]/45 text-[#00E5CC] text-[10px] font-mono font-bold uppercase tracking-wider">
+                      New · Latest Studio Build
+                    </span>
+                    <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-[#FFB400] font-bold">
+                      Vertical Spot 13 // GoodBrains × StatLocked Ep. 01
+                    </span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
+                    &ldquo;$100 vs $400M Heist — 100% Code, Zero AI Video&rdquo;
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-white/65 leading-relaxed">
+                    A 28-second vertical teardown of <strong className="text-white">StatLocked Episode 01 (Chapter 1)</strong> — an animated heist sequence built deterministically in <strong className="text-white">Blender 5.2 Python (BPY)</strong>, voiced with a dramatic micro-story overlay so your ears follow the plot while your eyes inspect the craft. Zero AI video generators, zero prop clipping, and studio-mastered <strong className="text-white">Ocean&apos;s Eleven-style</strong> jazz audio.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 text-xs sm:text-sm text-white/75">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#00E5CC]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#00E5CC] uppercase tracking-wider flex items-center gap-2">
+                      <MonitorPlay size={14} /> Live 3D CCTV Control Room &amp; 100+ Cast
+                    </h4>
+                    <p className="leading-relaxed">
+                      Over 100 procedurally dressed 3D casino guests, custom 3-band cel + ink shaders, a 5-star Art-Deco cocktail bar, and an isolated full-3D security room running a <code className="text-white/90">36-frame</code> live moving surveillance feed with sapphire dome cameras.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#FFB400]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#FFB400] uppercase tracking-wider flex items-center gap-2">
+                      <Cpu size={14} /> &plusmn;0.35mm Contact Lock &amp; 4-Frame V-Fold
+                    </h4>
+                    <p className="leading-relaxed">
+                      Hand-to-rail contact locked flush onto the ink line (<code className="text-white/90">z_min = 0.8560 ± 0.00035m</code>), an intentional lens-cheated <code className="text-white/90">A♦</code> second-deal cuff tell, and a monotonic 4-frame <code className="text-white/90">$100</code> bill snap with zero fluttering or mesh pass-through.
+                    </p>
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white/5 border border-[#38BDF8]/25 space-y-1.5">
+                    <h4 className="font-mono text-xs font-bold text-[#38BDF8] uppercase tracking-wider flex items-center gap-2">
+                      <Sliders size={14} /> Zero-Phase FFT Audio Gate (46.4% &rarr; 3.0% Sub Mud)
+                    </h4>
+                    <p className="leading-relaxed">
+                      Re-engineered music prompts plus a custom zero-phase NumPy FFT crossover cut low-end &ldquo;helicopter&rdquo; mud from <code className="text-white/90">46.4%</code> down to <code className="text-white/90">3.0%</code> under 80 Hz — paired with RMS-normalized, peak-aligned foley SFX and mid-band ducked heist narration.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Unified Studio Signature Actions */}
+                <StudioActionBar
+                  commissionLabel="Commission 3D Episode"
+                  youtubeUrl="https://youtube.com/shorts/WRQIn2y8bos"
+                  downloadHref="/goodbrains_statlocked_ep01_breakdown.mp4"
+                  downloadName="GoodBrains_StatLocked_Ep01_Breakdown_1080p.mp4"
+                  extra={
+                    <button
+                      type="button"
+                      onClick={() => setShowEp01HeistBreakdown((v) => !v)}
+                      aria-expanded={showEp01HeistBreakdown}
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/8 border border-white/25 text-white font-mono text-xs font-bold uppercase tracking-wider hover:border-[#00E5CC]/60 hover:text-[#00E5CC] transition-all cursor-pointer"
+                    >
+                      <Terminal size={13} />
+                      {showEp01HeistBreakdown ? "Hide Build Specs" : "Full Build Breakdown"}
+                      {showEp01HeistBreakdown ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                    </button>
+                  }
+                />
+
+                <div className="flex flex-wrap gap-2 text-[10px] sm:text-xs font-mono text-white/60">
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Blender 5.2 · BPY</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Live 3D CCTV</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">&plusmn;0.35mm Contact</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">NumPy FFT Audio</span>
+                  <span className="px-2.5 sm:px-3 py-1 bg-[#111] rounded border border-white/10">Zero AI Video</span>
+                </div>
+
+                {/* Expandable Engineering Teardown (For Studios, Directors & Technical Buyers) */}
+                <AnimatePresence initial={false}>
+                  {showEp01HeistBreakdown && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.28 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-3 rounded-2xl bg-[#05080D] border border-[#00E5CC]/30 p-4 sm:p-5 space-y-3">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/10">
+                          <div className="flex items-center gap-2 text-[11px] font-mono text-[#00E5CC] font-bold uppercase tracking-wider">
+                            <Terminal size={13} /> Production Architecture // Ep. 01 Ch. 1 V2
+                          </div>
+                          <span className="text-[10px] font-mono text-white/50">
+                            74.17s Master · 2,225 Frames · 4K UHD &amp; 1080p HD
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] sm:text-xs font-mono">
+                          <div className="p-3 rounded-xl bg-black/70 border border-white/10 space-y-1">
+                            <div className="text-[#00E5CC] font-bold uppercase tracking-wider">01 // Geometry &amp; Set Reuse</div>
+                            <p className="text-white/70 font-sans leading-relaxed">
+                              Reusable Grand Hall base template with 43 sculpted cocktail bottles (necks, caps, labels, backface-culled ink hulls), mezzanine brass frame, and 100+ cast characters ready across Chapters 2&ndash;10.
+                            </p>
+                          </div>
+                          <div className="p-3 rounded-xl bg-black/70 border border-white/10 space-y-1">
+                            <div className="text-[#FFB400] font-bold uppercase tracking-wider">02 // Mechanical QA &amp; Contact</div>
+                            <p className="text-white/70 font-sans leading-relaxed">
+                              Per-frame location keyframes eliminated IK solver overrides. Monotonic shape-key curves locked the 4-frame bill fold and removed micro-flutter before final FFmpeg assembly.
+                            </p>
+                          </div>
+                          <div className="p-3 rounded-xl bg-black/70 border border-white/10 space-y-1">
+                            <div className="text-[#38BDF8] font-bold uppercase tracking-wider">03 // FFT Spectral Mastering</div>
+                            <p className="text-white/70 font-sans leading-relaxed">
+                              Automated FFT gate rejects sub-heavy tracks before muxing (<code className="text-white/90">&lt;80 Hz &le; 25%</code>, <code className="text-white/90">200&ndash;6k &ge; 45%</code>). Peak-offset aligned SFX (<code className="text-white/90">bill slap 577ms</code>, <code className="text-white/90">watch beep 463ms</code>, <code className="text-white/90">servo 246ms</code>).
+                            </p>
+                          </div>
+                          <div className="p-3 rounded-xl bg-black/70 border border-white/10 space-y-1">
+                            <div className="text-[#00E5CC] font-bold uppercase tracking-wider">04 // Dual-Track Retention Design</div>
+                            <p className="text-white/70 font-sans leading-relaxed">
+                              Zero redundancy between audio and graphics: ElevenLabs v4 narration hooks the viewer with the heist stakes while on-screen HUD badges prove the engineering layer by layer.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* ================= SPOT 12: 2D -> 3D PIP IN PURE BLENDER PYTHON ================= */}
           <motion.div
             id="pip-2d-to-3d-blender"
             initial={{ opacity: 0, y: 40 }}
